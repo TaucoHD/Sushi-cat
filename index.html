@@ -1,4 +1,4 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
@@ -13,10 +13,10 @@
 </script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
-  html, body { background: #14101a; color: #fff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; overflow: hidden; height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
-      #header { display: flex; justify-content: space-between; align-items: center; padding: 96px 14px 10px; background: #22192e; border-bottom: 2px solid #3c2b52; font-size: 14px; font-weight: bold; z-index: 10; max-width: 500px; width: 100%; margin: 0 auto; flex-shrink: 0; }
-  .stat-box { display: flex; align-items: center; gap: 5px; }
-  .header-actions { display: flex; align-items: center; gap: 6px; }
+    html, body { background: #14101a; color: #fff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; overflow: hidden; overscroll-behavior: none; height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
+        #header { display: flex; justify-content: space-between; align-items: center; padding: 82px 10px 8px; background: #22192e; border-bottom: 2px solid #3c2b52; font-size: 13px; font-weight: bold; z-index: 10; max-width: 500px; width: 100%; margin: 0 auto; flex-shrink: 0; gap: 4px; }
+  .stat-box { display: flex; align-items: center; gap: 4px; white-space: nowrap; flex-shrink: 0; }
+  .header-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
   .icon-btn { background: #342645; border: 1px solid #543e6e; color: white; padding: 6px 9px; border-radius: 10px; font-size: 13px; font-weight: bold; cursor: pointer; }
   #shop-btn { background: linear-gradient(135deg, #ff9800, #f44336); border: none; color: white; padding: 6px 12px; border-radius: 10px; font-weight: bold; font-size: 13px; cursor: pointer; }
   #game-area { position: relative; flex: 1; min-height: 0; width: 100%; max-width: 500px; margin: 0 auto; background: #1c1524; overflow: hidden; }
@@ -48,8 +48,8 @@
 </head>
 <body>
 <div id="header">
-  <div class="stat-box">🍣 <span id="score">0</span> &nbsp;|&nbsp; 🏆 <span id="best">0</span></div>
-  <div class="stat-box" id="lives">❤️❤️❤️</div>
+  <div class="stat-box">🍣<span id="score">0</span> | 🏆<span id="best">0</span></div>
+  <div class="stat-box" id="lives">❤️ <span>3</span></div>
   <div class="header-actions">
     <button class="icon-btn" id="lang-btn" onclick="toggleLang()">🇷🇺 RU</button>
     <button class="icon-btn" id="sound-btn" onclick="toggleSound()">🔊</button>
@@ -136,6 +136,7 @@
       startDesc: 'Лови роллы в ритме «Ну, погоди!»<br>Когда в окне Манеки-Нэко — штраф в 2 раза меньше.<br>Золотая корона даёт +5 очков.',
       playBtn: '▶ Начать смену',
       chooseCatBtn: '🛍 Выбрать кота',
+      inviteBtn: '👥 Пригласить друга (+1 ❤️)',
       gameoverTitle: '💥 Смена окончена!',
       finalScore: (n) => `Вы поймали: ${n} роллов`,
       reviveBtn: '🎬 +1 жизнь за рекламу',
@@ -158,6 +159,7 @@
       startDesc: 'Catch rolls in classic retro rhythm!<br>When Maneki-Neko appears in window, miss penalty is halved.<br>Golden crown gives +5 points.',
       playBtn: '▶ Start Shift',
       chooseCatBtn: '🛍 Choose Cat',
+      inviteBtn: '👥 Invite Friend (+1 ❤️)',
       gameoverTitle: '💥 Shift Over!',
       finalScore: (n) => `You caught: ${n} rolls`,
       reviveBtn: '🎬 +1 Life for Ad',
@@ -797,6 +799,7 @@
     document.getElementById('desc-start').innerHTML = tr.startDesc;
     document.getElementById('btn-play').textContent = tr.playBtn;
     document.getElementById('btn-choose-cat').textContent = tr.chooseCatBtn;
+    document.getElementById('btn-invite').textContent = tr.inviteBtn;
     document.getElementById('title-gameover').textContent = tr.gameoverTitle;
     document.getElementById('final-score').textContent = tr.finalScore(score);
     document.getElementById('revive-btn').textContent = tr.reviveBtn;
@@ -1009,14 +1012,13 @@
     if (key === 'd' || key === '3' || key === 'в') setPos(3);
   });
 
-  function updateUI() {
+      function updateUI() {
     document.getElementById('score').textContent = score;
     document.getElementById('best').textContent = saveData.best;
 
-    const fullHearts = Math.floor(lives);
-    const hasHalf = (lives - fullHearts) >= 0.5;
-    const emptyHearts = Math.max(0, 3 - fullHearts - (hasHalf ? 1 : 0));
-    document.getElementById('lives').textContent = '❤️'.repeat(fullHearts) + (hasHalf ? '💔' : '') + '🖤'.repeat(emptyHearts);
+    const livesEl = document.getElementById('lives');
+    const formattedLives = Number.isInteger(lives) ? lives : lives.toFixed(1);
+    livesEl.innerHTML = `❤️ <span style="color:${lives > 3 ? '#ffd54f' : '#fff'}">${formattedLives}</span>`;
   }
 
   function startGame() {
@@ -1327,3 +1329,5 @@
 </script>
 </body>
 </html>
+
+
