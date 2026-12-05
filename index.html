@@ -965,10 +965,10 @@
     const isTop = lane === 0 || lane === 1;
 
     const startX = isLeft ? 10 : w - 10;
-    const endX = w * 0.5 + (isLeft ? -54 : 54);
+    const endX = w * 0.5 + (isLeft ? -56 : 56);
 
-    const startY = isTop ? h * 0.34 : h * 0.53;
-    const endY = isTop ? h * 0.50 : h * 0.67;
+    const startY = isTop ? h * 0.30 : h * 0.53;
+    const endY = isTop ? h * 0.45 : h * 0.67;
 
     return { startX, startY, endX, endY };
   }
@@ -1076,7 +1076,7 @@
     }
   }
 
-  function draw() {
+    function draw() {
     const w = canvas.width;
     const h = canvas.height;
     ctx.clearRect(0, 0, w, h);
@@ -1137,17 +1137,20 @@
       ctx.restore();
     });
 
+    // Кот переступает в сторону и приподнимается вверх, если выбрана верхняя полка
     const currentSkin = SKINS.find(s => s.id === saveData.equipped) || SKINS[0];
     const isLeft = catPos === 0 || catPos === 2;
     const isTop = catPos === 0 || catPos === 1;
     const dirX = isLeft ? -1 : 1;
 
-    const catX = w * 0.5 + dirX * 16;
-    const catY = h * 0.62;
+    const catX = w * 0.5 + dirX * 18;
+    const baseCatY = h * 0.62;
+    const catY = baseCatY + (isTop ? -26 : 0);
 
+    // Тень на полу остаётся внизу и сужается, когда кот подпрыгивает к верхней полке
     ctx.fillStyle = 'rgba(0, 0, 0, 0.45)';
     ctx.beginPath();
-    ctx.ellipse(catX, catY + 60, 32, 8, 0, 0, Math.PI * 2);
+    ctx.ellipse(catX, baseCatY + 60, isTop ? 24 : 32, isTop ? 6 : 8, 0, 0, Math.PI * 2);
     ctx.fill();
 
     drawCatCharacter(ctx, catX, catY, 1.0, currentSkin, dirX, isTop, catchAnim);
