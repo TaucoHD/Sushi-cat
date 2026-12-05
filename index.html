@@ -7,15 +7,16 @@
 <script src="https://telegram.org"></script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
-  body { background: #14101a; color: #fff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; overflow: hidden; height: 100vh; display: flex; flex-direction: column; }
-  #header { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #22192e; border-bottom: 2px solid #3c2b52; font-size: 14px; font-weight: bold; z-index: 10; max-width: 500px; width: 100%; margin: 0 auto; }
+  html, body { background: #14101a; color: #fff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; overflow: hidden; height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
+  #header { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #22192e; border-bottom: 2px solid #3c2b52; font-size: 14px; font-weight: bold; z-index: 10; max-width: 500px; width: 100%; margin: 0 auto; flex-shrink: 0; }
   .stat-box { display: flex; align-items: center; gap: 5px; }
   .header-actions { display: flex; align-items: center; gap: 6px; }
   .icon-btn { background: #342645; border: 1px solid #543e6e; color: white; padding: 5px 8px; border-radius: 10px; font-size: 13px; font-weight: bold; cursor: pointer; }
   #shop-btn { background: linear-gradient(135deg, #ff9800, #f44336); border: none; color: white; padding: 6px 11px; border-radius: 10px; font-weight: bold; font-size: 13px; cursor: pointer; }
-  #game-area { position: relative; flex: 1; width: 100%; max-width: 500px; margin: 0 auto; background: #1c1524; overflow: hidden; }
+  #game-area { position: relative; flex: 1; min-height: 0; width: 100%; max-width: 500px; margin: 0 auto; background: #1c1524; overflow: hidden; }
   canvas { display: block; width: 100%; height: 100%; }
-  #controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 12px; background: #22192e; border-top: 2px solid #3c2b52; height: 138px; max-width: 500px; width: 100%; margin: 0 auto; }
+  #controls { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 12px calc(12px + env(safe-area-inset-bottom)); background: #22192e; border-top: 2px solid #3c2b52; height: 135px; max-width: 500px; width: 100%; margin: 0 auto; flex-shrink: 0; }
+padding: 10px 12px; background: #22192e; border-top: 2px solid #3c2b52; height: 138px; max-width: 500px; width: 100%; margin: 0 auto; }
   .ctrl-btn { background: linear-gradient(180deg, #3b2c4d 0%, #2a1f38 100%); border: 2px solid #594373; border-radius: 16px; color: #fff; font-size: 17px; font-weight: bold; display: flex; align-items: center; justify-content: center; touch-action: manipulation; cursor: pointer; box-shadow: 0 4px 0 #181021; }
   .ctrl-btn.active, .ctrl-btn:active { background: linear-gradient(180deg, #ff7043 0%, #e64a19 100%); border-color: #ffab91; transform: translateY(3px); box-shadow: 0 1px 0 #181021; }
   .overlay { position: absolute; inset: 0; background: rgba(18, 13, 24, 0.94); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; z-index: 20; }
@@ -53,11 +54,12 @@
 <div id="game-area">
   <canvas id="canvas"></canvas>
 
-  <div id="start-screen" class="overlay">
+    <div id="start-screen" class="overlay">
     <h1 id="title-start">🐱 Кот-Сушист</h1>
     <p id="desc-start">Лови роллы в ритме «Ну, погоди!»<br>Когда в окне Манеки-Нэко — штраф в 2 раза меньше.<br>Золотая корона даёт +5 очков.</p>
     <button class="btn" id="btn-play" onclick="startGame()">▶ Начать смену</button>
     <button class="btn btn-ad" id="btn-choose-cat" onclick="openShop()">🛍 Выбрать кота</button>
+    <button class="btn" style="background: linear-gradient(135deg, #8e24aa, #5e35b1);" id="btn-invite" onclick="inviteFriend()">👥 Пригласить друга (+1 ❤️)</button>
   </div>
 
   <div id="gameover-screen" class="overlay hidden">
@@ -86,7 +88,31 @@
   if (tg) {
     tg.ready();
     tg.expand();
+    if (tg.requestFullscreen) {
+      try { tg.requestFullscreen(); } catch (e) {}
+    }
+    if (tg.disableVerticalSwipes) tg.disableVerticalSwipes();
     if (tg.setHeaderColor) tg.setHeaderColor('#22192e');
+  }
+
+  function inviteFriend() {
+    const botUsername = 'SushiCatPlay_bot';
+    const userId = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id) || 'player';
+    const inviteUrl = `https://t.me{botUsername}?startapp=ref_${userId}`;
+    const shareText = saveData.lang === 'en'
+      ? '🐱 Play Sushi Cat with me! Catch rolls and beat my high score!'
+      : '🐱 Сыграй со мной в «Кот-Сушист»! Лови роллы и побей мой рекорд!';
+    const fullShareLink = `https://t.me{encodeURIComponent(inviteUrl)}&text=${encodeURIComponent(shareText)}`;
+
+    if (tg && tg.openTelegramLink) {
+      tg.openTelegramLink(fullShareLink);
+    } else {
+      window.open(fullShareLink, '_blank');
+    }
+
+    // Сохраняем бонус за отправку приглашения (даёт старт с 4 жизнями на следующую игру)
+    saveData.inviteBonus = true;
+    saveProgress();
   }
 
   const I18N = {
@@ -980,7 +1006,7 @@
   function startGame() {
     initAudio();
     score = 0;
-    lives = 3;
+    lives = saveData.inviteBonus ? 4 : 3; saveData.inviteBonus = false; saveProgress();
     items = [];
     droppedItems = [];
     floatingTexts = [];
@@ -1281,3 +1307,4 @@
 </script>
 </body>
 </html>
+
