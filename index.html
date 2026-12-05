@@ -456,122 +456,39 @@
     c.restore();
     c.restore();
   }
-  function drawCatTrayAndArms(c, catX, catY, trayX, trayY, skin) {
+    function drawCatTrayAndArms(c, catX, catY, trayX, trayY, skin) {
+    // Короткие, аккуратные лапки от плеч кота до подноса
+    const shoulderX = catX + (trayX > catX ? 14 : -14);
+    const shoulderY = catY + 18;
+
     c.strokeStyle = skin.fur;
-    c.lineWidth = 11;
+    c.lineWidth = 10;
     c.lineCap = 'round';
     c.beginPath();
-    c.moveTo(catX - 10, catY + 16);
-    c.quadraticCurveTo((catX + trayX) * 0.5, trayY + 14, trayX - 18, trayY + 4);
-    c.moveTo(catX + 10, catY + 16);
-    c.quadraticCurveTo((catX + trayX) * 0.5, trayY + 14, trayX + 18, trayY + 4);
+    c.moveTo(shoulderX - 6, shoulderY);
+    c.lineTo(trayX - 16, trayY + 4);
+    c.moveTo(shoulderX + 6, shoulderY);
+    c.lineTo(trayX + 16, trayY + 4);
     c.stroke();
 
+    // Поднос-гэта в лапах
     c.save();
     c.translate(trayX, trayY);
 
     c.fillStyle = skin.trayBorder;
-    c.fillRect(-24, 4, 8, 8);
-    c.fillRect(16, 4, 8, 8);
+    c.fillRect(-22, 4, 7, 7);
+    c.fillRect(15, 4, 7, 7);
 
     c.fillStyle = skin.trayColor;
     c.strokeStyle = skin.trayBorder;
     c.lineWidth = 2.5;
     c.beginPath();
-    c.roundRect(-34, -4, 68, 10, 4);
+    c.roundRect(-30, -4, 60, 9, 4);
     c.fill();
     c.stroke();
 
     c.fillStyle = 'rgba(255, 255, 255, 0.25)';
-    c.fillRect(-30, -2, 60, 3);
-
-    c.restore();
-  }
-
-  function drawFoodItem(c, type, x, y, rotation) {
-    c.save();
-    c.translate(x, y);
-    c.rotate(rotation);
-
-    if (type === 'maki') {
-      c.fillStyle = '#1b262c';
-      c.beginPath();
-      c.arc(0, 0, 17, 0, Math.PI * 2);
-      c.fill();
-
-      c.fillStyle = '#ffffff';
-      c.beginPath();
-      c.arc(0, 0, 14, 0, Math.PI * 2);
-      c.fill();
-
-      c.fillStyle = '#ff7043';
-      c.beginPath();
-      c.arc(-3, -2, 6, 0, Math.PI * 2);
-      c.fill();
-
-      c.fillStyle = '#66bb6a';
-      c.beginPath();
-      c.arc(4, 3, 4.5, 0, Math.PI * 2);
-      c.fill();
-    } else if (type === 'nigiri') {
-      c.fillStyle = '#ffffff';
-      c.beginPath();
-      c.roundRect(-15, -2, 30, 13, 6);
-      c.fill();
-
-      c.fillStyle = '#ff6e40';
-      c.beginPath();
-      c.roundRect(-17, -10, 34, 12, 6);
-      c.fill();
-
-      c.strokeStyle = '#ffccbc';
-      c.lineWidth = 2;
-      c.beginPath();
-      c.moveTo(-9, -8); c.lineTo(-4, 0);
-      c.moveTo(2, -8); c.lineTo(7, 0);
-      c.stroke();
-
-      c.fillStyle = '#1b262c';
-      c.fillRect(-4, -10, 8, 21);
-    } else if (type === 'tempura') {
-      c.beginPath();
-      c.arc(0, 2, 13, Math.PI * 0.9, Math.PI * 2.1);
-      c.lineWidth = 10;
-      c.strokeStyle = '#ffa726';
-      c.lineCap = 'round';
-      c.stroke();
-
-      c.fillStyle = '#ff5252';
-      c.beginPath();
-      c.moveTo(11, 2);
-      c.lineTo(20, -4);
-      c.lineTo(18, 6);
-      c.closePath();
-      c.fill();
-    } else if (type === 'crown') {
-      c.shadowColor = '#ffd54f';
-      c.shadowBlur = 12;
-      c.fillStyle = '#ffd54f';
-      c.strokeStyle = '#f57f17';
-      c.lineWidth = 2;
-      c.beginPath();
-      c.moveTo(-16, 10);
-      c.lineTo(-18, -8);
-      c.lineTo(-7, 1);
-      c.lineTo(0, -12);
-      c.lineTo(7, 1);
-      c.lineTo(18, -8);
-      c.lineTo(16, 10);
-      c.closePath();
-      c.fill();
-      c.stroke();
-      c.shadowBlur = 0;
-
-      c.fillStyle = '#e53935';
-      c.beginPath();
-      c.arc(0, 3, 3.5, 0, Math.PI * 2);
-      c.fill();
-    }
+    c.fillRect(-26, -2, 52, 3);
 
     c.restore();
   }
@@ -915,18 +832,20 @@
     });
   }
 
-  function getLaneCoords(lane, w, h) {
+   function getLaneCoords(lane, w, h) {
     const isLeft = lane === 0 || lane === 2;
     const isTop = lane === 0 || lane === 1;
 
+    // Концы жёлобов теперь сходятся близко к коту на расстоянии коротких лап
     const startX = isLeft ? 10 : w - 10;
-    const endX = isLeft ? w * 0.32 : w * 0.68;
+    const endX = w * 0.5 + (isLeft ? -56 : 56);
 
-    const startY = isTop ? h * 0.25 : h * 0.52;
-    const endY = isTop ? h * 0.41 : h * 0.68;
+    const startY = isTop ? h * 0.34 : h * 0.52;
+    const endY = isTop ? h * 0.49 : h * 0.65;
 
     return { startX, startY, endX, endY };
   }
+
 
   function addFloatingText(x, y, text, color) {
     floatingTexts.push({ x, y, text, color, alpha: 1 });
