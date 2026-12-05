@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Кот-Сушист / Sushi Cat</title>
+<script src="https://telegram.org"></script>
+<!-- <script src="https://adsgram.ai"></script> -->
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+  body { background: #1a1625; color: #fff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; overflow: hidden; height: 100vh; display: flex; flex-direction: column; }
+  #header { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: #262036; border-bottom: 2px solid #3c3354; font-size: 15px; font-weight: bold; z-index: 10; }
+  .stat-box { display: flex; align-items: center; gap: 5px; }
+  .header-actions { display: flex; align-items: center; gap: 6px; }
+  .icon-btn { background: #362e4d; border: 1px solid #524675; color: white; padding: 6px 9px; border-radius: 12px; font-size: 13px; font-weight: bold; cursor: pointer; }
+  #shop-btn { background: linear-gradient(135deg, #ff9800, #ff5722); border: none; color: white; padding: 6px 11px; border-radius: 12px; font-weight: bold; font-size: 13px; cursor: pointer; }
+  #game-area { position: relative; flex: 1; width: 100%; max-width: 500px; margin: 0 auto; background: radial-gradient(circle at center, #2d2640 0%, #1a1625 100%); overflow: hidden; }
+  canvas { display: block; width: 100%; height: 100%; }
+  #controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px; background: #262036; border-top: 2px solid #3c3354; height: 145px; max-width: 500px; width: 100%; margin: 0 auto; }
+  .ctrl-btn { background: #362e4d; border: 2px solid #524675; border-radius: 16px; color: #fff; font-size: 17px; font-weight: bold; display: flex; align-items: center; justify-content: center; touch-action: manipulation; cursor: pointer; transition: transform 0.05s; }
+  .ctrl-btn.active, .ctrl-btn:active { background: #ff6b6b; border-color: #ff8e8e; transform: scale(0.96); }
+  .overlay { position: absolute; inset: 0; background: rgba(20, 16, 30, 0.94); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center; z-index: 20; }
+  .hidden { display: none !important; }
+  h1 { font-size: 26px; margin-bottom: 10px; color: #ffb74d; }
+  p { font-size: 15px; color: #ccc; margin-bottom: 18px; line-height: 1.4; }
+  .btn { width: 100%; max-width: 280px; padding: 14px; margin: 6px 0; border: none; border-radius: 14px; font-size: 16px; font-weight: bold; color: white; background: #4caf50; cursor: pointer; }
+  .btn:active { transform: scale(0.98); }
+  .btn-ad { background: linear-gradient(135deg, #2196f3, #00bcd4); }
+  .btn-close { background: #555; margin-top: 12px; }
+  #skins-list { width: 100%; max-width: 340px; max-height: 55vh; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-right: 4px; }
+  .skin-card { background: #2c253d; border: 2px solid #443a5e; border-radius: 14px; padding: 12px; display: flex; justify-content: space-between; align-items: center; text-align: left; }
+  .skin-card.active { border-color: #4caf50; background: #263829; }
+  .skin-info { display: flex; align-items: center; gap: 10px; }
+  .skin-icon { font-size: 30px; }
+  .skin-name { font-weight: bold; font-size: 15px; }
+  .skin-desc { font-size: 12px; color: #aaa; margin-top: 2px; }
+  .skin-action { padding: 8px 12px; border-radius: 10px; border: none; font-weight: bold; font-size: 13px; color: white; background: #ff9800; white-space: nowrap; cursor: pointer; }
+  .skin-action.equipped { background: #4caf50; }
+  .skin-action.locked { background: #443a5e; color: #999; }
+  .skin-action.ad { background: linear-gradient(135deg, #2196f3, #00bcd4); }
+  .skin-action.stars { background: linear-gradient(135deg, #9c27b0, #e91e63); }
+</style>
+</head>
+<body>
+
+<div id="header">
+  <div class="stat-box">🍣 <span id="score">0</span> | 🏆 <span id="best">0</span></div>
+  <div class="stat-box" id="lives">❤️❤️❤️</div>
+  <div class="header-actions">
+    <button class="icon-btn" id="lang-btn" onclick="toggleLang()">🇷🇺 RU</button>
+    <button class="icon-btn" id="sound-btn" onclick="toggleSound()">🔊</button>
+    <button id="shop-btn" onclick="openShop()">🛍 Скины</button>
+  </div>
+</div>
+
+<div id="game-area">
+  <canvas id="canvas"></canvas>
+
+  <div id="start-screen" class="overlay">
+    <h1 id="title-start">🐱 Кот-Сушист</h1>
+    <p id="desc-start">Лови роллы с 4 конвейеров!<br>Темп растёт с каждым роллом.<br>Корона 👑 даёт +5 очков.</p>
+    <button class="btn" id="btn-play" onclick="startGame()">▶ Начать смену</button>
+    <button class="btn btn-ad" id="btn-choose-cat" onclick="openShop()">🛍 Выбрать кота</button>
+  </div>
+
+  <div id="gameover-screen" class="overlay hidden">
+    <h1 id="title-gameover">💥 Смена окончена!</h1>
+    <p id="final-score">Вы поймали: 0 роллов</p>
+    <button id="revive-btn" class="btn btn-ad" onclick="watchAdForLife()">🎬 +1 жизнь за рекламу</button>
+    <button class="btn" id="btn-restart" onclick="startGame()">🔄 Играть снова</button>
+  </div>
+
+  <div id="shop-screen" class="overlay hidden">
+    <h1 id="title-shop">🛍 Скины Кота</h1>
+    <p id="shop-stats">Рекорд: 0 | Реклам: 0</p>
+    <div id="skins-list"></div>
+    <button class="btn btn-close" id="btn-close-shop" onclick="closeShop()">Закрыть</button>
+  </div>
+</div>
+
+<div id="controls">
+  <button class="ctrl-btn" id="btn-0" onpointerdown="setPos(0)">↖ Верх-Лево</button>
+  <button class="ctrl-btn" id="btn-1" onpointerdown="setPos(1)">↗ Верх-Право</button>
+  <button class="ctrl-btn" id="btn-2" onpointerdown="setPos(2)">↙ Низ-Лево</button>
+  <button class="ctrl-btn" id="btn-3" onpointerdown="setPos(3)">↘ Низ-Право</button>
+</div>
+<script>
+  const tg = window.Telegram && window.Telegram.WebApp;
+  if (tg) {
+    tg.ready();
+    tg.expand();
+    if (tg.setHeaderColor) tg.setHeaderColor('#262036');
+  }
+
+  const I18N = {
+    ru: {
+      pageTitle: 'Кот-Сушист',
+      langLabel: '🇷🇺 RU',
+      shopBtn: '🛍 Скины',
+      startTitle: '🐱 Кот-Сушист',
+      startDesc: 'Лови роллы с 4 конвейеров!<br>Темп растёт с каждым роллом.<br>Корона 👑 даёт +5 очков.',
+      playBtn: '▶ Начать смену',
+      chooseCatBtn: '🛍 Выбрать кота',
+      gameoverTitle: '💥 Смена окончена!',
+      finalScore: (n) => `Вы поймали: ${n} роллов`,
+      reviveBtn: '🎬 +1 жизнь за рекламу',
+      restartBtn: '🔄 Играть снова',
+      shopTitle: '🛍 Скины Кота',
+      shopStats: (best, ads) => `Рекорд: ${best} | Реклам: ${ads}`,
+      closeBtn: 'Закрыть',
+      controls: ['↖ Верх-Лево', '↗ Верх-Право', '↙ Низ-Лево', '↘ Низ-Право'],
+      equipped: 'Выбран',
+      select: 'Выбрать',
+      adNotFinished: 'Реклама не была досмотрена до конца.',
+      adTestConfirm: '🎬 [Тест рекламы]\nНажмите ОК, чтобы получить награду!',
+      starsBackendAlert: (name, price) => `Для покупки «${name}» за ${price} Stars подключите бэкенд генерации ссылки tg.openInvoice().`,
+      starsTgOnlyAlert: (price) => `Оплата ${price} Telegram Stars доступна только внутри клиента Telegram.`
+    },
+    en: {
+      pageTitle: 'Sushi Cat',
+      langLabel: '🇬🇧 EN',
+      shopBtn: '🛍 Skins',
+      startTitle: '🐱 Sushi Cat',
+      startDesc: 'Catch rolls from 4 conveyors!<br>Speed increases with every roll.<br>Crown 👑 gives +5 points.',
+      playBtn: '▶ Start Shift',
+      chooseCatBtn: '🛍 Choose Cat',
+      gameoverTitle: '💥 Shift Over!',
+      finalScore: (n) => `You caught: ${n} rolls`,
+      reviveBtn: '🎬 +1 Life for Ad',
+      restartBtn: '🔄 Play Again',
+      shopTitle: '🛍 Cat Skins',
+      shopStats: (best, ads) => `Best: ${best} | Ads: ${ads}`,
+      closeBtn: 'Close',
+      controls: ['↖ Top-Left', '↗ Top-Right', '↙ Bottom-Left', '↘ Bottom-Right'],
+      equipped: 'Equipped',
+      select: 'Select',
+      adNotFinished: 'Ad was not watched completely.',
+      adTestConfirm: '🎬 [Ad Test]\nClick OK to claim your reward!',
+      starsBackendAlert: (name, price) => `To buy "${name}" for ${price} Stars, connect a backend invoice generator for tg.openInvoice().`,
+      starsTgOnlyAlert: (price) => `Payment of ${price} Telegram Stars is only available inside Telegram.`
+    }
+  };
+
+  let audioCtx = null;
+  let soundEnabled = true;
+
+  function initAudio() {
+    if (!audioCtx) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (AudioContext) audioCtx = new AudioContext();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  }
+
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    document.getElementById('sound-btn').textContent = soundEnabled ? '🔊' : '🔇';
+  }
+
+  function playSound(type) {
+    if (!soundEnabled) return;
+    initAudio();
+    if (!audioCtx) return;
+
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    if (type === 'move') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(260, now);
+      osc.frequency.exponentialRampToValueAtTime(340, now + 0.05);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      osc.start(now);
+      osc.stop(now + 0.05);
+    } else if (type === 'catch') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(880, now + 0.12);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+      osc.start(now);
+      osc.stop(now + 0.12);
+    } else if (type === 'bonus') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(587, now);
+      osc.frequency.setValueAtTime(784, now + 0.08);
+      osc.frequency.setValueAtTime(1046, now + 0.16);
+      gain.gain.setValueAtTime(0.2, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+      osc.start(now);
+      osc.stop(now + 0.3);
+    } else if (type === 'miss') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(180, now);
+      osc.frequency.exponentialRampToValueAtTime(75, now + 0.25);
+      gain.gain.setValueAtTime(0.2, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+      osc.start(now);
+      osc.stop(now + 0.25);
+    } else if (type === 'gameover') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(240, now);
+      osc.frequency.linearRampToValueAtTime(190, now + 0.18);
+      osc.frequency.linearRampToValueAtTime(130, now + 0.45);
+      gain.gain.setValueAtTime(0.22, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+      osc.start(now);
+      osc.stop(now + 0.5);
+    }
+  }
+  const SKINS = [
+    {
+      id: 'chef', icon: '🐱', tray: '🪵', type: 'free',
+      name: { ru: 'Кот-Сушист', en: 'Sushi Chef Cat' },
+      desc: { ru: 'Классический повар', en: 'Classic sushi chef' }
+    },
+    {
+      id: 'ninja', icon: '🥷', tray: '🗡️', type: 'score', req: 30,
+      name: { ru: 'Кот-Ниндзя', en: 'Ninja Cat' },
+      desc: { ru: 'Нужен рекорд 30 очков', en: 'Reach 30 high score' }
+    },
+    {
+      id: 'samurai', icon: '🐯', tray: '🛡️', type: 'ad', req: 2,
+      name: { ru: 'Кот-Самурай', en: 'Samurai Cat' },
+      desc: { ru: 'За 2 просмотра рекламы', en: 'Watch 2 ads to unlock' }
+    },
+    {
+      id: 'lucky', icon: '🦁', tray: '🪙', type: 'stars', price: 50,
+      name: { ru: 'Манэки-Нэко', en: 'Maneki-Neko' },
+      desc: { ru: 'Премиум (50 Stars)', en: 'Premium (50 Stars)' }
+    },
+    {
+      id: 'cyber', icon: '🤖', tray: '🛸', type: 'stars', price: 100,
+      name: { ru: 'Кибер-Кот', en: 'Cyber Cat' },
+      desc: { ru: 'Премиум (100 Stars)', en: 'Premium (100 Stars)' }
+    }
+  ];
+
+  const tgLang = tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code;
+  const defaultLang = (tgLang && tgLang.startsWith('ru')) ? 'ru' : (tgLang ? 'en' : 'ru');
+
+  let saveData = JSON.parse(localStorage.getItem('sushiCatSave')) || {
+    best: 0, adsWatched: 0, unlocked: ['chef'], equipped: 'chef', lang: defaultLang
+  };
+  if (!saveData.lang) saveData.lang = defaultLang;
+
+  function saveProgress() {
+    localStorage.setItem('sushiCatSave', JSON.stringify(saveData));
+  }
+
+  function t() {
+    return I18N[saveData.lang] || I18N.ru;
+  }
+
+  function applyLanguage() {
+    const tr = t();
+    document.documentElement.lang = saveData.lang;
+    document.title = tr.pageTitle;
+    document.getElementById('lang-btn').textContent = tr.langLabel;
+    document.getElementById('shop-btn').textContent = tr.shopBtn;
+    document.getElementById('title-start').textContent = tr.startTitle;
+    document.getElementById('desc-start').innerHTML = tr.startDesc;
+    document.getElementById('btn-play').textContent = tr.playBtn;
+    document.getElementById('btn-choose-cat').textContent = tr.chooseCatBtn;
+    document.getElementById('title-gameover').textContent = tr.gameoverTitle;
+    document.getElementById('final-score').textContent = tr.finalScore(score);
+    document.getElementById('revive-btn').textContent = tr.reviveBtn;
+    document.getElementById('btn-restart').textContent = tr.restartBtn;
+    document.getElementById('title-shop').textContent = tr.shopTitle;
+    document.getElementById('shop-stats').textContent = tr.shopStats(saveData.best, saveData.adsWatched);
+    document.getElementById('btn-close-shop').textContent = tr.closeBtn;
+
+    for (let i = 0; i < 4; i++) {
+      document.getElementById(`btn-${i}`).textContent = tr.controls[i];
+    }
+
+    if (!document.getElementById('shop-screen').classList.contains('hidden')) {
+      renderShop();
+    }
+  }
+
+  function toggleLang() {
+    saveData.lang = saveData.lang === 'ru' ? 'en' : 'ru';
+    saveProgress();
+    applyLanguage();
+  }
+
+  function showRewardedAd(onSuccess) {
+    const tr = t();
+    if (window.Adsgram) {
+      const AdController = window.Adsgram.init({ blockId: "ВАШ_BLOCK_ID" });
+      AdController.show().then(() => {
+        saveData.adsWatched += 1;
+        saveProgress();
+        onSuccess();
+      }).catch(() => {
+        alert(tr.adNotFinished);
+      });
+      return;
+    }
+
+    if (confirm(tr.adTestConfirm)) {
+      saveData.adsWatched += 1;
+      saveProgress();
+      onSuccess();
+    }
+  }
+
+  function buyWithStars(skin) {
+    const tr = t();
+    const skinName = skin.name[saveData.lang] || skin.name.ru;
+    if (tg && tg.openInvoice) {
+      alert(tr.starsBackendAlert(skinName, skin.price));
+    } else {
+      alert(tr.starsTgOnlyAlert(skin.price));
+    }
+  }
+
+  function openShop() {
+    isPlaying = false;
+    document.getElementById('shop-stats').textContent = t().shopStats(saveData.best, saveData.adsWatched);
+    renderShop();
+    document.getElementById('shop-screen').classList.remove('hidden');
+  }
+
+  function closeShop() {
+    document.getElementById('shop-screen').classList.add('hidden');
+    if (lives > 0 && score > 0) {
+      isPlaying = true;
+      lastTime = performance.now();
+      requestAnimationFrame(loop);
+    } else {
+      document.getElementById('start-screen').classList.remove('hidden');
+    }
+  }
+
+  function handleSkinAction(skinId) {
+    const skin = SKINS.find(s => s.id === skinId);
+    if (!skin) return;
+
+    if (saveData.unlocked.includes(skin.id)) {
+      saveData.equipped = skin.id;
+      saveProgress();
+      renderShop();
+      return;
+    }
+
+    if (skin.type === 'score' && saveData.best >= skin.req) {
+      saveData.unlocked.push(skin.id);
+      saveData.equipped = skin.id;
+      saveProgress();
+      renderShop();
+    } else if (skin.type === 'ad') {
+      if (saveData.adsWatched >= skin.req) {
+        saveData.unlocked.push(skin.id);
+        saveData.equipped = skin.id;
+        saveProgress();
+        renderShop();
+      } else {
+        showRewardedAd(() => {
+          document.getElementById('shop-stats').textContent = t().shopStats(saveData.best, saveData.adsWatched);
+          if (saveData.adsWatched >= skin.req) {
+            saveData.unlocked.push(skin.id);
+            saveData.equipped = skin.id;
+            saveProgress();
+          }
+          renderShop();
+        });
+      }
+    } else if (skin.type === 'stars') {
+      buyWithStars(skin);
+    }
+  }
+
+  function renderShop() {
+    const tr = t();
+    const list = document.getElementById('skins-list');
+    list.innerHTML = '';
+
+    SKINS.forEach(skin => {
+      if (skin.type === 'score' && saveData.best >= skin.req && !saveData.unlocked.includes(skin.id)) {
+        saveData.unlocked.push(skin.id);
+        saveProgress();
+      }
+
+      const isUnlocked = saveData.unlocked.includes(skin.id);
+      const isEquipped = saveData.equipped === skin.id;
+
+      let btnText = '';
+      let btnClass = 'skin-action';
+      let disabled = false;
+
+      if (isEquipped) {
+        btnText = tr.equipped;
+        btnClass += ' equipped';
+      } else if (isUnlocked) {
+        btnText = tr.select;
+      } else if (skin.type === 'score') {
+        btnText = `🔒 ${saveData.best}/${skin.req}`;
+        btnClass += ' locked';
+        disabled = true;
+      } else if (skin.type === 'ad') {
+        btnText = `🎬 ${saveData.adsWatched}/${skin.req}`;
+        btnClass += ' ad';
+      } else if (skin.type === 'stars') {
+        btnText = `⭐ ${skin.price}`;
+        btnClass += ' stars';
+      }
+
+      const skinName = skin.name[saveData.lang] || skin.name.ru;
+      const skinDesc = skin.desc[saveData.lang] || skin.desc.ru;
+
+      const card = document.createElement('div');
+      card.className = 'skin-card' + (isEquipped ? ' active' : '');
+      card.innerHTML = `<div class="skin-info"><div class="skin-icon">${skin.icon}</div><div><div class="skin-name">${skinName} ${skin.tray}</div><div class="skin-desc">${skinDesc}</div></div></div><button class="${btnClass}" ${disabled ? 'disabled' : ''} onclick="handleSkinAction('${skin.id}')">${btnText}</button>`;
+      list.appendChild(card);
+    });
+  }
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+
+  let score = 0;
+  let lives = 3;
+  let catPos = 0;
+  let items = [];
+  let floatingTexts = [];
+  let isPlaying = false;
+  let spawnTimer = 0;
+  let lastTime = 0;
+  let usedRevive = false;
+  let shakeTime = 0;
+
+  const FOODS = [
+    { emoji: '🍣', pts: 1, weight: 45 },
+    { emoji: '🍙', pts: 1, weight: 35 },
+    { emoji: '🍤', pts: 2, weight: 15 },
+    { emoji: '👑', pts: 5, weight: 5 }
+  ];
+
+  function resize() {
+    const area = document.getElementById('game-area');
+    canvas.width = area.clientWidth;
+    canvas.height = area.clientHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  function setPos(p) {
+    if (catPos !== p) {
+      catPos = p;
+      playSound('move');
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+    }
+    document.querySelectorAll('.ctrl-btn').forEach((btn, idx) => {
+      btn.classList.toggle('active', idx === p);
+    });
+  }
+
+  window.addEventListener('keydown', (e) => {
+    const key = e.key.toLowerCase();
+    if (key === 'q' || key === '7' || key === 'й') setPos(0);
+    if (key === 'e' || key === '9' || key === 'у') setPos(1);
+    if (key === 'a' || key === '1' || key === 'ф') setPos(2);
+    if (key === 'd' || key === '3' || key === 'в') setPos(3);
+  });
+
+  function updateUI() {
+    document.getElementById('score').textContent = score;
+    document.getElementById('best').textContent = saveData.best;
+    document.getElementById('lives').textContent = '❤️'.repeat(Math.max(0, lives)) + '🖤'.repeat(Math.max(0, 3 - lives));
+  }
+
+  function startGame() {
+    initAudio();
+    score = 0;
+    lives = 3;
+    items = [];
+    floatingTexts = [];
+    spawnTimer = 0.5;
+    usedRevive = false;
+    isPlaying = true;
+    setPos(0);
+
+    document.getElementById('start-screen').classList.add('hidden');
+    document.getElementById('gameover-screen').classList.add('hidden');
+    document.getElementById('revive-btn').classList.remove('hidden');
+    updateUI();
+
+    lastTime = performance.now();
+    requestAnimationFrame(loop);
+  }
+
+  function watchAdForLife() {
+    showRewardedAd(() => {
+      lives = 1;
+      usedRevive = true;
+      isPlaying = true;
+      items = [];
+      document.getElementById('gameover-screen').classList.add('hidden');
+      updateUI();
+      lastTime = performance.now();
+      requestAnimationFrame(loop);
+    });
+  }
+
+  function pickRandomFood() {
+    const totalWeight = FOODS.reduce((sum, f) => sum + f.weight, 0);
+    let r = Math.random() * totalWeight;
+    for (const f of FOODS) {
+      if (r < f.weight) return f;
+      r -= f.weight;
+    }
+    return FOODS[0];
+  }
+
+  function spawnItem() {
+    const lane = Math.floor(Math.random() * 4);
+    const food = pickRandomFood();
+    items.push({
+      lane: lane,
+      progress: 0,
+      emoji: food.emoji,
+      pts: food.pts,
+      rotation: 0
+    });
+  }
+
+  function getLaneCoords(lane, w, h) {
+    const isLeft = lane === 0 || lane === 2;
+    const isTop = lane === 0 || lane === 1;
+
+    const startX = isLeft ? 15 : w - 15;
+    const endX = isLeft ? w * 0.34 : w * 0.66;
+
+    const startY = isTop ? h * 0.22 : h * 0.56;
+    const endY = isTop ? h * 0.38 : h * 0.72;
+
+    return { startX, startY, endX, endY };
+  }
+
+  function addFloatingText(x, y, text, color) {
+    floatingTexts.push({ x, y, text, color, alpha: 1 });
+  }
+
+  function triggerGameOver() {
+    isPlaying = false;
+    playSound('gameover');
+    if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
+
+    if (score > saveData.best) {
+      saveData.best = score;
+      saveProgress();
+    }
+    updateUI();
+
+    document.getElementById('final-score').textContent = t().finalScore(score);
+    if (usedRevive) {
+      document.getElementById('revive-btn').classList.add('hidden');
+    }
+    document.getElementById('gameover-screen').classList.remove('hidden');
+  }
+
+  function update(dt) {
+    if (shakeTime > 0) shakeTime -= dt;
+
+    const speedMultiplier = 1 + Math.min(score * 0.015, 1.8);
+    const spawnInterval = Math.max(0.42, 1.35 - score * 0.012);
+    const itemSpeed = 0.45 * speedMultiplier;
+
+    spawnTimer -= dt;
+    if (spawnTimer <= 0) {
+      spawnItem();
+      spawnTimer = spawnInterval;
+    }
+
+    const w = canvas.width;
+    const h = canvas.height;
+
+    for (let i = items.length - 1; i >= 0; i--) {
+      const it = items[i];
+      it.progress += itemSpeed * dt;
+      it.rotation += (it.lane % 2 === 0 ? 3 : -3) * dt;
+
+      if (it.progress >= 1) {
+        const coords = getLaneCoords(it.lane, w, h);
+
+        if (catPos === it.lane) {
+          score += it.pts;
+          if (score > saveData.best) {
+            saveData.best = score;
+            saveProgress();
+          }
+          playSound(it.pts >= 5 ? 'bonus' : 'catch');
+          if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
+          addFloatingText(coords.endX, coords.endY - 25, `+${it.pts}`, it.pts >= 5 ? '#ffd54f' : '#81c784');
+        } else {
+          lives -= 1;
+          shakeTime = 0.25;
+          playSound('miss');
+          if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('warning');
+          addFloatingText(coords.endX, coords.endY + 10, '💥', '#ff5252');
+
+          if (lives <= 0) {
+            updateUI();
+            triggerGameOver();
+            return;
+          }
+        }
+        updateUI();
+        items.splice(i, 1);
+      }
+    }
+
+    for (let i = floatingTexts.length - 1; i >= 0; i--) {
+      const ft = floatingTexts[i];
+      ft.y -= 45 * dt;
+      ft.alpha -= 1.4 * dt;
+      if (ft.alpha <= 0) floatingTexts.splice(i, 1);
+    }
+  }
+
+  function draw() {
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    ctx.save();
+    if (shakeTime > 0) {
+      const dx = (Math.random() - 0.5) * 10;
+      const dy = (Math.random() - 0.5) * 10;
+      ctx.translate(dx, dy);
+    }
+
+    for (let lane = 0; lane < 4; lane++) {
+      const c = getLaneCoords(lane, w, h);
+      ctx.beginPath();
+      ctx.moveTo(c.startX, c.startY + 16);
+      ctx.lineTo(c.endX, c.endY + 16);
+      ctx.lineWidth = 10;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = catPos === lane ? '#ff9800' : '#4a3f6b';
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(c.startX, c.startY + 14);
+      ctx.lineTo(c.endX, c.endY + 14);
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(255,255,255,0.2)';
+      ctx.stroke();
+    }
+
+    const currentSkin = SKINS.find(s => s.id === saveData.equipped) || SKINS[0];
+    const isLeft = catPos === 0 || catPos === 2;
+
+    const catX = w * 0.5 + (isLeft ? -14 : 14);
+    const catY = h * 0.54;
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.35)';
+    ctx.beginPath();
+    ctx.ellipse(catX, catY + 46, 36, 10, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.save();
+    ctx.translate(catX, catY);
+    if (!isLeft) ctx.scale(-1, 1);
+    ctx.font = '74px serif';
+    ctx.fillText(currentSkin.icon, 0, 0);
+    ctx.restore();
+
+    const activeLane = getLaneCoords(catPos, w, h);
+    ctx.font = '34px serif';
+    ctx.fillText(currentSkin.tray, activeLane.endX, activeLane.endY + 4);
+
+    items.forEach(it => {
+      const c = getLaneCoords(it.lane, w, h);
+      const x = c.startX + (c.endX - c.startX) * it.progress;
+      const y = c.startY + (c.endY - c.startY) * it.progress;
+
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(it.rotation);
+      ctx.font = '32px serif';
+      ctx.fillText(it.emoji, 0, 0);
+      ctx.restore();
+    });
+
+    floatingTexts.forEach(ft => {
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, ft.alpha);
+      ctx.font = 'bold 22px sans-serif';
+      ctx.fillStyle = ft.color;
+      ctx.fillText(ft.text, ft.x, ft.y);
+      ctx.restore();
+    });
+
+    ctx.restore();
+  }
+
+  function loop(now) {
+    if (!isPlaying) return;
+    const dt = Math.min((now - lastTime) / 1000, 0.1);
+    lastTime = now;
+
+    update(dt);
+    if (isPlaying) {
+      draw();
+      requestAnimationFrame(loop);
+    }
+  }
+
+  applyLanguage();
+  updateUI();
+  draw();
+</script>
+</body>
+</html>
