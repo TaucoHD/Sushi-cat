@@ -225,12 +225,12 @@
       desc: { ru: 'Классический повар и бамбуковая доска', en: 'Classic chef with bamboo board' }
     },
     {
-      id: 'ninja', type: 'score', req: 30,
+      id: 'ninja', type: 'score', req: 300,
       fur: '#343a40', furDark: '#212529', belly: '#495057',
       outfit: '#1a1d20', apron: '#c0392b', hat: 'ninja',
       trayColor: '#2c3e50', trayBorder: '#e74c3c',
       name: { ru: 'Кот-Ниндзя', en: 'Ninja Cat' },
-      desc: { ru: 'Нужен рекорд 30 очков', en: 'Reach 30 high score' }
+      desc: { ru: 'Нужен рекорд 300 очков', en: 'Reach 300 high score' }
     },
     {
       id: 'samurai', type: 'ad', req: 2,
@@ -241,20 +241,28 @@
       desc: { ru: 'За 2 просмотра рекламы', en: 'Watch 2 ads to unlock' }
     },
     {
-      id: 'lucky', type: 'stars', price: 50,
+      id: 'lucky', type: 'stars', price: 25,
       fur: '#ffd54f', furDark: '#ffb300', belly: '#fffde7',
       outfit: '#e53935', apron: '#ffca28', hat: 'lucky',
       trayColor: '#ffca28', trayBorder: '#e65100',
       name: { ru: 'Манэки-Нэко', en: 'Maneki-Neko' },
-      desc: { ru: 'Золотой кот удачи (50 Stars)', en: 'Golden lucky cat (50 Stars)' }
+      desc: { ru: 'Золотой кот удачи (25 Stars)', en: 'Golden lucky cat (25 Stars)' }
     },
     {
-      id: 'cyber', type: 'stars', price: 100,
+      id: 'cyber', type: 'stars', price: 50,
       fur: '#cfd8dc', furDark: '#90a4ae', belly: '#eceff1',
       outfit: '#263238', apron: '#00e5ff', hat: 'cyber',
       trayColor: '#00bcd4', trayBorder: '#e0f7fa',
       name: { ru: 'Кибер-Кот', en: 'Cyber Cat' },
-      desc: { ru: 'Неоновый кот будущего (100 Stars)', en: 'Neon future cat (100 Stars)' }
+      desc: { ru: 'Неоновый кот будущего (50 Stars)', en: 'Neon future cat (50 Stars)' }
+    },
+    {
+      id: 'dog', type: 'stars', price: 100, isDog: true,
+      fur: '#d9822b', furDark: '#8d4910', belly: '#fff8e7',
+      outfit: '#2e7d32', apron: '#ffca28', hat: 'dog',
+      trayColor: '#8d6e63', trayBorder: '#3e2723',
+      name: { ru: 'Пёс-Грильмастер', en: 'Grill Master Dog' },
+      desc: { ru: 'Эксклюзив: свои мясные блюда (100 Stars)', en: 'Exclusive: custom meat dishes (100 Stars)' }
     }
   ];
 
@@ -327,22 +335,35 @@
     c.save();
     c.translate(dirX * 4, -14);
 
-    c.fillStyle = skin.fur;
+        c.fillStyle = skin.fur;
     c.strokeStyle = '#1b1424';
     c.lineWidth = 2.5;
-    c.beginPath();
-    c.moveTo(-25, -12); c.lineTo(-29, -36); c.lineTo(-8, -23); c.closePath();
-    c.fill(); c.stroke();
 
-    c.beginPath();
-    c.moveTo(25, -12); c.lineTo(29, -36); c.lineTo(8, -23); c.closePath();
-    c.fill(); c.stroke();
+    if (skin.isDog) {
+      // Висячие уши собаки по бокам головы
+      c.fillStyle = skin.furDark;
+      c.beginPath();
+      c.ellipse(-28, -2, 8, 18, 0.25, 0, Math.PI * 2);
+      c.fill(); c.stroke();
+      c.beginPath();
+      c.ellipse(28, -2, 8, 18, -0.25, 0, Math.PI * 2);
+      c.fill(); c.stroke();
+    } else {
+      // Острые кошачьи уши
+      c.beginPath();
+      c.moveTo(-25, -12); c.lineTo(-29, -36); c.lineTo(-8, -23); c.closePath();
+      c.fill(); c.stroke();
 
-    c.fillStyle = skin.id === 'cyber' ? '#00e5ff' : '#ffab91';
-    c.beginPath();
-    c.moveTo(-22, -15); c.lineTo(-25, -29); c.lineTo(-12, -21); c.fill();
-    c.beginPath();
-    c.moveTo(22, -15); c.lineTo(25, -29); c.lineTo(12, -21); c.fill();
+      c.beginPath();
+      c.moveTo(25, -12); c.lineTo(29, -36); c.lineTo(8, -23); c.closePath();
+      c.fill(); c.stroke();
+
+      c.fillStyle = skin.id === 'cyber' ? '#00e5ff' : '#ffab91';
+      c.beginPath();
+      c.moveTo(-22, -15); c.lineTo(-25, -29); c.lineTo(-12, -21); c.fill();
+      c.beginPath();
+      c.moveTo(22, -15); c.lineTo(25, -29); c.lineTo(12, -21); c.fill();
+    }
 
     c.fillStyle = skin.fur;
     c.beginPath();
@@ -488,10 +509,70 @@
     c.restore();
   }
 
-  function drawFoodItem(c, type, x, y, rotation) {
+    function drawFoodItem(c, type, x, y, rotation) {
     c.save();
     c.translate(x, y);
     c.rotate(rotation);
+
+    const isDogSkin = saveData.equipped === 'dog';
+
+    if (isDogSkin) {
+      if (type === 'maki') {
+        // Сахарная косточка (+1)
+        c.fillStyle = '#fff8e1';
+        c.strokeStyle = '#5d4037';
+        c.lineWidth = 2;
+        c.beginPath();
+        c.roundRect(-12, -4, 24, 8, 3);
+        c.fill(); c.stroke();
+        c.beginPath();
+        c.arc(-13, -5, 4.5, 0, Math.PI * 2);
+        c.arc(-13, 5, 4.5, 0, Math.PI * 2);
+        c.arc(13, -5, 4.5, 0, Math.PI * 2);
+        c.arc(13, 5, 4.5, 0, Math.PI * 2);
+        c.fill(); c.stroke();
+      } else if (type === 'nigiri') {
+        // Сочный стейк (+1)
+        c.fillStyle = '#c62828';
+        c.strokeStyle = '#ffffff';
+        c.lineWidth = 2.5;
+        c.beginPath();
+        c.ellipse(0, 0, 16, 11, -0.2, 0, Math.PI * 2);
+        c.fill(); c.stroke();
+        c.fillStyle = '#fff8e1';
+        c.beginPath();
+        c.arc(-6, -2, 3.5, 0, Math.PI * 2);
+        c.fill();
+      } else if (type === 'tempura') {
+        // Бургер (+2)
+        c.fillStyle = '#ffb74d';
+        c.beginPath();
+        c.arc(0, -2, 14, Math.PI, 0);
+        c.fill();
+        c.fillStyle = '#66bb6a';
+        c.fillRect(-15, -2, 30, 3);
+        c.fillStyle = '#5d4037';
+        c.fillRect(-14, 1, 28, 5);
+        c.fillStyle = '#ffb74d';
+        c.beginPath();
+        c.roundRect(-14, 6, 28, 5, 3);
+        c.fill();
+      } else if (type === 'crown') {
+        // Золотой кубок чемпиона (+5)
+        c.fillStyle = '#ffd54f';
+        c.strokeStyle = '#e65100';
+        c.lineWidth = 2;
+        c.beginPath();
+        c.moveTo(-11, -11); c.lineTo(11, -11);
+        c.lineTo(7, 2); c.lineTo(-7, 2);
+        c.closePath();
+        c.fill(); c.stroke();
+        c.fillRect(-2.5, 2, 5, 7);
+        c.fillRect(-8, 9, 16, 4);
+      }
+      c.restore();
+      return;
+    }
 
     if (type === 'maki') {
       c.fillStyle = '#1b262c';
