@@ -10,6 +10,12 @@
     s.src = 'https://' + 'telegram.org' + '/js/telegram-web-app.js';
     document.head.appendChild(s);
   })();
+<script>
+  (function() {
+    var adScript = document.createElement('script');
+    adScript.src = 'https://' + 'sad.adsgram.ai' + '/js/sad.min.js';
+    document.head.appendChild(adScript);
+  })();
 </script>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
@@ -824,10 +830,17 @@
   }
 
   function showRewardedAd(onSuccess) {
-    if (confirm(t().adTestConfirm)) {
-      saveData.adsWatched += 1;
-      saveProgress();
-      onSuccess();
+    if (window.Adsgram) {
+      const AdController = window.Adsgram.init({ blockId: "63939" });
+      AdController.show().then(() => {
+        saveData.adsWatched += 1;
+        saveProgress();
+        onSuccess();
+      }).catch(() => {
+        alert(saveData.lang === 'en' ? 'Ad is not ready or was skipped.' : 'Реклама не загрузилась или была закрыта раньше времени.');
+      });
+    } else {
+      alert(saveData.lang === 'en' ? 'Ad module is loading, try again in a second.' : 'Рекламный модуль ещё загружается, попробуйте через секунду.');
     }
   }
 
@@ -1329,5 +1342,3 @@
 </script>
 </body>
 </html>
-
-
