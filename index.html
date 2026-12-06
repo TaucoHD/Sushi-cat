@@ -1,4 +1,4 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
@@ -847,15 +847,41 @@
     }
   }
 
-  function buyWithStars(skin) {
+    function buyWithStars(skin) {
     const tr = t();
-    const skinName = skin.name[saveData.lang] || skin.name.ru;
-    if (tg && tg.openInvoice) {
-      alert(tr.starsBackendAlert(skinName, skin.price));
-    } else {
+    if (!tg || !tg.openInvoice) {
       alert(tr.starsTgOnlyAlert(skin.price));
+      return;
     }
+
+    var sl = String.fromCharCode(47);
+    const workerUrl = 'https:' + sl + sl + 'sushi-stars.jessica-kile.workers.dev?skin=' + skin.id;
+
+    fetch(workerUrl)
+      .then(res => res.json())
+      .then(data => {
+        if (data && data.invoiceUrl) {
+          tg.openInvoice(data.invoiceUrl, (status) => {
+            if (status === 'paid') {
+              if (!saveData.unlocked.includes(skin.id)) {
+                saveData.unlocked.push(skin.id);
+              }
+              saveData.equipped = skin.id;
+              saveProgress();
+              renderShop();
+              draw();
+              playSound('bonus');
+            }
+          });
+        } else {
+          alert(saveData.lang === 'en' ? 'Error creating invoice.' : 'Не удалось создать счёт на оплату.');
+        }
+      })
+      .catch(() => {
+        alert(saveData.lang === 'en' ? 'Server connection error.' : 'Ошибка связи с сервером оплаты.');
+      });
   }
+
 
     function openShop() {
     isPlaying = false;
@@ -1345,3 +1371,4 @@
 </script>
 </body>
 </html>
+
