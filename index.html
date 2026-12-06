@@ -22,12 +22,12 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
   html, body { background: #120c18; color: #fff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; overflow: hidden; overscroll-behavior: none; height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
-  #header { display: flex; justify-content: space-between; align-items: center; padding: 82px 12px 10px; background: linear-gradient(180deg, #2a1b38 0%, #1f1429 100%); border-bottom: 2px solid #4a3363; font-size: 14px; font-weight: bold; z-index: 10; max-width: 500px; width: 100%; margin: 0 auto; flex-shrink: 0; gap: 6px; box-shadow: 0 4px 15px rgba(0,0,0,0.4); }
-  .stat-box { display: flex; align-items: center; gap: 5px; white-space: nowrap; flex-shrink: 0; background: rgba(0,0,0,0.28); padding: 5px 9px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.08); }
-  .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-  .icon-btn { background: #38274a; border: 1px solid #5c4278; color: white; padding: 6px 9px; border-radius: 10px; font-size: 13px; font-weight: bold; cursor: pointer; transition: transform 0.1s; }
+    #header { display: flex; justify-content: space-between; align-items: center; padding: 80px 8px 8px; background: linear-gradient(180deg, #2a1b38 0%, #1f1429 100%); border-bottom: 2px solid #4a3363; font-size: 13px; font-weight: bold; z-index: 10; max-width: 500px; width: 100%; margin: 0 auto; flex-shrink: 0; gap: 4px; box-shadow: 0 4px 15px rgba(0,0,0,0.4); }
+  .stat-box { display: flex; align-items: center; gap: 4px; white-space: nowrap; flex-shrink: 0; background: rgba(0,0,0,0.28); padding: 5px 7px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.08); font-size: 12.5px; }
+  .header-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+  .icon-btn { background: #38274a; border: 1px solid #5c4278; color: white; padding: 5px 7px; border-radius: 9px; font-size: 12px; font-weight: bold; cursor: pointer; transition: transform 0.1s; white-space: nowrap; }
   .icon-btn:active { transform: scale(0.94); }
-  #shop-btn { background: linear-gradient(135deg, #ff9800, #f44336); border: none; color: white; padding: 7px 12px; border-radius: 10px; font-weight: bold; font-size: 13px; cursor: pointer; box-shadow: 0 3px 10px rgba(244, 67, 54, 0.35); transition: transform 0.1s; }
+  #shop-btn { background: linear-gradient(135deg, #ff9800, #f44336); border: none; color: white; padding: 6px 9px; border-radius: 9px; font-weight: bold; font-size: 12px; cursor: pointer; box-shadow: 0 3px 10px rgba(244, 67, 54, 0.35); transition: transform 0.1s; white-space: nowrap; }
   #shop-btn:active { transform: scale(0.94); }
   #game-area { position: relative; flex: 1; min-height: 0; width: 100%; max-width: 500px; margin: 0 auto; background: #1c1524; overflow: hidden; touch-action: manipulation; }
   canvas { display: block; width: 100%; height: 100%; }
@@ -104,7 +104,7 @@
     <button class="btn" id="btn-restart" onclick="startGame()">🔄 Играть снова</button>
   </div>
 
-  <div id="shop-screen" class="overlay hidden">
+   <div id="shop-screen" class="overlay hidden">
     <h1 id="title-shop">🛍 Скины Кота</h1>
     <p id="shop-stats">Рекорд: 0 | Реклам: 0</p>
     <div id="skins-list"></div>
@@ -871,17 +871,44 @@
     c.fillRect(lx + sway - 8, lcdY + 40, 16, 4);
   }
 
+    function toggleRulesModal(show) {
+    document.getElementById('rules-modal').classList.toggle('hidden', !show);
+  }
+
+  function goToMainMenu() {
+    isPlaying = false;
+    score = 0;
+    streak = 0;
+    lives = 3;
+    items = [];
+    droppedItems = [];
+    particles = [];
+    floatingTexts = [];
+    document.getElementById('gameover-screen').classList.add('hidden');
+    document.getElementById('controls').classList.add('controls-hidden');
+    document.getElementById('start-screen').classList.remove('hidden');
+    updateUI();
+    applyLanguage();
+    drawHeroPreview();
+    draw();
+  }
+
   function applyLanguage() {
     const tr = t();
+    const isEn = saveData.lang === 'en';
     document.documentElement.lang = saveData.lang;
     document.title = tr.pageTitle;
     document.getElementById('lang-btn').textContent = tr.langLabel;
     document.getElementById('shop-btn').textContent = tr.shopBtn;
     document.getElementById('title-start').textContent = tr.startTitle;
     document.getElementById('desc-start').innerHTML = tr.startDesc;
-    document.getElementById('btn-play').textContent = tr.playBtn;
-    document.getElementById('btn-choose-cat').textContent = tr.chooseCatBtn;
+    document.getElementById('btn-play').textContent = isEn ? '▶ Play' : '▶ Играть';
+    document.getElementById('btn-choose-cat').textContent = isEn ? '🛍 Skins & Heroes' : '🛍 Скины и герои';
     document.getElementById('btn-invite').textContent = tr.inviteBtn;
+    document.getElementById('start-record-badge').textContent = isEn ? `🏆 Best Record: ${saveData.best}` : `🏆 Рекорд: ${saveData.best}`;
+    document.getElementById('btn-how-to-play').textContent = isEn ? '❓ How to Play' : '❓ Правила игры';
+    document.getElementById('title-rules').textContent = isEn ? '📖 Rules' : '📖 Правила';
+    document.getElementById('btn-close-rules').textContent = isEn ? 'Got it!' : 'Понятно!';
     document.getElementById('title-gameover').textContent = tr.gameoverTitle;
     document.getElementById('final-score-label').textContent = tr.finalScoreLabel;
     document.getElementById('final-score').textContent = tr.finalScore(score);
@@ -889,6 +916,7 @@
     document.getElementById('btn-share-score').textContent = tr.shareBtn;
     document.getElementById('revive-btn').textContent = tr.reviveBtn;
     document.getElementById('btn-restart').textContent = tr.restartBtn;
+    document.getElementById('btn-to-menu').textContent = isEn ? '🏠 Main Menu' : '🏠 В главное меню';
     document.getElementById('title-shop').textContent = tr.shopTitle;
     document.getElementById('shop-stats').textContent = tr.shopStats(saveData.best, saveData.adsWatched);
     document.getElementById('btn-close-shop').textContent = tr.closeBtn;
