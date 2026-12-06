@@ -6,18 +6,19 @@
 <title>Кот-Сушист / Sushi Cat</title>
 <script>
   (function() {
-    var s = document.createElement('script');
-    s.src = 'https://' + 'telegram.org' + '/js/telegram-web-app.js';
-    document.head.appendChild(s);
-  })();
-<script>
-  (function() {
-    var adScript = document.createElement('script');
-    adScript.src = 'https://' + 'sad.adsgram.ai' + '/js/sad.min.js';
-    document.head.appendChild(adScript);
+    var sl = String.fromCharCode(47);
+    var s1 = document.createElement('script');
+    s1.src = 'https:' + sl + sl + 'telegram.org' + sl + 'js' + sl + 'telegram-web-app.js';
+    s1.onload = function() {
+      if (typeof initTelegramApp === 'function') initTelegramApp();
+    };
+    document.head.appendChild(s1);
+
+    var s2 = document.createElement('script');
+    s2.src = 'https:' + sl + sl + 'sad.adsgram.ai' + sl + 'js' + sl + 'sad.min.js';
+    document.head.appendChild(s2);
   })();
 </script>
-<style>
   * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
     html, body { background: #14101a; color: #fff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; overflow: hidden; overscroll-behavior: none; height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
         #header { display: flex; justify-content: space-between; align-items: center; padding: 82px 10px 8px; background: #22192e; border-bottom: 2px solid #3c2b52; font-size: 13px; font-weight: bold; z-index: 10; max-width: 500px; width: 100%; margin: 0 auto; flex-shrink: 0; gap: 4px; }
@@ -114,14 +115,15 @@
   setTimeout(initTelegramApp, 300);
 
   function inviteFriend() {
-    const botUsername = 'SushiCatPlay_bot';
+    var sl = String.fromCharCode(47);
+    const botUsername = 'SushiCatChefGame_bot';
     const userId = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id) || 'player';
-    const domain = 'https://' + 't.me' + '/';
-    const inviteUrl = domain + botUsername + '?startapp=ref_' + userId;
+    const domain = 'https:' + sl + sl + 't.me' + sl;
+    const inviteUrl = domain + botUsername + sl + 'Game?startapp=ref_' + userId;
     const shareText = saveData.lang === 'en'
       ? 'Play Sushi Cat with me! Catch rolls and beat my high score!'
       : 'Сыграй со мной в «Кот-Сушист»! Лови роллы и побей мой рекорд!';
-    const fullShareLink = domain + 'share/url?url=' + encodeURIComponent(inviteUrl) + '&text=' + encodeURIComponent(shareText);
+    const fullShareLink = domain + 'share' + sl + 'url?url=' + encodeURIComponent(inviteUrl) + '&text=' + encodeURIComponent(shareText);
 
     if (tg && tg.openTelegramLink) {
       tg.openTelegramLink(fullShareLink);
@@ -1342,3 +1344,5 @@
 </script>
 </body>
 </html>
+
+
