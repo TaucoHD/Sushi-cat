@@ -443,175 +443,166 @@
     { startX:  2.65, startY: 0.55, endX:  1.15, endY: -0.42, catX:  0.78, catY: -0.58 }
   ];
   function build3DCharacter(skin) {
+    // Premium stylized character built from smooth, layered meshes.
+    // Keep the same root origin/scale so existing gameplay positioning remains unchanged.
     const root = new THREE.Group();
-    const furMat = new THREE.MeshStandardMaterial({ color: skin.fur, roughness: 0.55 });
-    const furDarkMat = new THREE.MeshStandardMaterial({ color: skin.furDark, roughness: 0.6 });
-    const bellyMat = new THREE.MeshStandardMaterial({ color: skin.belly, roughness: 0.65 });
-    const outfitMat = new THREE.MeshStandardMaterial({ color: skin.outfit, roughness: 0.5 });
-    const apronMat = new THREE.MeshStandardMaterial({ color: skin.apron, roughness: 0.45 });
-    const blackMat = new THREE.MeshStandardMaterial({ color: 0x141418, roughness: 0.25 });
-    const whiteMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.2 });
-    const pinkMat = new THREE.MeshStandardMaterial({ color: 0xff8a80, roughness: 0.4 });
+    const mat = (color, roughness = 0.48, metalness = 0) =>
+      new THREE.MeshStandardMaterial({ color, roughness, metalness });
+    const furMat = mat(skin.fur, 0.72);
+    const furDarkMat = mat(skin.furDark, 0.76);
+    const bellyMat = mat(skin.belly, 0.62);
+    const outfitMat = mat(skin.outfit, 0.58);
+    const apronMat = mat(skin.apron, 0.5);
+    const blackMat = mat(0x17151b, 0.18);
+    const whiteMat = mat(0xfffdf8, 0.3);
+    const pinkMat = mat(0xff91a4, 0.4);
+    const goldMat = mat(0xe6b84f, 0.24, 0.72);
+    const darkLineMat = mat(0x49302b, 0.65);
 
-    // Ножки
-    [-0.18, 0.18].forEach(lx => {
-      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.12, 0.34, 14), furMat);
-      leg.position.set(lx, -0.72, 0.02);
-      leg.castShadow = true;
-      const foot = new THREE.Mesh(new THREE.SphereGeometry(0.14, 14, 10), bellyMat);
-      foot.scale.set(0.95, 0.6, 1.35);
-      foot.position.set(lx, -0.87, 0.08);
-      root.add(leg, foot);
+    function ellipsoid(parent, material, position, scale, segments = 28) {
+      const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, segments, Math.max(16, Math.floor(segments * 0.72))), material);
+      mesh.position.set(position[0], position[1], position[2]);
+      mesh.scale.set(scale[0], scale[1], scale[2]);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      parent.add(mesh);
+      return mesh;
+    }
+    function roundedBox(parent, material, position, size) {
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(size[0], size[1], size[2], 3, 3, 2), material);
+      mesh.position.set(position[0], position[1], position[2]);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      parent.add(mesh);
+      return mesh;
+    }
+    function tube(parent, points, radius, material, tubularSegments = 20) {
+      const curve = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(p[0], p[1], p[2])));
+      const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, tubularSegments, radius, 8, false), material);
+      mesh.castShadow = true;
+      parent.add(mesh);
+      return mesh;
+    }
+
+    // Tail curves out from behind the body and remains visible in the front view.
+    tube(root, [[-0.27,-0.42,-0.12],[-0.55,-0.34,-0.18],[-0.66,-0.06,-0.17],[-0.58,0.08,-0.12]], 0.075, furMat, 24);
+    ellipsoid(root, bellyMat, [-0.58,0.08,-0.12], [0.078,0.078,0.078], 18);
+
+    // Rounded body, little feet and a soft cream belly.
+    ellipsoid(root, outfitMat, [0,-0.25,0], [0.43,0.56,0.34], 32);
+    ellipsoid(root, bellyMat, [0,-0.36,0.305], [0.275,0.34,0.075], 28);
+    [-0.2,0.2].forEach(x => {
+      ellipsoid(root, furMat, [x,-0.69,0.015], [0.135,0.19,0.14], 22);
+      ellipsoid(root, bellyMat, [x,-0.83,0.11], [0.16,0.105,0.19], 22);
+      [-0.045,0,0.045].forEach(dx => ellipsoid(root, furDarkMat, [x+dx,-0.865,0.27], [0.012,0.018,0.008], 10));
     });
 
-    // Тело в кимоно
-    const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.44, 0.88, 20), outfitMat);
-    torso.position.y = -0.18;
-    torso.castShadow = true;
-    root.add(torso);
-
-    // Воротник кимоно (V-вырез)
-    const collarL = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.42, 0.08), apronMat);
-    collarL.position.set(-0.08, 0.12, 0.33);
+    // Apron: chest bib, rounded lower panel, piping, buttons and waist ties.
+    const apronLower = roundedBox(root, apronMat, [0,-0.39,0.365], [0.57,0.55,0.105]);
+    apronLower.rotation.x = -0.06;
+    roundedBox(root, apronMat, [0,-0.035,0.335], [0.39,0.34,0.095]);
+    roundedBox(root, goldMat, [0,-0.17,0.424], [0.48,0.035,0.018]);
+    [-0.14,0.14].forEach(x => ellipsoid(root, goldMat, [x,-0.045,0.397], [0.027,0.027,0.018], 14));
+    const collarL = roundedBox(root, whiteMat, [-0.105,0.16,0.31], [0.17,0.28,0.075]);
     collarL.rotation.z = -0.35;
-    const collarR = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.42, 0.08), apronMat);
-    collarR.position.set(0.08, 0.12, 0.33);
+    const collarR = roundedBox(root, whiteMat, [0.105,0.16,0.31], [0.17,0.28,0.075]);
     collarR.rotation.z = 0.35;
-    root.add(collarL, collarR);
+    tube(root, [[-0.24,-0.08,0.36],[-0.34,-0.13,0.32],[-0.38,-0.2,0.28]], 0.035, apronMat, 12);
+    tube(root, [[0.24,-0.08,0.36],[0.34,-0.13,0.32],[0.38,-0.2,0.28]], 0.035, apronMat, 12);
 
-    // Фартук и пояс-оби
-    const apron = new THREE.Mesh(new THREE.CylinderGeometry(0.335, 0.45, 0.56, 20, 1, false, -0.85, 1.7), apronMat);
-    apron.position.y = -0.28;
-    const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.365, 0.375, 0.13, 20), furDarkMat);
-    belt.position.y = -0.02;
-    root.add(apron, belt);
+    // Head pivot allows gentle idle movement without changing the gameplay root.
+    const headGroup = new THREE.Group();
+    headGroup.position.set(0,0.55,0);
+    root.add(headGroup);
+    root.userData.headGroup = headGroup;
 
-    // Хвостик сбоку (виден спереди)
-    const tail = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 0.62, 12), furDarkMat);
-    tail.position.set(-0.42, -0.32, -0.18);
-    tail.rotation.z = 0.55;
-    tail.rotation.x = -0.25;
-    const tailTip = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 10), bellyMat);
-    tailTip.position.set(-0.58, -0.05, -0.25);
-    root.add(tail, tailTip);
+    ellipsoid(headGroup, furMat, [0,0.16,0.02], [0.53,0.49,0.43], 40);
+    ellipsoid(headGroup, furMat, [-0.34,-0.015,0.235], [0.23,0.205,0.205], 28);
+    ellipsoid(headGroup, furMat, [0.34,-0.015,0.235], [0.23,0.205,0.205], 28);
+    ellipsoid(headGroup, bellyMat, [-0.115,-0.075,0.395], [0.19,0.145,0.115], 28);
+    ellipsoid(headGroup, bellyMat, [0.115,-0.075,0.395], [0.19,0.145,0.115], 28);
+    ellipsoid(headGroup, whiteMat, [0,-0.19,0.375], [0.22,0.105,0.09], 24);
 
-    // Голова и объёмные щёчки
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.46, 24, 20), furMat);
-    head.scale.set(1.08, 0.94, 0.98);
-    head.position.y = 0.66;
-    head.castShadow = true;
-    root.add(head);
+    // Glossy eyes with layered pupils and multiple catchlights.
+    [-0.205,0.205].forEach(x => {
+      ellipsoid(headGroup, whiteMat, [x,0.205,0.397], [0.105,0.135,0.065], 24);
+      ellipsoid(headGroup, blackMat, [x,0.205,0.45], [0.078,0.112,0.052], 24);
+      ellipsoid(headGroup, whiteMat, [x-0.022,0.252,0.492], [0.026,0.032,0.014], 14);
+      ellipsoid(headGroup, whiteMat, [x+0.025,0.17,0.492], [0.012,0.015,0.009], 10);
+    });
+    ellipsoid(headGroup, pinkMat, [0,-0.105,0.51], [0.067,0.047,0.045], 20);
+    tube(headGroup, [[0,-0.145,0.505],[0,-0.19,0.5],[-0.045,-0.215,0.485]], 0.009, darkLineMat, 10);
+    tube(headGroup, [[0,-0.19,0.5],[0.045,-0.215,0.485]], 0.009, darkLineMat, 10);
 
-    const cheekL = new THREE.Mesh(new THREE.SphereGeometry(0.21, 16, 14), furMat);
-    cheekL.position.set(-0.27, 0.55, 0.24);
-    const cheekR = cheekL.clone();
-    cheekR.position.x = 0.27;
-    root.add(cheekL, cheekR);
-
-    // Мордочка
-    const muzzle = new THREE.Mesh(new THREE.SphereGeometry(0.21, 18, 14), bellyMat);
-    muzzle.scale.set(1.22, 0.84, 0.85);
-    muzzle.position.set(0, 0.55, 0.39);
-    root.add(muzzle);
-
-    // Носик
-    const nose = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 10), skin.isDog ? blackMat : pinkMat);
-    nose.scale.set(1.25, 0.85, 0.9);
-    nose.position.set(0, 0.61, 0.55);
-    root.add(nose);
-
-    // Глаза с бликами
-    [-0.17, 0.17].forEach(ex => {
-      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.068, 14, 12), blackMat);
-      eye.scale.set(0.95, 1.2, 0.75);
-      eye.position.set(ex, 0.71, 0.42);
-      const shine = new THREE.Mesh(new THREE.SphereGeometry(0.024, 10, 10), whiteMat);
-      shine.position.set(ex + 0.02, 0.735, 0.465);
-      root.add(eye, shine);
+    // Curved whiskers and small cheek freckles.
+    [-1,1].forEach(side => {
+      tube(headGroup, [[side*0.27,-0.09,0.43],[side*0.43,-0.055,0.39],[side*0.58,-0.035,0.34]], 0.009, darkLineMat, 12);
+      tube(headGroup, [[side*0.29,-0.16,0.43],[side*0.45,-0.17,0.39],[side*0.57,-0.2,0.34]], 0.008, darkLineMat, 12);
+      [-0.035,0.035].forEach(y => ellipsoid(headGroup, furDarkMat, [side*0.31,-0.105+y,0.43], [0.012,0.012,0.008], 10));
     });
 
-    // Усики
-    [-1, 1].forEach(side => {
-      [-0.03, 0.03].forEach((wy, idx) => {
-        const whisker = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.24, 6), blackMat);
-        whisker.position.set(side * 0.34, 0.56 + wy, 0.42);
-        whisker.rotation.z = Math.PI * 0.5 + side * (idx === 0 ? 0.12 : -0.12);
-        root.add(whisker);
-      });
+    // Cat ears (or soft floppy ears for the Shiba skin).
+    [-1,1].forEach(side => {
+      if (skin.isDog) {
+        const ear = ellipsoid(headGroup, furDarkMat, [side*0.43,0.18,0.045], [0.135,0.245,0.13], 24);
+        ear.rotation.z = side * -0.28;
+        ellipsoid(headGroup, pinkMat, [side*0.43,0.16,0.16], [0.075,0.15,0.025], 18);
+      } else {
+        const ear = new THREE.Mesh(new THREE.ConeGeometry(0.19,0.43,24), furMat);
+        ear.position.set(side*0.34,0.56,0.005);
+        ear.rotation.z = side === -1 ? 0.22 : -0.22;
+        ear.castShadow = true;
+        headGroup.add(ear);
+        const inner = new THREE.Mesh(new THREE.ConeGeometry(0.105,0.27,20), pinkMat);
+        inner.position.set(side*0.34,0.55,0.13);
+        inner.rotation.z = side === -1 ? 0.22 : -0.22;
+        headGroup.add(inner);
+      }
     });
 
-    // Уши
-    if (skin.isDog) {
-      [-0.38, 0.38].forEach((ux, idx) => {
-        const ear = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.38, 0.18), furDarkMat);
-        ear.position.set(ux, 0.76, 0.06);
-        ear.rotation.z = idx === 0 ? 0.38 : -0.38;
-        root.add(ear);
-      });
-    } else {
-      [-0.29, 0.29].forEach((ux, idx) => {
-        const ear = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.32, 14), furMat);
-        ear.position.set(ux, 1.07, 0.02);
-        ear.rotation.z = idx === 0 ? 0.24 : -0.24;
-        const innerEar = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.21, 12), pinkMat);
-        innerEar.position.set(ux, 1.05, 0.065);
-        innerEar.rotation.z = idx === 0 ? 0.24 : -0.24;
-        root.add(ear, innerEar);
-      });
-    }
-
-    // Головные уборы по скинам
+    // Soft chef toque with a broad band and rounded fabric puffs.
     if (skin.hat === 'chef' || skin.hat === 'dog') {
-      const band = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.33, 0.12, 18), whiteMat);
-      band.position.set(0, 1.08, 0.02);
-      const puff = new THREE.Mesh(new THREE.SphereGeometry(0.36, 18, 14), whiteMat);
-      puff.scale.set(1.08, 0.72, 1.08);
-      puff.position.set(0, 1.24, 0.02);
-      root.add(band, puff);
+      const hatBand = new THREE.Mesh(new THREE.CylinderGeometry(0.36,0.37,0.16,32), whiteMat);
+      hatBand.position.set(0,0.57,0.015);
+      hatBand.castShadow = true;
+      headGroup.add(hatBand);
+      ellipsoid(headGroup, whiteMat, [0,0.73,0.015], [0.37,0.25,0.32], 32);
+      ellipsoid(headGroup, whiteMat, [-0.19,0.69,0.035], [0.22,0.22,0.25], 24);
+      ellipsoid(headGroup, whiteMat, [0.19,0.69,0.035], [0.22,0.22,0.25], 24);
+      ellipsoid(headGroup, goldMat, [0,0.565,0.375], [0.055,0.055,0.018], 16);
     } else if (skin.hat === 'ninja') {
-      const hood = new THREE.Mesh(new THREE.SphereGeometry(0.475, 20, 16, 0, Math.PI * 2, 0, Math.PI * 0.56), outfitMat);
-      hood.position.set(0, 0.67, 0);
-      const plate = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.1, 0.05), new THREE.MeshStandardMaterial({ color: 0xb0bec5, metalness: 0.7, roughness: 0.2 }));
-      plate.position.set(0, 0.88, 0.45);
-      root.add(hood, plate);
+      ellipsoid(headGroup, outfitMat, [0,0.18,-0.02], [0.54,0.48,0.44], 32);
+      roundedBox(headGroup, mat(0xb0bec5,0.22,0.65), [0,0.29,0.45], [0.34,0.11,0.055]);
     } else if (skin.hat === 'samurai') {
-      const helm = new THREE.Mesh(new THREE.SphereGeometry(0.49, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.52), outfitMat);
-      helm.position.set(0, 0.72, 0);
-      const crest = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.035, 8, 16, Math.PI), new THREE.MeshStandardMaterial({ color: 0xffd54f, metalness: 0.8, roughness: 0.2 }));
-      crest.position.set(0, 1.14, 0.22);
+      ellipsoid(headGroup, outfitMat, [0,0.37,0], [0.55,0.22,0.45], 32);
+      const crest = new THREE.Mesh(new THREE.TorusGeometry(0.22,0.04,10,24,Math.PI), goldMat);
+      crest.position.set(0,0.56,0.18);
       crest.rotation.z = Math.PI;
-      root.add(helm, crest);
+      headGroup.add(crest);
     } else if (skin.hat === 'lucky') {
-      const coin = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.04, 16), new THREE.MeshStandardMaterial({ color: 0xffd54f, metalness: 0.85, roughness: 0.15 }));
-      coin.rotation.x = Math.PI * 0.5;
-      coin.position.set(0, 1.02, 0.26);
-      const bell = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 12), new THREE.MeshStandardMaterial({ color: 0xffca28, metalness: 0.8, roughness: 0.2 }));
-      bell.position.set(0, 0.24, 0.36);
-      root.add(coin, bell);
+      const coin = new THREE.Mesh(new THREE.CylinderGeometry(0.15,0.15,0.045,24), goldMat);
+      coin.rotation.x = Math.PI/2;
+      coin.position.set(0,0.52,0.38);
+      headGroup.add(coin);
     } else if (skin.hat === 'cyber') {
-      const visor = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.16, 0.24), new THREE.MeshStandardMaterial({ color: 0x00e5ff, emissive: 0x00b8d4, roughness: 0.15 }));
-      visor.position.set(0, 0.71, 0.36);
-      root.add(visor);
+      const visorMat = new THREE.MeshStandardMaterial({ color:0x00e5ff, emissive:0x007f99, emissiveIntensity:0.55, metalness:0.35, roughness:0.2 });
+      roundedBox(headGroup, visorMat, [0,0.2,0.44], [0.72,0.13,0.09]);
     }
 
-    // Лапки и деревянный поднос спереди
+    // Arms reach around the serving tray; paws rest visibly on its rim.
     const trayGroup = new THREE.Group();
-    trayGroup.position.set(0, -0.02, 0.58);
-    const trayBase = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.07, 0.44), new THREE.MeshStandardMaterial({ color: skin.trayColor, roughness: 0.45 }));
-    trayBase.castShadow = true;
-    const trayRim = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.09, 0.48), new THREE.MeshStandardMaterial({ color: skin.trayBorder, roughness: 0.55 }));
-    trayRim.position.y = -0.015;
-    trayGroup.add(trayRim, trayBase);
-
-    [-0.34, 0.34].forEach(ax => {
-      const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.095, 0.38, 12), furMat);
-      arm.position.set(ax, 0.06, -0.18);
-      arm.rotation.x = Math.PI * 0.38;
-      const paw = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 10), bellyMat);
-      paw.position.set(ax, 0.03, 0.02);
-      trayGroup.add(arm, paw);
+    trayGroup.position.set(0,-0.02,0.61);
+    const woodMat = mat(skin.trayColor,0.38);
+    const rimMat = mat(skin.trayBorder,0.42);
+    roundedBox(trayGroup, woodMat, [0,0,0], [0.82,0.075,0.48]);
+    roundedBox(trayGroup, rimMat, [0,0.045,0.235], [0.9,0.105,0.055]);
+    roundedBox(trayGroup, rimMat, [-0.42,0.045,0], [0.055,0.105,0.48]);
+    roundedBox(trayGroup, rimMat, [0.42,0.045,0], [0.055,0.105,0.48]);
+    [-0.34,0.34].forEach(x => {
+      const arm = ellipsoid(trayGroup, furMat, [x,0.12,-0.19], [0.105,0.23,0.11], 20);
+      arm.rotation.x = -0.35;
+      ellipsoid(trayGroup, bellyMat, [x,0.055,0.16], [0.12,0.105,0.105], 20);
     });
-
     root.add(trayGroup);
     root.userData.tray = trayGroup;
     return root;
@@ -788,21 +779,36 @@
 
     renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(w, h);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.12;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
 
-    const hemiLight = new THREE.HemisphereLight(0xffe0b2, 0x2c1b3d, 0.95);
+    const hemiLight = new THREE.HemisphereLight(0xffe8d2, 0x302044, 1.15);
     scene.add(hemiLight);
 
-    const dirLight = new THREE.DirectionalLight(0xffecb3, 1.2);
-    dirLight.position.set(2.5, 6.5, 5.0);
+    const dirLight = new THREE.DirectionalLight(0xffedcf, 1.55);
+    dirLight.position.set(-3.5, 6.5, 5.5);
     dirLight.castShadow = true;
-    dirLight.shadow.mapSize.width = 1024;
-    dirLight.shadow.mapSize.height = 1024;
+    dirLight.shadow.mapSize.set(1024, 1024);
+    dirLight.shadow.camera.left = -5;
+    dirLight.shadow.camera.right = 5;
+    dirLight.shadow.camera.top = 5;
+    dirLight.shadow.camera.bottom = -5;
+    dirLight.shadow.bias = -0.00035;
     scene.add(dirLight);
+
+    const fillLight = new THREE.DirectionalLight(0x9b8cff, 0.48);
+    fillLight.position.set(4, 2.5, 3);
+    scene.add(fillLight);
+
+    const warmRimLight = new THREE.PointLight(0xffa65c, 0.7, 9);
+    warmRimLight.position.set(-2.8, 2.8, -0.7);
+    scene.add(warmRimLight);
 
     // Деревянный пол суши-бара и передняя стойка
     const floor = new THREE.Mesh(
@@ -924,7 +930,10 @@
 
     podiumRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
     podiumRenderer.setSize(135, 135);
-    podiumRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    podiumRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+    podiumRenderer.outputEncoding = THREE.sRGBEncoding;
+    podiumRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+    podiumRenderer.toneMappingExposure = 1.12;
     pBox.innerHTML = '';
     pBox.appendChild(podiumRenderer.domElement);
 
@@ -1557,6 +1566,13 @@
       playerMesh.rotation.y = 0;
       const targetTiltZ = (target.catX < 0 ? 0.08 : -0.08);
       playerMesh.rotation.z += (targetTiltZ - playerMesh.rotation.z) * Math.min(1, dt * 14);
+      if (playerMesh.userData.headGroup) {
+        playerMesh.userData.headGroup.rotation.z = Math.sin(animTime * 1.35) * 0.018;
+        playerMesh.userData.headGroup.rotation.x = Math.sin(animTime * 1.8) * 0.012;
+      }
+      if (playerMesh.userData.tray) {
+        playerMesh.userData.tray.rotation.z = Math.sin(animTime * 1.6) * 0.012;
+      }
     }
 
     items.forEach(it => {
