@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Кот-Сушист 3D / Sushi Cat 3D</title>
+<script>
+  (function() {
+    var sl = String.fromCharCode(47);
+    function loadThree(urls, idx) {
+      if (idx >= urls.length) return;
+      var s = document.createElement('script');
+      s.src = urls[idx];
+      s.onload = function() {
+        if (typeof init3DScene === 'function') init3DScene();
+      };
+      s.onerror = function() {
+        loadThree(urls, idx + 1);
+      };
+      document.head.appendChild(s);
+    }
+
+    loadThree([
+      'https:' + sl + sl + 'cdn.jsdelivr.net' + sl + 'npm' + sl + 'three@0.128.0' + sl + 'build' + sl + 'three.min.js',
+      'https:' + sl + sl + 'unpkg.com' + sl + sl + 'three@0.128.0' + sl + 'build' + sl + 'three.min.js'
+    ], 0);
+
+    var s1 = document.createElement('script');
+    s1.src = 'https:' + sl + sl + 'telegram.org' + sl + 'js' + sl + 'telegram-web-app.js';
+    s1.onload = function() {
+      if (typeof initTelegramApp === 'function') initTelegramApp();
+    };
+    document.head.appendChild(s1);
+
+    var s2 = document.createElement('script');
+    s2.src = 'https:' + sl + sl + 'sad.adsgram.ai' + sl + 'js' + sl + 'sad.min.js';
+    document.head.appendChild(s2);
+  })();
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; }
+  html, body { background: #120c18; color: #fff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; overflow: hidden; overscroll-behavior: none; height: 100vh; height: 100dvh; display: flex; flex-direction: column; }
+  #header { display: flex; justify-content: space-between; align-items: center; padding: 78px 8px 8px; background: linear-gradient(180deg, #2a1b38 0%, #1f1429 100%); border-bottom: 2px solid #4a3363; font-weight: bold; z-index: 15; max-width: 500px; width: 100%; margin: 0 auto; flex-shrink: 0; gap: 4px; box-shadow: 0 4px 15px rgba(0,0,0,0.45); }
+  .stat-box { display: flex; align-items: center; gap: 4px; white-space: nowrap; flex-shrink: 0; background: rgba(0,0,0,0.32); padding: 5px 7px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.08); font-size: 12px; }
+  .header-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+  .icon-btn { background: #38274a; border: 1px solid #5c4278; color: white; padding: 5px 7px; border-radius: 9px; font-size: 12px; font-weight: bold; cursor: pointer; white-space: nowrap; }
+  .icon-btn:active { transform: scale(0.94); }
+  #shop-btn { background: linear-gradient(135deg, #ff9800, #f44336); border: none; color: white; padding: 6px 9px; border-radius: 9px; font-weight: bold; font-size: 12px; cursor: pointer; box-shadow: 0 3px 10px rgba(244, 67, 54, 0.35); white-space: nowrap; }
+  #shop-btn:active { transform: scale(0.94); }
+  #game-area { position: relative; flex: 1; min-height: 0; width: 100%; max-width: 500px; margin: 0 auto; background: #1c1524; overflow: hidden; touch-action: none; }
+  #three-container { position: absolute; inset: 0; width: 100%; height: 100%; }
+  #hud-overlay { position: absolute; top: 10px; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 8px; pointer-events: none; z-index: 8; }
+  .lcd-box { background: linear-gradient(180deg, #8fa384 0%, #728568 100%); border: 3px solid #3e2723; border-radius: 10px; padding: 4px 14px; color: #182114; font-family: monospace; font-size: 25px; font-weight: 900; box-shadow: 0 4px 10px rgba(0,0,0,0.45), inset 0 2px 4px rgba(0,0,0,0.2); }
+  .maneki-badge { background: rgba(20, 15, 28, 0.78); border: 2px solid #6d4c41; border-radius: 10px; padding: 5px 9px; font-size: 12px; font-weight: bold; color: #9e9e9e; transition: all 0.2s; }
+  .maneki-badge.active { background: rgba(255, 193, 7, 0.25); border-color: #ffd54f; color: #ffd54f; box-shadow: 0 0 14px rgba(255, 213, 79, 0.5); }
+  .shield-badge { background: rgba(0, 229, 255, 0.2); border: 2px solid #00e5ff; border-radius: 10px; padding: 5px 8px; font-size: 12px; font-weight: bold; color: #00e5ff; box-shadow: 0 0 12px rgba(0, 229, 255, 0.4); }
+  #combo-pill { position: absolute; top: 52px; left: 50%; transform: translateX(-50%); background: linear-gradient(135deg, #ff6f00, #ffca28); color: #1b1424; font-weight: 900; font-size: 12.5px; padding: 3px 12px; border-radius: 12px; pointer-events: none; z-index: 8; box-shadow: 0 3px 10px rgba(255, 160, 0, 0.45); white-space: nowrap; }
+  #combo-pill.fever { background: linear-gradient(135deg, #ffd54f, #ff3d00); color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,0.6); animation: pulseFever 0.5s infinite alternate; }
+  @keyframes pulseFever { from { transform: translateX(-50%) scale(1); } to { transform: translateX(-50%) scale(1.08); } }
+  #floating-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 9; }
+  .float-txt { position: absolute; font-weight: 900; font-size: 21px; text-shadow: 0 2px 5px rgba(0,0,0,0.85); transform: translate(-50%, -50%); transition: transform 0.65s ease-out, opacity 0.65s ease-out; white-space: nowrap; }
+  #controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 14px calc(20px + env(safe-area-inset-bottom, 12px)); background: linear-gradient(180deg, #1f1529 0%, #140d1c 100%); border-top: 2px solid #4a3363; height: 146px; max-width: 500px; width: 100%; margin: 0 auto; flex-shrink: 0; }
+  #controls.controls-hidden { display: none !important; }
+  .ctrl-btn { background: linear-gradient(180deg, #433059 0%, #2a1d38 100%); border: 2px solid #6f5191; border-radius: 18px; color: #f3e5f5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; touch-action: manipulation; cursor: pointer; box-shadow: 0 5px 0 #120b1a, inset 0 1px 0 rgba(255,255,255,0.2); transition: transform 0.05s, background 0.1s; }
+  .ctrl-arrow { font-size: 24px; line-height: 1; font-weight: 900; color: #ffd54f; }
+  .ctrl-label { font-size: 11px; font-weight: 700; opacity: 0.85; letter-spacing: 0.4px; text-transform: uppercase; }
+  .ctrl-btn.active, .ctrl-btn:active { background: linear-gradient(180deg, #ff8a65 0%, #f4511e 100%); border-color: #ffccbc; color: #fff; transform: translateY(4px); box-shadow: 0 1px 0 #120b1a; }
+  .ctrl-btn.active .ctrl-arrow, .ctrl-btn:active .ctrl-arrow { color: #fff; }
+  .overlay { position: absolute; inset: 0; background: radial-gradient(circle at 50% 35%, rgba(44, 28, 62, 0.78), rgba(16, 11, 23, 0.94)); backdrop-filter: blur(2px); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px 20px; text-align: center; z-index: 20; }
+  .hidden { display: none !important; }
+  h1 { font-size: 25px; margin-bottom: 4px; color: #ffca28; text-shadow: 0 2px 10px rgba(255, 183, 77, 0.4); }
+  .chef-rank { font-size: 13px; color: #80deea; font-weight: bold; margin-bottom: 6px; }
+  .record-pill { background: rgba(255, 213, 79, 0.16); border: 1px solid rgba(255, 213, 79, 0.4); color: #ffd54f; padding: 5px 15px; border-radius: 20px; font-size: 13.5px; font-weight: bold; margin-bottom: 10px; }
+  .rules-card { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; max-width: 310px; width: 100%; }
+  .rules-card p { font-size: 13.5px; color: #e1d5f5; margin: 0; line-height: 1.5; }
+  p { font-size: 13.5px; color: #d1c4e9; margin-bottom: 8px; line-height: 1.4; }
+  .btn { width: 100%; max-width: 280px; padding: 11px 16px; margin: 4px 0; border: none; border-radius: 14px; font-size: 15px; font-weight: bold; color: white; background: linear-gradient(135deg, #43a047, #2e7d32); cursor: pointer; box-shadow: 0 4px 12px rgba(46, 125, 50, 0.35); transition: transform 0.1s; }
+  .btn:active { transform: scale(0.97); }
+  .btn-ad { background: linear-gradient(135deg, #1e88e5, #00acc1); box-shadow: 0 4px 12px rgba(0, 172, 193, 0.3); }
+  .btn-share { background: linear-gradient(135deg, #ff9800, #f57c00); box-shadow: 0 4px 12px rgba(245, 124, 0, 0.35); }
+  .btn-close { background: #4a3f59; margin-top: 6px; box-shadow: none; }
+  .score-summary { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 12px 20px; margin-bottom: 12px; width: 100%; max-width: 280px; }
+  .score-big { font-size: 34px; font-weight: 900; color: #ffd54f; line-height: 1.1; margin: 4px 0; }
+  .best-badge { font-size: 13px; color: #a5d6a7; font-weight: bold; margin-top: 4px; }
+  #podium-box { width: 135px; height: 135px; margin-bottom: 4px; border-radius: 18px; background: radial-gradient(circle, rgba(255,213,79,0.22) 0%, rgba(20,15,28,0.65) 75%); border: 1px solid rgba(255,255,255,0.14); overflow: hidden; flex-shrink: 0; }
+  #podium-perk { font-size: 12px; color: #ffd54f; font-weight: bold; margin-bottom: 6px; min-height: 16px; }
+  #skins-list { width: 100%; max-width: 350px; max-height: 36vh; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 4px; }
+  .skin-card { background: #2b2038; border: 2px solid #47365c; border-radius: 13px; padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; text-align: left; cursor: pointer; }
+  .skin-card.previewing { border-color: #ffd54f; }
+  .skin-card.active { border-color: #66bb6a; background: #223626; }
+  .skin-name { font-weight: bold; font-size: 14px; color: #fff; }
+  .skin-desc { font-size: 11px; color: #b39ddb; margin-top: 2px; }
+  .skin-action { padding: 7px 11px; border-radius: 9px; border: none; font-weight: bold; font-size: 12.5px; color: white; background: #ff9800; white-space: nowrap; cursor: pointer; }
+  .skin-action.equipped { background: #4caf50; }
+  .skin-action.locked { background: #3f3152; color: #9e9e9e; }
+  .skin-action.ad { background: linear-gradient(135deg, #1e88e5, #00acc1); }
+.skin-action.stars { background: linear-gradient(135deg, #8e24aa, #d81b60); }
+</style>
+</head>
+<body>
+<script>
+  document.body.insertAdjacentHTML('afterbegin', [
+    '\x3cdiv id="header">',
+     '\x3cdiv class="stat-box">🍣 \x3cspan id="score">0\x3c/span> \x26nbsp;|\x26nbsp; 🏆 \x3cspan id="best">0\x3c/span>\x3c/div>',
+      '\x3cdiv class="stat-box" id="lives">❤️ \x3cspan>3\x3c/span>\x3c/div>',
+      '\x3cdiv class="header-actions">',
+        '\x3cbutton class="icon-btn" id="lang-btn" onclick="toggleLang()">🇷🇺 RU\x3c/button>',
+        '\x3cbutton class="icon-btn" id="sound-btn" onclick="toggleSound()">🔊\x3c/button>',
+        '\x3cbutton id="shop-btn" onclick="openShop()">🛍 Скины\x3c/button>',
+      '\x3c/div>',
+    '\x3c/div>',
+    '\x3cdiv id="game-area">',
+      '\x3cdiv id="three-container">\x3c/div>',
+      '\x3cdiv id="hud-overlay">',
+        '\x3cdiv class="maneki-badge" id="maneki-badge">🐱 0.5x\x3c/div>',
+        '\x3cdiv class="lcd-box" id="lcd-score">0000\x3c/div>',
+        '\x3cdiv class="shield-badge hidden" id="shield-badge">🛡️\x3c/div>',
+      '\x3c/div>',
+      '\x3cdiv id="combo-pill" class="hidden">🔥 COMBO x3\x3c/div>',
+      '\x3cdiv id="floating-layer">\x3c/div>',
+      '\x3cdiv id="start-screen" class="overlay">',
+        '\x3cdiv style="height: 140px;">\x3c/div>',
+        '\x3ch1 id="title-start">Кот-Сушист 3D\x3c/h1>',
+        '\x3cdiv class="chef-rank" id="chef-rank-label">🥢 Стажёр\x3c/div>',
+        '\x3cdiv class="record-pill" id="start-record-badge">🏆 Рекорд: 0\x3c/div>',
+        '\x3cbutton class="btn" id="btn-play" onclick="startGame()">▶ Играть\x3c/button>',
+        '\x3cbutton class="btn btn-ad" id="btn-choose-cat" onclick="openShop()">🛍 3D Скины и герои\x3c/button>',
+        '\x3cbutton class="btn" style="background: linear-gradient(135deg, #8e24aa, #5e35b1);" id="btn-invite" onclick="inviteFriend()">👥 Пригласить друга (+1 ❤️)\x3c/button>',
+        '\x3cbutton class="btn btn-close" style="font-size: 13.5px; padding: 9px;" id="btn-how-to-play" onclick="toggleRulesModal(true)">❓ Правила игры\x3c/button>',
+      '\x3c/div>',
+      '\x3cdiv id="rules-modal" class="overlay hidden">',
+        '\x3ch1 id="title-rules">📖 Правила игры\x3c/h1>',
+        '\x3cdiv class="rules-card">\x3cp id="desc-start">Лови роллы в ритме «Ну, погоди!»\x3cbr>Нажимай на стороны экрана или кнопки внизу.\x3cbr>\x3cbr>✨ \x3cb>Манеки-Нэко\x3c/b> в окне — штраф в 2 раза меньше\x3cbr>🔥 \x3cb>10 подряд\x3c/b> = «Золотой час» (\x3cb>x2 очков\x3c/b>!)\x3cbr>🟢 \x3cb>Острый Васаби\x3c/b> — уворачивайся, не лови!\x3c/p>\x3c/div>',
+        '\x3cbutton class="btn" id="btn-close-rules" onclick="toggleRulesModal(false)">Понятно!\x3c/button>',
+      '\x3c/div>',
+      '\x3cdiv id="gameover-screen" class="overlay hidden">',
+        '\x3ch1 id="title-gameover">💥 Смена окончена!\x3c/h1>',
+        '\x3cdiv class="score-summary">',
+          '\x3cdiv id="final-score-label" style="font-size:13px; color:#d1c4e9;">Ваш улов за смену\x3c/div>',
+          '\x3cdiv class="score-big" id="final-score">0 🍣\x3c/div>',
+          '\x3cdiv class="best-badge" id="final-best">🏆 Лучший рекорд: 0\x3c/div>',
+        '\x3c/div>',
+        '\x3cbutton id="revive-btn" class="btn btn-ad" onclick="watchAdForLife()">🎬 +1 жизнь за рекламу\x3c/button>',
+        '\x3cbutton class="btn btn-share" id="btn-share-score" onclick="shareScore()">📢 Поделиться рекордом\x3c/button>',
+        '\x3cbutton class="btn" id="btn-restart" onclick="startGame()">🔄 Играть снова\x3c/button>',
+        '\x3cbutton class="btn btn-close" id="btn-to-menu" onclick="goToMainMenu()">🏠 В главное меню\x3c/button>',
+      '\x3c/div>',
+      '\x3cdiv id="shop-screen" class="overlay hidden">',
+        '\x3ch1 id="title-shop">🛍 3D Скины Героев\x3c/h1>',
+        '\x3cdiv id="podium-box">\x3c/div>',
+        '\x3cdiv id="podium-perk">\x3c/div>',
+        '\x3cp id="shop-stats">Рекорд: 0 | Реклам: 0\x3c/p>',
+        '\x3cdiv id="skins-list">\x3c/div>',
+        '\x3cbutton class="btn btn-close" id="btn-close-shop" onclick="closeShop()">Закрыть\x3c/button>',
+      '\x3c/div>',
+    '\x3c/div>',
+    '\x3cdiv id="controls" class="controls-hidden">',
+      '\x3cbutton class="ctrl-btn" id="btn-0" onpointerdown="setPos(0)">\x3cspan class="ctrl-arrow">↖\x3c/span>\x3cspan class="ctrl-label" id="lbl-0">Верх-Лево\x3c/span>\x3c/button>',
+      '\x3cbutton class="ctrl-btn" id="btn-1" onpointerdown="setPos(1)">\x3cspan class="ctrl-arrow">↗\x3c/span>\x3cspan class="ctrl-label" id="lbl-1">Верх-Право\x3c/span>\x3c/button>',
+      '\x3cbutton class="ctrl-btn" id="btn-2" onpointerdown="setPos(2)">\x3cspan class="ctrl-arrow">↙\x3c/span>\x3cspan class="ctrl-label" id="lbl-2">Низ-Лево\x3c/span>\x3c/button>',
+      '\x3cbutton class="ctrl-btn" id="btn-3" onpointerdown="setPos(3)">\x3cspan class="ctrl-arrow">↘\x3c/span>\x3cspan class="ctrl-label" id="lbl-3">Низ-Право\x3c/span>\x3c/button>',
+    '\x3c/div>'
+  ].join(''));
+  let tg = null;
+
+  function initTelegramApp() {
+    tg = window.Telegram && window.Telegram.WebApp;
+    if (!tg) return;
+    tg.ready();
+    tg.expand();
+    if (tg.requestFullscreen) {
+      try { tg.requestFullscreen(); } catch (e) {}
+    }
+    if (tg.disableVerticalSwipes) tg.disableVerticalSwipes();
+    if (tg.setHeaderColor) tg.setHeaderColor('#2a1b38');
+  }
+
+  window.addEventListener('load', initTelegramApp);
+  setTimeout(initTelegramApp, 300);
+
+  function inviteFriend() {
+    var sl = String.fromCharCode(47);
+    const botUsername = 'SushiCatChefGame_bot';
+    const userId = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.id) || 'player';
+    const domain = 'https:' + sl + sl + 't.me' + sl;
+    const inviteUrl = domain + botUsername + sl + 'Game?startapp=ref_' + userId;
+    const shareText = saveData.lang === 'en'
+      ? 'Play Sushi Cat 3D with me! Catch rolls and beat my high score!'
+      : 'Сыграй со мной в «Кот-Сушист 3D»! Лови роллы и побей мой рекорд!';
+    const fullShareLink = domain + 'share' + sl + 'url?url=' + encodeURIComponent(inviteUrl) + '&text=' + encodeURIComponent(shareText);
+
+    if (tg && tg.openTelegramLink) {
+      tg.openTelegramLink(fullShareLink);
+    } else {
+      window.open(fullShareLink, '_blank');
+    }
+
+    saveData.inviteBonus = true;
+    saveProgress();
+  }
+
+  function shareScore() {
+    var sl = String.fromCharCode(47);
+    const botUsername = 'SushiCatChefGame_bot';
+    const domain = 'https:' + sl + sl + 't.me' + sl;
+    const gameUrl = domain + botUsername + sl + 'Game';
+    const shareText = saveData.lang === 'en'
+      ? `🍣 I caught ${score} rolls in Sushi Cat 3D! My best is ${saveData.best}. Can you beat me?`
+      : `🍣 Я поймал ${score} роллов в «Кот-Сушист 3D»! Мой рекорд: ${saveData.best}. Сможешь больше?`;
+    const fullShareLink = domain + 'share' + sl + 'url?url=' + encodeURIComponent(gameUrl) + '&text=' + encodeURIComponent(shareText);
+
+    if (tg && tg.openTelegramLink) {
+      tg.openTelegramLink(fullShareLink);
+    } else {
+      window.open(fullShareLink, '_blank');
+    }
+  }
+
+  const I18N = {
+    ru: {
+      pageTitle: 'Кот-Сушист 3D',
+      langLabel: '🇷🇺 RU',
+      shopBtn: '🛍 Скины',
+      startTitle: 'Кот-Сушист 3D',
+      playBtn: '▶ Играть',
+      chooseCatBtn: '🛍 3D Скины и герои',
+      inviteBtn: '👥 Пригласить друга (+1 ❤️)',
+      howToPlay: '❓ Правила игры',
+      rulesTitle: '📖 Правила игры',
+      closeRules: 'Понятно!',
+      recordBadge: (b) => `🏆 Рекорд: ${b}`,
+      gameoverTitle: '💥 Смена окончена!',
+      finalScoreLabel: 'Ваш улов за смену',
+      finalScore: (n) => `${n} 🍣`,
+      finalBest: (b) => `🏆 Лучший рекорд: ${b}`,
+      shareBtn: '📢 Поделиться рекордом',
+      reviveBtn: '🎬 +1 жизнь за рекламу',
+      restartBtn: '🔄 Играть снова',
+      toMenuBtn: '🏠 В главное меню',
+      shopTitle: '🛍 3D Скины Героев',
+      shopStats: (best, ads) => `Рекорд: ${best} | Реклам: ${ads}`,
+      closeBtn: 'Закрыть',
+      controls: ['Верх-Лево', 'Верх-Право', 'Низ-Лево', 'Низ-Право'],
+      equipped: 'Выбран',
+      select: 'Выбрать',
+      starsTgOnlyAlert: (price) => `Оплата ${price} Telegram Stars доступна только внутри клиента Telegram.`
+    },
+    en: {
+      pageTitle: 'Sushi Cat 3D',
+      langLabel: '🇬🇧 EN',
+      shopBtn: '🛍 Skins',
+      startTitle: 'Sushi Cat 3D',
+      playBtn: '▶ Play',
+      chooseCatBtn: '🛍 3D Skins & Heroes',
+      inviteBtn: '👥 Invite Friend (+1 ❤️)',
+      howToPlay: '❓ How to Play',
+      rulesTitle: '📖 Game Rules',
+      closeRules: 'Got it!',
+      recordBadge: (b) => `🏆 Best Record: ${b}`,
+      gameoverTitle: '💥 Shift Over!',
+      finalScoreLabel: 'Rolls caught this shift',
+      finalScore: (n) => `${n} 🍣`,
+      finalBest: (b) => `🏆 Best Record: ${b}`,
+      shareBtn: '📢 Share High Score',
+      reviveBtn: '🎬 +1 Life for Ad',
+      restartBtn: '🔄 Play Again',
+      toMenuBtn: '🏠 Main Menu',
+      shopTitle: '🛍 3D Hero Skins',
+      shopStats: (best, ads) => `Best: ${best} | Ads: ${ads}`,
+      closeBtn: 'Close',
+      controls: ['Top-Left', 'Top-Right', 'Bottom-Left', 'Bottom-Right'],
+      equipped: 'Equipped',
+      select: 'Select',
+      starsTgOnlyAlert: (price) => `Payment of ${price} Telegram Stars is only available inside Telegram.`
+    }
+  };
+
+  let audioCtx = null;
+  let soundEnabled = true;
+  let beatStep = 0;
+  const PENTA_NOTES = [523.25, 587.33, 659.25, 783.99];
+
+  function initAudio() {
+    if (!audioCtx) {
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      if (AudioContext) audioCtx = new AudioContext();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  }
+
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    document.getElementById('sound-btn').textContent = soundEnabled ? '🔊' : '🔇';
+  }
+
+  function playSound(type) {
+    if (!soundEnabled) return;
+    initAudio();
+    if (!audioCtx) return;
+
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    if (type === 'tick') {
+      osc.type = 'triangle';
+      const freq = PENTA_NOTES[beatStep % PENTA_NOTES.length];
+      beatStep++;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.055, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+      osc.start(now);
+      osc.stop(now + 0.06);
+    } else if (type === 'move') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(300, now);
+      osc.frequency.exponentialRampToValueAtTime(420, now + 0.045);
+      gain.gain.setValueAtTime(0.07, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+      osc.start(now);
+      osc.stop(now + 0.045);
+    } else if (type === 'catch') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(587.33, now);
+      osc.frequency.exponentialRampToValueAtTime(987.77, now + 0.12);
+      gain.gain.setValueAtTime(0.2, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+      osc.start(now);
+      osc.stop(now + 0.12);
+    } else if (type === 'bonus') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(587, now);
+      osc.frequency.setValueAtTime(784, now + 0.07);
+      osc.frequency.setValueAtTime(1046, now + 0.14);
+      gain.gain.setValueAtTime(0.24, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+      osc.start(now);
+      osc.stop(now + 0.3);
+    } else if (type === 'miss') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(175, now);
+      osc.frequency.exponentialRampToValueAtTime(60, now + 0.26);
+      gain.gain.setValueAtTime(0.22, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+      osc.start(now);
+      osc.stop(now + 0.26);
+    } else if (type === 'gameover') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(240, now);
+      osc.frequency.linearRampToValueAtTime(185, now + 0.18);
+      osc.frequency.linearRampToValueAtTime(110, now + 0.48);
+      gain.gain.setValueAtTime(0.22, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.5);
+      osc.start(now);
+      osc.stop(now + 0.5);
+    }
+  }
+  const SKINS = [
+    {
+      id: 'chef', type: 'free',
+      fur: 0xff9e43, furDark: 0xe67e22, belly: 0xfff5e6,
+      outfit: 0xffffff, apron: 0x2980b9, hat: 'chef',
+      trayColor: 0xd4a373, trayBorder: 0x8d5b34,
+      name: { ru: 'Кот-Сушист', en: 'Sushi Chef Cat' },
+      desc: { ru: 'Классический повар и бамбуковая доска', en: 'Classic chef with bamboo board' },
+      perk: { ru: 'Базовый герой без бонусов', en: 'Standard hero' }
+    },
+    {
+      id: 'ninja', type: 'score', req: 300,
+      fur: 0x343a40, furDark: 0x212529, belly: 0x495057,
+      outfit: 0x1a1d20, apron: 0xc0392b, hat: 'ninja',
+      trayColor: 0x2c3e50, trayBorder: 0xe74c3c,
+      name: { ru: 'Кот-Ниндзя', en: 'Ninja Cat' },
+      desc: { ru: 'Нужен рекорд 300 очков', en: 'Reach 300 high score' },
+      perk: { ru: '⚡ +1 бонусное очко каждые 5 роллов', en: '⚡ +1 bonus pt every 5 rolls' }
+    },
+    {
+      id: 'samurai', type: 'ad', req: 2,
+      fur: 0xf39c12, furDark: 0xd35400, belly: 0xfdebd0,
+      outfit: 0x8e2424, apron: 0xf1c40f, hat: 'samurai',
+      trayColor: 0xb71c1c, trayBorder: 0xffd54f,
+      name: { ru: 'Кот-Самурай', en: 'Samurai Cat' },
+      desc: { ru: 'За 2 просмотра рекламы', en: 'Watch 2 ads to unlock' },
+      perk: { ru: '👑 Короны (+5) выпадают чаще', en: '👑 Crowns (+5) appear more often' }
+    },
+    {
+      id: 'lucky', type: 'stars', price: 25,
+      fur: 0xffd54f, furDark: 0xffb300, belly: 0xfffde7,
+      outfit: 0xe53935, apron: 0xffca28, hat: 'lucky',
+      trayColor: 0xffca28, trayBorder: 0xe65100,
+      name: { ru: 'Манэки-Нэко', en: 'Maneki-Neko' },
+      desc: { ru: '✨ Золотой час x2 длится 8 сек! (25 Stars)', en: '✨ Golden Hour x2 lasts 8s! (25 Stars)' },
+      perk: { ru: '✨ Суперсила: Золотой час x2 длится 8 сек', en: '✨ Perk: Golden Hour x2 lasts 8s' }
+    },
+    {
+      id: 'cyber', type: 'stars', price: 50,
+      fur: 0xcfd8dc, furDark: 0x90a4ae, belly: 0xeceff1,
+      outfit: 0x263238, apron: 0x00e5ff, hat: 'cyber',
+      trayColor: 0x00bcd4, trayBorder: 0xe0f7fa,
+      name: { ru: 'Кибер-Кот', en: 'Cyber Cat' },
+      desc: { ru: '🛡️ Неоновый щит от 1-го Васаби (50 Stars)', en: '🛡️ Neon shield blocks 1st Wasabi (50 Stars)' },
+      perk: { ru: '🛡️ Суперсила: Щит спасает от 1-го Васаби', en: '🛡️ Perk: Shield blocks 1st Wasabi' }
+    },
+    {
+      id: 'dog', type: 'stars', price: 100, isDog: true,
+      fur: 0xd7a86e, furDark: 0xa6733c, belly: 0xfff8e7,
+      outfit: 0x1565c0, apron: 0xffd54f, hat: 'dog',
+      trayColor: 0x8d6e63, trayBorder: 0xffd54f,
+      name: { ru: 'Пёс-Сушист', en: 'Sushi Shiba' },
+      desc: { ru: '🐕 Старт с 4 ❤️ и +1 очко к роллам! (100 Stars)', en: '🐕 Start with 4 ❤️ & +1 pt per roll! (100 Stars)' },
+      perk: { ru: '🐕 Суперсила: 4 жизни и +1 очко к каждому роллу', en: '🐕 Perk: 4 lives & +1 pt per roll' }
+    }
+  ];
+
+  const defaultSave = { best: 0, adsWatched: 0, unlocked: ['chef'], equipped: 'chef', lang: 'ru', inviteBonus: false };
+  let saveData = { ...defaultSave };
+  try {
+    const raw = localStorage.getItem('sushi_cat_3d_save_v2');
+    if (raw) {
+      saveData = { ...defaultSave, ...JSON.parse(raw) };
+      if (!Array.isArray(saveData.unlocked) || saveData.unlocked.length === 0) saveData.unlocked = ['chef'];
+    }
+  } catch (e) {}
+
+  function saveProgress() {
+    try { localStorage.setItem('sushi_cat_3d_save_v2', JSON.stringify(saveData)); } catch (e) {}
+  }
+
+  function t() {
+    return I18N[saveData.lang] || I18N.ru;
+  }
+
+  let scene = null, camera = null, renderer = null;
+  let playerMesh = null, bambooMeshes = [], lanternGroup = null, manekiWindowGroup = null, manekiArm = null;
+  let podiumScene = null, podiumCamera = null, podiumRenderer = null, podiumMesh = null;
+
+  const LANE_COORDS = [
+    { startX: -2.65, startY: 2.15, endX: -1.15, endY: 1.05, catX: -0.78, catY: 0.42 },
+    { startX:  2.65, startY: 2.15, endX:  1.15, endY: 1.05, catX:  0.78, catY: 0.42 },
+    { startX: -2.65, startY: 0.55, endX: -1.15, endY: -0.42, catX: -0.78, catY: -0.58 },
+    { startX:  2.65, startY: 0.55, endX:  1.15, endY: -0.42, catX:  0.78, catY: -0.58 }
+  ];
+  function build3DCharacter(skin) {
+    // Premium stylized character built from smooth, layered meshes.
+    // Keep the same root origin/scale so existing gameplay positioning remains unchanged.
+    const root = new THREE.Group();
+    const mat = (color, roughness = 0.48, metalness = 0) =>
+      new THREE.MeshStandardMaterial({ color, roughness, metalness });
+    const furMat = mat(skin.fur, 0.72);
+    const furDarkMat = mat(skin.furDark, 0.76);
+    const bellyMat = mat(skin.belly, 0.62);
+    const outfitMat = mat(skin.outfit, 0.58);
+    const apronMat = mat(skin.apron, 0.5);
+    const blackMat = mat(0x17151b, 0.18);
+    const whiteMat = mat(0xfffdf8, 0.3);
+    const pinkMat = mat(0xff91a4, 0.4);
+    const goldMat = mat(0xe6b84f, 0.24, 0.72);
+    const darkLineMat = mat(0x49302b, 0.65);
+
+    function ellipsoid(parent, material, position, scale, segments = 28) {
+      const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, segments, Math.max(16, Math.floor(segments * 0.72))), material);
+      mesh.position.set(position[0], position[1], position[2]);
+      mesh.scale.set(scale[0], scale[1], scale[2]);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      parent.add(mesh);
+      return mesh;
+    }
+    function roundedBox(parent, material, position, size) {
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(size[0], size[1], size[2], 3, 3, 2), material);
+      mesh.position.set(position[0], position[1], position[2]);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      parent.add(mesh);
+      return mesh;
+    }
+    function tube(parent, points, radius, material, tubularSegments = 20) {
+      const curve = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(p[0], p[1], p[2])));
+      const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, tubularSegments, radius, 8, false), material);
+      mesh.castShadow = true;
+      parent.add(mesh);
+      return mesh;
+    }
+
+    // Tail curves out from behind the body and remains visible in the front view.
+    tube(root, [[-0.27,-0.42,-0.12],[-0.55,-0.34,-0.18],[-0.66,-0.06,-0.17],[-0.58,0.08,-0.12]], 0.075, furMat, 24);
+    ellipsoid(root, bellyMat, [-0.58,0.08,-0.12], [0.078,0.078,0.078], 18);
+
+    // Rounded body, little feet and a soft cream belly.
+    ellipsoid(root, outfitMat, [0,-0.25,0], [0.43,0.56,0.34], 32);
+    ellipsoid(root, bellyMat, [0,-0.36,0.305], [0.275,0.34,0.075], 28);
+    [-0.2,0.2].forEach(x => {
+      ellipsoid(root, furMat, [x,-0.69,0.015], [0.135,0.19,0.14], 22);
+      ellipsoid(root, bellyMat, [x,-0.83,0.11], [0.16,0.105,0.19], 22);
+      [-0.045,0,0.045].forEach(dx => ellipsoid(root, furDarkMat, [x+dx,-0.865,0.27], [0.012,0.018,0.008], 10));
+    });
+
+    // Apron: chest bib, rounded lower panel, piping, buttons and waist ties.
+    const apronLower = roundedBox(root, apronMat, [0,-0.39,0.365], [0.57,0.55,0.105]);
+    apronLower.rotation.x = -0.06;
+    roundedBox(root, apronMat, [0,-0.035,0.335], [0.39,0.34,0.095]);
+    roundedBox(root, goldMat, [0,-0.17,0.424], [0.48,0.035,0.018]);
+    [-0.14,0.14].forEach(x => ellipsoid(root, goldMat, [x,-0.045,0.397], [0.027,0.027,0.018], 14));
+    const collarL = roundedBox(root, whiteMat, [-0.105,0.16,0.31], [0.17,0.28,0.075]);
+    collarL.rotation.z = -0.35;
+    const collarR = roundedBox(root, whiteMat, [0.105,0.16,0.31], [0.17,0.28,0.075]);
+    collarR.rotation.z = 0.35;
+    tube(root, [[-0.24,-0.08,0.36],[-0.34,-0.13,0.32],[-0.38,-0.2,0.28]], 0.035, apronMat, 12);
+    tube(root, [[0.24,-0.08,0.36],[0.34,-0.13,0.32],[0.38,-0.2,0.28]], 0.035, apronMat, 12);
+
+    // Head pivot allows gentle idle movement without changing the gameplay root.
+    const headGroup = new THREE.Group();
+    headGroup.position.set(0,0.55,0);
+    root.add(headGroup);
+    root.userData.headGroup = headGroup;
+
+    ellipsoid(headGroup, furMat, [0,0.16,0.02], [0.53,0.49,0.43], 40);
+    ellipsoid(headGroup, furMat, [-0.34,-0.015,0.235], [0.23,0.205,0.205], 28);
+    ellipsoid(headGroup, furMat, [0.34,-0.015,0.235], [0.23,0.205,0.205], 28);
+    ellipsoid(headGroup, bellyMat, [-0.115,-0.075,0.395], [0.19,0.145,0.115], 28);
+    ellipsoid(headGroup, bellyMat, [0.115,-0.075,0.395], [0.19,0.145,0.115], 28);
+    ellipsoid(headGroup, whiteMat, [0,-0.19,0.375], [0.22,0.105,0.09], 24);
+
+    // Glossy eyes with layered pupils and multiple catchlights.
+    [-0.205,0.205].forEach(x => {
+      ellipsoid(headGroup, whiteMat, [x,0.205,0.397], [0.105,0.135,0.065], 24);
+      ellipsoid(headGroup, blackMat, [x,0.205,0.45], [0.078,0.112,0.052], 24);
+      ellipsoid(headGroup, whiteMat, [x-0.022,0.252,0.492], [0.026,0.032,0.014], 14);
+      ellipsoid(headGroup, whiteMat, [x+0.025,0.17,0.492], [0.012,0.015,0.009], 10);
+    });
+    ellipsoid(headGroup, pinkMat, [0,-0.105,0.51], [0.067,0.047,0.045], 20);
+    tube(headGroup, [[0,-0.145,0.505],[0,-0.19,0.5],[-0.045,-0.215,0.485]], 0.009, darkLineMat, 10);
+    tube(headGroup, [[0,-0.19,0.5],[0.045,-0.215,0.485]], 0.009, darkLineMat, 10);
+
+    // Curved whiskers and small cheek freckles.
+    [-1,1].forEach(side => {
+      tube(headGroup, [[side*0.27,-0.09,0.43],[side*0.43,-0.055,0.39],[side*0.58,-0.035,0.34]], 0.009, darkLineMat, 12);
+      tube(headGroup, [[side*0.29,-0.16,0.43],[side*0.45,-0.17,0.39],[side*0.57,-0.2,0.34]], 0.008, darkLineMat, 12);
+      [-0.035,0.035].forEach(y => ellipsoid(headGroup, furDarkMat, [side*0.31,-0.105+y,0.43], [0.012,0.012,0.008], 10));
+    });
+
+    // Cat ears (or soft floppy ears for the Shiba skin).
+    [-1,1].forEach(side => {
+      if (skin.isDog) {
+        const ear = ellipsoid(headGroup, furDarkMat, [side*0.43,0.18,0.045], [0.135,0.245,0.13], 24);
+        ear.rotation.z = side * -0.28;
+        ellipsoid(headGroup, pinkMat, [side*0.43,0.16,0.16], [0.075,0.15,0.025], 18);
+      } else {
+        const ear = new THREE.Mesh(new THREE.ConeGeometry(0.19,0.43,24), furMat);
+        ear.position.set(side*0.34,0.56,0.005);
+        ear.rotation.z = side === -1 ? 0.22 : -0.22;
+        ear.castShadow = true;
+        headGroup.add(ear);
+        const inner = new THREE.Mesh(new THREE.ConeGeometry(0.105,0.27,20), pinkMat);
+        inner.position.set(side*0.34,0.55,0.13);
+        inner.rotation.z = side === -1 ? 0.22 : -0.22;
+        headGroup.add(inner);
+      }
+    });
+
+    // Soft chef toque with a broad band and rounded fabric puffs.
+    if (skin.hat === 'chef' || skin.hat === 'dog') {
+      const hatBand = new THREE.Mesh(new THREE.CylinderGeometry(0.36,0.37,0.16,32), whiteMat);
+      hatBand.position.set(0,0.57,0.015);
+      hatBand.castShadow = true;
+      headGroup.add(hatBand);
+      ellipsoid(headGroup, whiteMat, [0,0.73,0.015], [0.37,0.25,0.32], 32);
+      ellipsoid(headGroup, whiteMat, [-0.19,0.69,0.035], [0.22,0.22,0.25], 24);
+      ellipsoid(headGroup, whiteMat, [0.19,0.69,0.035], [0.22,0.22,0.25], 24);
+      ellipsoid(headGroup, goldMat, [0,0.565,0.375], [0.055,0.055,0.018], 16);
+    } else if (skin.hat === 'ninja') {
+      ellipsoid(headGroup, outfitMat, [0,0.18,-0.02], [0.54,0.48,0.44], 32);
+      roundedBox(headGroup, mat(0xb0bec5,0.22,0.65), [0,0.29,0.45], [0.34,0.11,0.055]);
+    } else if (skin.hat === 'samurai') {
+      ellipsoid(headGroup, outfitMat, [0,0.37,0], [0.55,0.22,0.45], 32);
+      const crest = new THREE.Mesh(new THREE.TorusGeometry(0.22,0.04,10,24,Math.PI), goldMat);
+      crest.position.set(0,0.56,0.18);
+      crest.rotation.z = Math.PI;
+      headGroup.add(crest);
+    } else if (skin.hat === 'lucky') {
+      const coin = new THREE.Mesh(new THREE.CylinderGeometry(0.15,0.15,0.045,24), goldMat);
+      coin.rotation.x = Math.PI/2;
+      coin.position.set(0,0.52,0.38);
+      headGroup.add(coin);
+    } else if (skin.hat === 'cyber') {
+      const visorMat = new THREE.MeshStandardMaterial({ color:0x00e5ff, emissive:0x007f99, emissiveIntensity:0.55, metalness:0.35, roughness:0.2 });
+      roundedBox(headGroup, visorMat, [0,0.2,0.44], [0.72,0.13,0.09]);
+    }
+
+    // Arms reach around the serving tray; paws rest visibly on its rim.
+    const trayGroup = new THREE.Group();
+    trayGroup.position.set(0,-0.02,0.61);
+    const woodMat = mat(skin.trayColor,0.38);
+    const rimMat = mat(skin.trayBorder,0.42);
+    roundedBox(trayGroup, woodMat, [0,0,0], [0.82,0.075,0.48]);
+    roundedBox(trayGroup, rimMat, [0,0.045,0.235], [0.9,0.105,0.055]);
+    roundedBox(trayGroup, rimMat, [-0.42,0.045,0], [0.055,0.105,0.48]);
+    roundedBox(trayGroup, rimMat, [0.42,0.045,0], [0.055,0.105,0.48]);
+    [-0.34,0.34].forEach(x => {
+      const arm = ellipsoid(trayGroup, furMat, [x,0.12,-0.19], [0.105,0.23,0.11], 20);
+      arm.rotation.x = -0.35;
+      ellipsoid(trayGroup, bellyMat, [x,0.055,0.16], [0.12,0.105,0.105], 20);
+    });
+    root.add(trayGroup);
+    root.userData.tray = trayGroup;
+    return root;
+  }
+  function createFood3D(type) {
+    const group = new THREE.Group();
+    const noriMat = new THREE.MeshStandardMaterial({ color: 0x16291c, roughness: 0.75 });
+    const riceMat = new THREE.MeshStandardMaterial({ color: 0xfafafa, roughness: 0.55 });
+    const salmonMat = new THREE.MeshStandardMaterial({ color: 0xff6e40, roughness: 0.25 });
+    const salmonStripeMat = new THREE.MeshStandardMaterial({ color: 0xffccbc, roughness: 0.3 });
+    const avocadoMat = new THREE.MeshStandardMaterial({ color: 0x7cb342, roughness: 0.35 });
+    const caviarMat = new THREE.MeshStandardMaterial({ color: 0xff3d00, emissive: 0x6e1400, roughness: 0.2 });
+
+    if (type === 'maki') {
+      // Ролл Филадельфия / Калифорния в разрезе с начинкой и икрой
+      const nori = new THREE.Mesh(new THREE.CylinderGeometry(0.29, 0.29, 0.24, 22), noriMat);
+      const rice = new THREE.Mesh(new THREE.CylinderGeometry(0.255, 0.255, 0.25, 20), riceMat);
+      const salmonCore = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.26, 14), salmonMat);
+      salmonCore.position.set(-0.04, 0, 0.02);
+      const avoCore = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.26, 12), avocadoMat);
+      avoCore.position.set(0.08, 0, -0.03);
+      const roeTop = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 10), caviarMat);
+      roeTop.scale.set(1.2, 0.45, 1.2);
+      roeTop.position.set(0, 0.13, 0);
+      nori.castShadow = true;
+      group.add(nori, rice, salmonCore, avoCore, roeTop);
+      group.rotation.x = 0.55;
+    } else if (type === 'nigiri') {
+      // Нигири с лососем, белыми прожилками и полоской нори
+      const rice = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.2, 0.28), riceMat);
+      rice.position.y = -0.04;
+      const fish = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.11, 0.31), salmonMat);
+      fish.position.y = 0.09;
+      const stripe1 = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.115, 0.315), salmonStripeMat);
+      stripe1.position.set(-0.12, 0.09, 0);
+      stripe1.rotation.y = 0.25;
+      const stripe2 = stripe1.clone();
+      stripe2.position.x = 0.1;
+      const band = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.31, 0.33), noriMat);
+      band.position.y = 0.025;
+      rice.castShadow = true;
+      fish.castShadow = true;
+      group.add(rice, fish, stripe1, stripe2, band);
+      group.rotation.set(0.32, 0.35, 0);
+    } else if (type === 'tempura') {
+      // Золотой ролл Темпура с креветкой и соусом унаги
+      const crust = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.31, 0.31, 0.26, 22),
+        new THREE.MeshStandardMaterial({ color: 0xffb300, roughness: 0.4 })
+      );
+      const rice = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.27, 18), riceMat);
+      const shrimp = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.28, 12), salmonMat);
+      const sauce = new THREE.Mesh(
+        new THREE.TorusGeometry(0.16, 0.025, 8, 16),
+        new THREE.MeshStandardMaterial({ color: 0x4e342e, roughness: 0.2 })
+      );
+      sauce.rotation.x = Math.PI * 0.5;
+      sauce.position.y = 0.14;
+      crust.castShadow = true;
+      group.add(crust, rice, shrimp, sauce);
+      group.rotation.x = 0.52;
+    } else if (type === 'crown') {
+      // Золотая корона с рубином и изумрудом
+      const goldMat = new THREE.MeshStandardMaterial({ color: 0xffd54f, emissive: 0x664400, metalness: 0.78, roughness: 0.18 });
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.25, 0.18, 16), goldMat);
+      for (let i = 0; i < 5; i++) {
+        const a = (i / 5) * Math.PI * 2;
+        const spike = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.22, 8), goldMat);
+        spike.position.set(Math.cos(a) * 0.22, 0.18, Math.sin(a) * 0.22);
+        const pearl = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 8), goldMat);
+        pearl.position.set(Math.cos(a) * 0.22, 0.29, Math.sin(a) * 0.22);
+        group.add(spike, pearl);
+      }
+      const ruby = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.075),
+        new THREE.MeshStandardMaterial({ color: 0xff1744, emissive: 0x880011, roughness: 0.15 })
+      );
+      ruby.position.set(0, 0.02, 0.28);
+      base.castShadow = true;
+      group.add(base, ruby);
+    } else if (type === 'wasabi') {
+      // Острый конус Васаби на листочке бамбука с капелькой жара
+      const wasabiMat = new THREE.MeshStandardMaterial({ color: 0x64dd17, emissive: 0x2e7d32, roughness: 0.45 });
+      const leaf = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.04, 16), new THREE.MeshStandardMaterial({ color: 0x1b5e20 }));
+      leaf.position.y = -0.16;
+      const tier1 = new THREE.Mesh(new THREE.SphereGeometry(0.25, 16, 12), wasabiMat);
+      tier1.scale.set(1.15, 0.75, 1.15);
+      tier1.position.y = -0.05;
+      const tier2 = new THREE.Mesh(new THREE.SphereGeometry(0.18, 14, 12), wasabiMat);
+      tier2.position.y = 0.1;
+      const tip = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.22, 12), wasabiMat);
+      tip.position.y = 0.24;
+      tier1.castShadow = true;
+      group.add(leaf, tier1, tier2, tip);
+    }
+    return group;
+  }
+
+  function spawnParticles3D(x, y, z, colorHex, count) {
+    if (!scene) return;
+    const mat = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.4 });
+    const geo = new THREE.DodecahedronGeometry(0.065);
+    for (let i = 0; i < count; i++) {
+      const m = new THREE.Mesh(geo, mat);
+      m.position.set(x, y, z);
+      const angle = Math.random() * Math.PI * 2;
+      const spd = 1.4 + Math.random() * 2.4;
+      particles3D.push({
+        mesh: m,
+        vx: Math.cos(angle) * spd,
+        vy: 1.8 + Math.random() * 2.6,
+        vz: (Math.random() - 0.5) * 2.2,
+        life: 0.52
+      });
+      scene.add(m);
+    }
+  }
+  function rebuildPlayerMesh() {
+    if (!scene) return;
+    if (playerMesh) scene.remove(playerMesh);
+    const skin = SKINS.find(s => s.id === saveData.equipped) || SKINS[0];
+    playerMesh = build3DCharacter(skin);
+    scene.add(playerMesh);
+  }
+
+  let previewSkinId = null;
+
+  function rebuildPodiumMesh(skinIdOverride) {
+    if (!podiumScene) return;
+    if (podiumMesh) podiumScene.remove(podiumMesh);
+    const targetId = skinIdOverride || previewSkinId || saveData.equipped;
+    const skin = SKINS.find(s => s.id === targetId) || SKINS[0];
+    podiumMesh = build3DCharacter(skin);
+    podiumMesh.position.set(0, -0.65, 0);
+    podiumMesh.scale.set(0.95, 0.95, 0.95);
+    podiumScene.add(podiumMesh);
+
+    const perkEl = document.getElementById('podium-perk');
+    if (perkEl && skin.perk) {
+      perkEl.textContent = skin.perk[saveData.lang] || skin.perk.ru;
+    }
+  }
+
+  function previewSkinOnPodium(skinId) {
+    previewSkinId = skinId;
+    rebuildPodiumMesh(skinId);
+    renderShop();
+  }
+
+  function getChefRankText() {
+    const isEn = saveData.lang === 'en';
+    const userName = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.first_name) || '';
+    const prefix = userName ? (isEn ? `Chef ${userName} • ` : `Шеф ${userName} • `) : '';
+    const b = saveData.best;
+    if (b >= 300) return prefix + (isEn ? '👑 Tokyo Legend' : '👑 Легенда Токио');
+    if (b >= 150) return prefix + (isEn ? '🔥 Roll Master' : '🔥 Мастер Роллов');
+    if (b >= 50) return prefix + (isEn ? '🍣 Sushi Chef' : '🍣 Сушист');
+    return prefix + (isEn ? '🥢 Trainee' : '🥢 Стажёр');
+  }
+
+  function init3DScene() {
+    if (scene) return;
+    const container = document.getElementById('three-container');
+    const w = container.clientWidth || 360;
+    const h = container.clientHeight || 520;
+
+    scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x1f142b);
+    scene.fog = new THREE.FogExp2(0x1f142b, 0.042);
+
+    camera = new THREE.PerspectiveCamera(44, w / h, 0.1, 50);
+    camera.position.set(0, 1.15, 6.7);
+    camera.lookAt(0, 0.45, 0);
+
+    renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setSize(w, h);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.12;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    container.innerHTML = '';
+    container.appendChild(renderer.domElement);
+
+    const hemiLight = new THREE.HemisphereLight(0xffe8d2, 0x302044, 1.15);
+    scene.add(hemiLight);
+
+    const dirLight = new THREE.DirectionalLight(0xffedcf, 1.55);
+    dirLight.position.set(-3.5, 6.5, 5.5);
+    dirLight.castShadow = true;
+    dirLight.shadow.mapSize.set(1024, 1024);
+    dirLight.shadow.camera.left = -5;
+    dirLight.shadow.camera.right = 5;
+    dirLight.shadow.camera.top = 5;
+    dirLight.shadow.camera.bottom = -5;
+    dirLight.shadow.bias = -0.00035;
+    scene.add(dirLight);
+
+    const fillLight = new THREE.DirectionalLight(0x9b8cff, 0.48);
+    fillLight.position.set(4, 2.5, 3);
+    scene.add(fillLight);
+
+    const warmRimLight = new THREE.PointLight(0xffa65c, 0.7, 9);
+    warmRimLight.position.set(-2.8, 2.8, -0.7);
+    scene.add(warmRimLight);
+
+    // Деревянный пол суши-бара и передняя стойка
+    const floor = new THREE.Mesh(
+      new THREE.BoxGeometry(12, 0.8, 6),
+      new THREE.MeshStandardMaterial({ color: 0x4e342e, roughness: 0.7 })
+    );
+    floor.position.set(0, -1.85, 0);
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    const counter = new THREE.Mesh(
+      new THREE.BoxGeometry(10, 0.55, 0.65),
+      new THREE.MeshStandardMaterial({ color: 0x6d4c41, roughness: 0.55 })
+    );
+    counter.position.set(0, -1.55, 1.35);
+    counter.receiveShadow = true;
+    scene.add(counter);
+
+    // Задняя стена и рамы сёдзи
+    const backWall = new THREE.Mesh(
+      new THREE.PlaneGeometry(14, 9),
+      new THREE.MeshStandardMaterial({ color: 0x2c1c3d, roughness: 0.85 })
+    );
+    backWall.position.set(0, 1.5, -2.2);
+    scene.add(backWall);
+
+    const beamMat = new THREE.MeshStandardMaterial({ color: 0x3e2723, roughness: 0.75 });
+    [-2.7, -1.35, 1.35, 2.7].forEach(bx => {
+      const vBeam = new THREE.Mesh(new THREE.BoxGeometry(0.16, 8, 0.14), beamMat);
+      vBeam.position.set(bx, 1.5, -2.1);
+      scene.add(vBeam);
+    });
+
+    // Окно на задней стене с 3D Манэки-Нэко
+    manekiWindowGroup = new THREE.Group();
+    manekiWindowGroup.position.set(0, 2.15, -2.05);
+    const winFrame = new THREE.Mesh(new THREE.BoxGeometry(1.45, 1.35, 0.16), beamMat);
+    const winBg = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.25, 1.15),
+      new THREE.MeshStandardMaterial({ color: 0x37264a, emissive: 0x110a1a, roughness: 0.5 })
+    );
+    winBg.position.z = 0.09;
+    manekiWindowGroup.userData.bg = winBg;
+
+    const miniCat = new THREE.Mesh(
+      new THREE.SphereGeometry(0.24, 14, 12),
+      new THREE.MeshStandardMaterial({ color: 0xffd54f, metalness: 0.4, roughness: 0.3 })
+    );
+    miniCat.position.set(0, -0.18, 0.18);
+    manekiArm = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.055, 0.065, 0.28, 10),
+      new THREE.MeshStandardMaterial({ color: 0xffca28 })
+    );
+    manekiArm.position.set(0.22, -0.02, 0.22);
+    manekiWindowGroup.add(winFrame, winBg, miniCat, manekiArm);
+    scene.add(manekiWindowGroup);
+
+    // 4 наклонных 3D-бамбуковых желоба и боковые стойки
+    bambooMeshes = [];
+    LANE_COORDS.forEach((lc) => {
+      const dx = lc.endX - lc.startX;
+      const dy = lc.endY - lc.startY;
+      const len = Math.hypot(dx, dy);
+      const angle = Math.atan2(dy, dx);
+
+      const bambooMat = new THREE.MeshStandardMaterial({
+        color: 0x558b2f, roughness: 0.4, emissive: 0x000000
+      });
+      const chute = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, len, 16), bambooMat);
+      chute.position.set((lc.startX + lc.endX) * 0.5, (lc.startY + lc.endY) * 0.5 - 0.18, 0.15);
+      chute.rotation.z = angle + Math.PI * 0.5;
+      chute.castShadow = true;
+      chute.receiveShadow = true;
+      scene.add(chute);
+      bambooMeshes.push(chute);
+
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.09, 3.8, 10), beamMat);
+      post.position.set(lc.endX * 1.15, lc.endY - 1.95, 0.15);
+      scene.add(post);
+
+      for (let k = -0.35; k <= 0.35; k += 0.35) {
+        const ring = new THREE.Mesh(
+          new THREE.TorusGeometry(0.155, 0.024, 8, 16),
+          new THREE.MeshStandardMaterial({ color: 0x33691e })
+        );
+        ring.position.set(chute.position.x + Math.cos(angle) * len * k, chute.position.y + Math.sin(angle) * len * k, 0.15);
+        ring.rotation.y = Math.PI * 0.5;
+        ring.rotation.x = -angle;
+        scene.add(ring);
+      }
+    });
+
+    // Красный японский фонарик справа
+    lanternGroup = new THREE.Group();
+    lanternGroup.position.set(2.15, 3.15, -0.8);
+    const lanternBody = new THREE.Mesh(
+      new THREE.SphereGeometry(0.32, 18, 14),
+      new THREE.MeshStandardMaterial({ color: 0xe53935, emissive: 0xb71c1c, roughness: 0.35 })
+    );
+    lanternBody.scale.set(0.95, 1.25, 0.95);
+    lanternBody.position.y = -0.45;
+    const capTop = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.08, 14), new THREE.MeshStandardMaterial({ color: 0x1b1424 }));
+    capTop.position.y = -0.06;
+    const capBot = capTop.clone();
+    capBot.position.y = -0.84;
+    const lanternLight = new THREE.PointLight(0xff5252, 1.0, 6);
+    lanternLight.position.y = -0.45;
+    lanternGroup.add(lanternBody, capTop, capBot, lanternLight);
+    scene.add(lanternGroup);
+
+    rebuildPlayerMesh();
+
+    // 3D-подиум магазина
+    const pBox = document.getElementById('podium-box');
+    podiumScene = new THREE.Scene();
+    podiumCamera = new THREE.PerspectiveCamera(42, 1, 0.1, 20);
+    podiumCamera.position.set(0, 0.35, 3.4);
+    podiumCamera.lookAt(0, 0.05, 0);
+
+    podiumRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+    podiumRenderer.setSize(135, 135);
+    podiumRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+    podiumRenderer.outputEncoding = THREE.sRGBEncoding;
+    podiumRenderer.toneMapping = THREE.ACESFilmicToneMapping;
+    podiumRenderer.toneMappingExposure = 1.12;
+    pBox.innerHTML = '';
+    pBox.appendChild(podiumRenderer.domElement);
+
+    const pLight1 = new THREE.HemisphereLight(0xffffff, 0x311b92, 1.15);
+    const pLight2 = new THREE.DirectionalLight(0xffecb3, 1.25);
+    pLight2.position.set(2, 4, 3);
+    podiumScene.add(pLight1, pLight2);
+    rebuildPodiumMesh();
+  }
+  function toggleRulesModal(show) {
+    document.getElementById('rules-modal').classList.toggle('hidden', !show);
+  }
+
+  function goToMainMenu() {
+    isPlaying = false;
+    score = 0;
+    streak = 0;
+    lives = 3;
+    feverTimer = 0;
+    clearItems3D();
+    document.getElementById('gameover-screen').classList.add('hidden');
+    document.getElementById('controls').classList.add('controls-hidden');
+    document.getElementById('start-screen').classList.remove('hidden');
+    updateUI();
+    applyLanguage();
+  }
+
+  function applyLanguage() {
+    const tr = t();
+    const isEn = saveData.lang === 'en';
+    document.documentElement.lang = saveData.lang;
+    document.title = tr.pageTitle;
+    document.getElementById('lang-btn').textContent = tr.langLabel;
+    document.getElementById('shop-btn').textContent = tr.shopBtn;
+    document.getElementById('title-start').textContent = tr.startTitle;
+    document.getElementById('chef-rank-label').textContent = getChefRankText();
+    document.getElementById('desc-start').innerHTML = isEn
+      ? 'Catch rolls in classic retro rhythm!\x3cbr>Tap left/right side of screen or bottom buttons.\x3cbr>\x3cbr>✨ \x3cb>Maneki-Neko\x3c/b> in window halves miss penalty\x3cbr>🔥 \x3cb>10 streak\x3c/b> = Golden Hour (\x3cb>x2 pts\x3c/b>!)\x3cbr>🟢 \x3cb>Spicy Wasabi\x3c/b> — dodge it, do not catch!'
+      : 'Лови роллы в ритме «Ну, погоди!»\x3cbr>Нажимай на стороны экрана или кнопки внизу.\x3cbr>\x3cbr>✨ \x3cb>Манеки-Нэко\x3c/b> в окне — штраф в 2 раза меньше\x3cbr>🔥 \x3cb>10 подряд\x3c/b> = «Золотой час» (\x3cb>x2 очков\x3c/b>!)\x3cbr>🟢 \x3cb>Острый Васаби\x3c/b> — уворачивайся, не лови!';
+    document.getElementById('btn-play').textContent = tr.playBtn;
+    document.getElementById('btn-choose-cat').textContent = tr.chooseCatBtn;
+    document.getElementById('btn-invite').textContent = tr.inviteBtn;
+    document.getElementById('btn-how-to-play').textContent = tr.howToPlay;
+    document.getElementById('title-rules').textContent = tr.rulesTitle;
+    document.getElementById('btn-close-rules').textContent = tr.closeRules;
+    document.getElementById('start-record-badge').textContent = tr.recordBadge(saveData.best);
+    document.getElementById('title-gameover').textContent = tr.gameoverTitle;
+    document.getElementById('final-score-label').textContent = tr.finalScoreLabel;
+    document.getElementById('final-score').textContent = tr.finalScore(score);
+    document.getElementById('final-best').textContent = tr.finalBest(saveData.best);
+    document.getElementById('btn-share-score').textContent = tr.shareBtn;
+    document.getElementById('revive-btn').textContent = tr.reviveBtn;
+    document.getElementById('btn-restart').textContent = tr.restartBtn;
+    document.getElementById('btn-to-menu').textContent = tr.toMenuBtn;
+    document.getElementById('title-shop').textContent = tr.shopTitle;
+    document.getElementById('shop-stats').textContent = tr.shopStats(saveData.best, saveData.adsWatched);
+    document.getElementById('btn-close-shop').textContent = tr.closeBtn;
+
+    for (let i = 0; i < 4; i++) {
+      document.getElementById(`lbl-${i}`).textContent = tr.controls[i];
+    }
+
+    if (!document.getElementById('shop-screen').classList.contains('hidden')) {
+      renderShop();
+    }
+  }
+
+  function toggleLang() {
+    saveData.lang = saveData.lang === 'ru' ? 'en' : 'ru';
+    saveProgress();
+    applyLanguage();
+  }
+
+  function showRewardedAd(onSuccess) {
+    if (window.Adsgram) {
+      const AdController = window.Adsgram.init({ blockId: "63939" });
+      AdController.show().then(() => {
+        saveData.adsWatched += 1;
+        saveProgress();
+        onSuccess();
+      }).catch(() => {
+        alert(saveData.lang === 'en' ? 'Ad is not ready or was skipped.' : 'Реклама не загрузилась или была закрыта раньше времени.');
+      });
+    } else {
+      alert(saveData.lang === 'en' ? 'Ad module is loading, try again in a second.' : 'Рекламный модуль ещё загружается, попробуйте через секунду.');
+    }
+  }
+
+  function buyWithStars(skin) {
+    const tr = t();
+    if (!tg || !tg.openInvoice) {
+      alert(tr.starsTgOnlyAlert(skin.price));
+      return;
+    }
+
+    var sl = String.fromCharCode(47);
+    const workerUrl = 'https:' + sl + sl + 'sushi-stars.jessica-kile.workers.dev?skin=' + skin.id;
+
+    fetch(workerUrl)
+      .then(res => res.json())
+      .then(data => {
+        if (data && data.invoiceUrl) {
+          tg.openInvoice(data.invoiceUrl, (status) => {
+            if (status === 'paid') {
+              if (!saveData.unlocked.includes(skin.id)) {
+                saveData.unlocked.push(skin.id);
+              }
+              saveData.equipped = skin.id;
+              previewSkinId = skin.id;
+              saveProgress();
+              rebuildPlayerMesh();
+              rebuildPodiumMesh();
+              renderShop();
+              playSound('bonus');
+            }
+          });
+        } else {
+          alert(saveData.lang === 'en' ? 'Error creating invoice.' : 'Не удалось создать счёт на оплату.');
+        }
+      })
+      .catch(() => {
+        alert(saveData.lang === 'en' ? 'Server connection error.' : 'Ошибка связи с сервером оплаты.');
+      });
+  }
+
+  function openShop() {
+    isPlaying = false;
+    previewSkinId = saveData.equipped;
+    document.getElementById('controls').classList.add('controls-hidden');
+    document.getElementById('shop-stats').textContent = t().shopStats(saveData.best, saveData.adsWatched);
+    rebuildPodiumMesh();
+    renderShop();
+    document.getElementById('shop-screen').classList.remove('hidden');
+  }
+
+  function closeShop() {
+    previewSkinId = null;
+    document.getElementById('shop-screen').classList.add('hidden');
+    if (lives > 0 && score > 0) {
+      document.getElementById('controls').classList.remove('controls-hidden');
+      onResize3D();
+      isPlaying = true;
+      lastTime = performance.now();
+    } else {
+      document.getElementById('controls').classList.add('controls-hidden');
+      document.getElementById('start-screen').classList.remove('hidden');
+    }
+  }
+
+  function handleSkinAction(skinId) {
+    const skin = SKINS.find(s => s.id === skinId);
+    if (!skin) return;
+
+    if (saveData.unlocked.includes(skin.id)) {
+      saveData.equipped = skin.id;
+      previewSkinId = skin.id;
+      saveProgress();
+      rebuildPlayerMesh();
+      rebuildPodiumMesh();
+      renderShop();
+      return;
+    }
+
+    if (skin.type === 'score' && saveData.best >= skin.req) {
+      saveData.unlocked.push(skin.id);
+      saveData.equipped = skin.id;
+      previewSkinId = skin.id;
+      saveProgress();
+      rebuildPlayerMesh();
+      rebuildPodiumMesh();
+      renderShop();
+    } else if (skin.type === 'ad') {
+      if (saveData.adsWatched >= skin.req) {
+        saveData.unlocked.push(skin.id);
+        saveData.equipped = skin.id;
+        previewSkinId = skin.id;
+        saveProgress();
+        rebuildPlayerMesh();
+        rebuildPodiumMesh();
+        renderShop();
+      } else {
+        showRewardedAd(() => {
+          document.getElementById('shop-stats').textContent = t().shopStats(saveData.best, saveData.adsWatched);
+          if (saveData.adsWatched >= skin.req) {
+            saveData.unlocked.push(skin.id);
+            saveData.equipped = skin.id;
+            previewSkinId = skin.id;
+            saveProgress();
+            rebuildPlayerMesh();
+            rebuildPodiumMesh();
+          }
+          renderShop();
+        });
+      }
+    } else if (skin.type === 'stars') {
+      buyWithStars(skin);
+    }
+  }
+
+  function renderShop() {
+    const tr = t();
+    const list = document.getElementById('skins-list');
+    list.innerHTML = '';
+
+    SKINS.forEach(skin => {
+      if (skin.type === 'score' && saveData.best >= skin.req && !saveData.unlocked.includes(skin.id)) {
+        saveData.unlocked.push(skin.id);
+        saveProgress();
+      }
+
+      const isUnlocked = saveData.unlocked.includes(skin.id);
+      const isEquipped = saveData.equipped === skin.id;
+      const isPreview = previewSkinId === skin.id;
+
+      let btnText = '';
+      let btnClass = 'skin-action';
+      let disabled = false;
+
+      if (isEquipped) {
+        btnText = tr.equipped;
+        btnClass += ' equipped';
+      } else if (isUnlocked) {
+        btnText = tr.select;
+      } else if (skin.type === 'score') {
+        btnText = `🔒 ${saveData.best}/${skin.req}`;
+        btnClass += ' locked';
+        disabled = true;
+      } else if (skin.type === 'ad') {
+        btnText = `🎬 ${saveData.adsWatched}/${skin.req}`;
+        btnClass += ' ad';
+      } else if (skin.type === 'stars') {
+        btnText = `⭐ ${skin.price}`;
+        btnClass += ' stars';
+      }
+
+      const skinName = skin.name[saveData.lang] || skin.name.ru;
+      const skinDesc = skin.desc[saveData.lang] || skin.desc.ru;
+
+      const card = document.createElement('div');
+      card.className = 'skin-card' + (isEquipped ? ' active' : '') + (isPreview ? ' previewing' : '');
+      card.onclick = () => previewSkinOnPodium(skin.id);
+      card.innerHTML = `\x3cdiv>\x3cdiv class="skin-name">${skinName}\x3c/div>\x3cdiv class="skin-desc">${skinDesc}\x3c/div>\x3c/div>\x3cbutton class="${btnClass}" ${disabled ? 'disabled' : ''} onclick="event.stopPropagation(); handleSkinAction('${skin.id}')">${btnText}\x3c/button>`;
+      list.appendChild(card);
+    });
+  }
+  let score = 0;
+  let speedAnchorScore = 0;
+  let lives = 3;
+  let streak = 0;
+  let catPos = 0;
+  let items = [];
+  let particles3D = [];
+  let isPlaying = false;
+  let stepTimer = 0;
+  let spawnCounter = 0;
+  let lastTime = 0;
+  let animTime = 0;
+  let usedRevive = false;
+  let shakeTime = 0;
+  let catchBounce = 0;
+
+  let manekiTimer = 6;
+  let manekiActive = false;
+  let feverTimer = 0;
+  let hasWasabiShield = false;
+
+  const STEPS_COUNT = 5;
+
+  const FOODS = [
+    { type: 'maki', pts: 1, weight: 42 },
+    { type: 'nigiri', pts: 1, weight: 33 },
+    { type: 'tempura', pts: 2, weight: 15 },
+    { type: 'crown', pts: 5, weight: 5 },
+    { type: 'wasabi', pts: 0, weight: 10 }
+  ];
+
+  function onResize3D() {
+    if (!renderer || !camera) return;
+    const container = document.getElementById('three-container');
+    const w = container.clientWidth || 360;
+    const h = container.clientHeight || 520;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    renderer.setSize(w, h);
+  }
+  window.addEventListener('resize', onResize3D);
+
+  let touchStartY = 0;
+  let touchStartX = 0;
+  const gameArea = document.getElementById('game-area');
+
+  gameArea.addEventListener('pointerdown', (e) => {
+    if (!isPlaying) return;
+    touchStartX = e.clientX;
+    touchStartY = e.clientY;
+    const rect = gameArea.getBoundingClientRect();
+    const isRight = (e.clientX - rect.left) > rect.width * 0.5;
+    const isBottom = (e.clientY - rect.top) > rect.height * 0.5;
+    setPos((isBottom ? 2 : 0) + (isRight ? 1 : 0));
+  });
+
+  gameArea.addEventListener('pointermove', (e) => {
+    if (!isPlaying || !touchStartY) return;
+    const dy = e.clientY - touchStartY;
+    if (Math.abs(dy) > 26) {
+      const rect = gameArea.getBoundingClientRect();
+      const isRight = (touchStartX - rect.left) > rect.width * 0.5;
+      const isBottom = dy > 0;
+      setPos((isBottom ? 2 : 0) + (isRight ? 1 : 0));
+      touchStartY = e.clientY;
+    }
+  });
+
+  gameArea.addEventListener('pointerup', () => { touchStartY = 0; });
+
+  function setPos(p) {
+    if (catPos !== p) {
+      catPos = p;
+      playSound('move');
+      if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
+    }
+    document.querySelectorAll('.ctrl-btn').forEach((btn, idx) => {
+      btn.classList.toggle('active', idx === p);
+    });
+    bambooMeshes.forEach((b, idx) => {
+      if (b && b.material) {
+        b.material.color.setHex(idx === p ? 0xaed581 : 0x558b2f);
+        b.material.emissive.setHex(idx === p ? 0x223311 : 0x000000);
+      }
+    });
+  }
+
+  window.addEventListener('keydown', (e) => {
+    const key = e.key.toLowerCase();
+    if (key === 'q' || key === 'w') setPos(0);
+    if (key === 'e' || key === 'p') setPos(1);
+    if (key === 'a' || key === 's') setPos(2);
+    if (key === 'd' || key === 'l') setPos(3);
+  });
+
+  function spawnFloatingText(text, worldX, worldY, color) {
+    if (!camera) return;
+    const layer = document.getElementById('floating-layer');
+    const v = new THREE.Vector3(worldX, worldY + 0.35, 0.3);
+    v.project(camera);
+    const sx = (v.x * 0.5 + 0.5) * layer.clientWidth;
+    const sy = (-v.y * 0.5 + 0.5) * layer.clientHeight;
+
+    const el = document.createElement('div');
+    el.className = 'float-txt';
+    el.textContent = text;
+    el.style.left = sx + 'px';
+    el.style.top = sy + 'px';
+    el.style.color = color;
+    layer.appendChild(el);
+    requestAnimationFrame(() => {
+      el.style.transform = 'translate(-50%, -180%) scale(1.18)';
+      el.style.opacity = '0';
+    });
+    setTimeout(() => el.remove(), 680);
+  }
+
+  function clearItems3D() {
+    items.forEach(it => { if (scene && it.mesh) scene.remove(it.mesh); });
+    items = [];
+  }
+
+  function spawnItem() {
+    if (!scene) init3DScene();
+    const availableLanes = [0, 1, 2, 3].filter(l => !items.some(it => it.lane === l && it.step === 0));
+    if (availableLanes.length === 0) return;
+
+    const lane = availableLanes[Math.floor(Math.random() * availableLanes.length)];
+
+    let weights = FOODS.map(f => ({ ...f }));
+    if (saveData.equipped === 'samurai') {
+      weights = weights.map(f => f.type === 'crown' ? { ...f, weight: 14 } : f);
+    }
+    if (score < 12) {
+      weights = weights.map(f => f.type === 'wasabi' ? { ...f, weight: 0 } : f);
+    }
+
+    const totalWeight = weights.reduce((s, f) => s + f.weight, 0);
+    let r = Math.random() * totalWeight;
+    let chosen = weights[0];
+    for (const f of weights) {
+      if (r < f.weight) { chosen = f; break; }
+      r -= f.weight;
+    }
+
+    const mesh = createFood3D(chosen.type);
+    const lc = LANE_COORDS[lane];
+    mesh.position.set(lc.startX, lc.startY, 0.25);
+    scene.add(mesh);
+
+    items.push({
+      lane,
+      step: 0,
+      type: chosen.type,
+      pts: chosen.pts,
+      mesh
+    });
+  }
+
+  function updateUI() {
+    document.getElementById('score').textContent = score;
+    document.getElementById('lcd-score').textContent = String(Math.min(9999, score)).padStart(4, '0');
+
+    if (score > saveData.best) {
+      saveData.best = score;
+      saveProgress();
+    }
+    document.getElementById('best').textContent = saveData.best;
+    document.getElementById('start-record-badge').textContent = t().recordBadge(saveData.best);
+    document.getElementById('chef-rank-label').textContent = getChefRankText();
+
+    const livesEl = document.querySelector('#lives span');
+    const displayLives = Number.isInteger(lives) ? lives : lives.toFixed(1);
+    livesEl.textContent = displayLives;
+
+    const mBadge = document.getElementById('maneki-badge');
+    mBadge.classList.toggle('active', manekiActive);
+
+    const sBadge = document.getElementById('shield-badge');
+    sBadge.classList.toggle('hidden', !hasWasabiShield);
+
+    const comboEl = document.getElementById('combo-pill');
+    if (feverTimer > 0) {
+      comboEl.classList.remove('hidden');
+      comboEl.classList.add('fever');
+      comboEl.textContent = saveData.lang === 'en'
+        ? `✨ GOLDEN HOUR x2 (${Math.ceil(feverTimer)}s)`
+        : `✨ ЗОЛОТОЙ ЧАС x2 (${Math.ceil(feverTimer)}с)`;
+    } else if (streak >= 3) {
+      comboEl.classList.remove('hidden', 'fever');
+      comboEl.textContent = `🔥 COMBO x${streak}`;
+    } else {
+      comboEl.classList.add('hidden');
+    }
+  }
+
+  function startGame() {
+    initAudio();
+    init3DScene();
+    onResize3D();
+    clearItems3D();
+
+    score = 0;
+    speedAnchorScore = 0;
+    lives = (saveData.equipped === 'dog' ? 4 : 3) + (saveData.inviteBonus ? 1 : 0);
+    streak = 0;
+    stepTimer = 0;
+    spawnCounter = 0;
+    usedRevive = false;
+    feverTimer = 0;
+    manekiTimer = 6;
+    manekiActive = false;
+    hasWasabiShield = saveData.equipped === 'cyber';
+
+    document.getElementById('start-screen').classList.add('hidden');
+    document.getElementById('rules-modal').classList.add('hidden');
+    document.getElementById('gameover-screen').classList.add('hidden');
+    document.getElementById('shop-screen').classList.add('hidden');
+    document.getElementById('controls').classList.remove('controls-hidden');
+
+    setPos(0);
+    updateUI();
+    spawnItem();
+    isPlaying = true;
+    lastTime = performance.now();
+  }
+
+  function watchAdForLife() {
+    showRewardedAd(() => {
+      usedRevive = true;
+      lives = 1;
+      clearItems3D();
+      document.getElementById('gameover-screen').classList.add('hidden');
+      document.getElementById('controls').classList.remove('controls-hidden');
+      onResize3D();
+      updateUI();
+      isPlaying = true;
+      lastTime = performance.now();
+    });
+  }
+
+  function triggerGameOver() {
+    isPlaying = false;
+    playSound('gameover');
+    if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
+    const tr = t();
+    document.getElementById('controls').classList.add('controls-hidden');
+    document.getElementById('final-score').textContent = tr.finalScore(score);
+    document.getElementById('final-best').textContent = tr.finalBest(saveData.best);
+    document.getElementById('revive-btn').classList.toggle('hidden', usedRevive);
+    document.getElementById('gameover-screen').classList.remove('hidden');
+    updateUI();
+  }
+
+  function tickStep() {
+    playSound('tick');
+
+    for (let i = items.length - 1; i >= 0; i--) {
+      const it = items[i];
+      it.step += 1;
+      const lc = LANE_COORDS[it.lane];
+
+      if (it.step >= STEPS_COUNT) {
+        if (catPos === it.lane) {
+          if (it.type === 'wasabi') {
+            if (hasWasabiShield) {
+              hasWasabiShield = false;
+              playSound('bonus');
+              spawnFloatingText('🛡️ BLOCKED!', lc.endX, lc.endY, '#00e5ff');
+              spawnParticles3D(lc.endX, lc.endY, 0.25, 0x00e5ff, 12);
+            } else {
+              lives = Math.max(0, +(lives - 1).toFixed(1));
+              streak = 0;
+              feverTimer = 0;
+              shakeTime = 0.3;
+              playSound('miss');
+              if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
+              spawnFloatingText('🌶️ -1 ❤️', lc.endX, lc.endY, '#76ff03');
+              spawnParticles3D(lc.endX, lc.endY, 0.25, 0x76ff03, 12);
+            }
+          } else {
+            streak += 1;
+            catchBounce = 0.25;
+            let gained = it.pts;
+            if (saveData.equipped === 'dog') gained += 1;
+            if (saveData.equipped === 'ninja' && streak % 5 === 0) gained += 1;
+            if (feverTimer > 0) gained *= 2;
+
+            if (streak % 10 === 0) {
+              feverTimer = saveData.equipped === 'lucky' ? 8 : 5;
+              playSound('bonus');
+              spawnFloatingText('✨ x2 FEVER!', lc.endX, lc.endY + 0.35, '#ffd54f');
+            } else if (it.type === 'crown') {
+              playSound('bonus');
+            } else {
+              playSound('catch');
+            }
+
+            if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
+            score += gained;
+            spawnFloatingText('+' + gained, lc.endX, lc.endY, feverTimer > 0 ? '#ffd54f' : '#69f0ae');
+            spawnParticles3D(lc.endX, lc.endY, 0.25, it.type === 'crown' ? 0xffd54f : 0xff7043, 8);
+          }
+        } else {
+          if (it.type !== 'wasabi') {
+            const penalty = manekiActive ? 0.5 : 1;
+            lives = Math.max(0, +(lives - penalty).toFixed(1));
+            streak = 0;
+            feverTimer = 0;
+            shakeTime = 0.25;
+            playSound('miss');
+            if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('warning');
+            spawnFloatingText('-' + penalty, lc.endX, lc.endY - 0.3, '#ff5252');
+            spawnParticles3D(lc.endX, lc.endY - 0.4, 0.25, 0xffffff, 8);
+          }
+        }
+
+        if (scene && it.mesh) scene.remove(it.mesh);
+        items.splice(i, 1);
+
+        if (lives <= 0) {
+          updateUI();
+          triggerGameOver();
+          return;
+        }
+      }
+    }
+
+    spawnCounter += 1;
+    const spawnRate = score > 45 ? 1 : 2;
+    if (spawnCounter >= spawnRate) {
+      spawnCounter = 0;
+      spawnItem();
+    }
+
+    updateUI();
+  }
+
+  function loop(now) {
+    const dt = Math.min(0.05, (now - lastTime) / 1000 || 0.016);
+    lastTime = now;
+    animTime += dt;
+
+    if (isPlaying) {
+      const effectiveScore = Math.max(0, score - speedAnchorScore);
+      const stepInterval = Math.max(0.24, 0.58 - effectiveScore * 0.0022);
+      stepTimer += dt;
+      if (stepTimer >= stepInterval) {
+        stepTimer -= stepInterval;
+        tickStep();
+      }
+
+      manekiTimer -= dt;
+      if (manekiTimer <= 0) {
+        manekiActive = !manekiActive;
+        manekiTimer = manekiActive ? 5.5 : 8.5;
+        updateUI();
+      }
+
+      if (feverTimer > 0) {
+        feverTimer = Math.max(0, feverTimer - dt);
+        if (feverTimer === 0) updateUI();
+      }
+    }
+
+    if (manekiWindowGroup && manekiWindowGroup.userData.bg) {
+      manekiWindowGroup.userData.bg.material.emissive.setHex(manekiActive ? 0x664400 : 0x110a1a);
+    }
+    if (manekiArm) {
+      manekiArm.rotation.z = manekiActive ? Math.sin(animTime * 9) * 0.55 - 0.3 : -0.2;
+    }
+
+    if (lanternGroup) {
+      lanternGroup.rotation.z = Math.sin(animTime * 2.1) * 0.08;
+    }
+
+    if (playerMesh) {
+      const target = LANE_COORDS[catPos];
+      const bounceOffset = catchBounce > 0 ? Math.sin((catchBounce / 0.25) * Math.PI) * 0.16 : 0;
+      if (catchBounce > 0) catchBounce = Math.max(0, catchBounce - dt);
+
+      playerMesh.position.x += (target.catX - playerMesh.position.x) * Math.min(1, dt * 18);
+      playerMesh.position.y += ((target.catY + bounceOffset) - playerMesh.position.y) * Math.min(1, dt * 18);
+
+      playerMesh.rotation.y = 0;
+      const targetTiltZ = (target.catX < 0 ? 0.08 : -0.08);
+      playerMesh.rotation.z += (targetTiltZ - playerMesh.rotation.z) * Math.min(1, dt * 14);
+      if (playerMesh.userData.headGroup) {
+        playerMesh.userData.headGroup.rotation.z = Math.sin(animTime * 1.35) * 0.018;
+        playerMesh.userData.headGroup.rotation.x = Math.sin(animTime * 1.8) * 0.012;
+      }
+      if (playerMesh.userData.tray) {
+        playerMesh.userData.tray.rotation.z = Math.sin(animTime * 1.6) * 0.012;
+      }
+    }
+
+    items.forEach(it => {
+      if (!it.mesh) return;
+      const lc = LANE_COORDS[it.lane];
+      const frac = Math.min(1, (it.step + (isPlaying ? stepTimer / Math.max(0.24, 0.58 - Math.max(0, score - speedAnchorScore) * 0.0022) : 0)) / STEPS_COUNT);
+      it.mesh.position.x = lc.startX + (lc.endX - lc.startX) * frac;
+      it.mesh.position.y = lc.startY + (lc.endY - lc.startY) * frac;
+      it.mesh.rotation.y += dt * 3.2;
+    });
+
+    for (let i = particles3D.length - 1; i >= 0; i--) {
+      const p = particles3D[i];
+      p.life -= dt;
+      if (p.life <= 0) {
+        if (scene) scene.remove(p.mesh);
+        particles3D.splice(i, 1);
+      } else {
+        p.vy -= 9.8 * dt;
+        p.mesh.position.x += p.vx * dt;
+        p.mesh.position.y += p.vy * dt;
+        p.mesh.position.z += p.vz * dt;
+        p.mesh.scale.setScalar(Math.max(0.01, p.life / 0.52));
+      }
+    }
+
+    if (camera) {
+      if (shakeTime > 0) {
+        shakeTime = Math.max(0, shakeTime - dt);
+        camera.position.x = (Math.random() - 0.5) * 0.18;
+        camera.position.y = 1.15 + (Math.random() - 0.5) * 0.18;
+      } else {
+        camera.position.x += (0 - camera.position.x) * 0.2;
+        camera.position.y += (1.15 - camera.position.y) * 0.2;
+      }
+    }
+
+    if (renderer && scene && camera) {
+      renderer.render(scene, camera);
+    }
+
+    if (podiumMesh && !document.getElementById('shop-screen').classList.contains('hidden')) {
+      podiumMesh.rotation.y = Math.sin(animTime * 1.6) * 0.42;
+      if (podiumRenderer && podiumScene && podiumCamera) {
+        podiumRenderer.render(podiumScene, podiumCamera);
+      }
+    }
+
+    requestAnimationFrame(loop);
+  }
+
+  applyLanguage();
+  updateUI();
+  setTimeout(() => { init3DScene(); }, 80);
+  requestAnimationFrame(loop);
+</script>
+</body>
+</html>
+
