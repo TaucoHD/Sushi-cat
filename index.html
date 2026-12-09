@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
@@ -22,7 +22,7 @@
 
     loadThree([
       'https:' + sl + sl + 'cdn.jsdelivr.net' + sl + 'npm' + sl + 'three@0.128.0' + sl + 'build' + sl + 'three.min.js',
-      'https:' + sl + sl + 'unpkg.com' + sl + 'three@0.128.0' + sl + 'build' + sl + 'three.min.js'
+      'https:' + sl + sl + 'unpkg.com' + sl + sl + 'three@0.128.0' + sl + 'build' + sl + 'three.min.js'
     ], 0);
 
     var s1 = document.createElement('script');
@@ -50,8 +50,7 @@
   #game-area { position: relative; flex: 1; min-height: 0; width: 100%; max-width: 500px; margin: 0 auto; background: #1c1524; overflow: hidden; touch-action: none; }
   #three-container { position: absolute; inset: 0; width: 100%; height: 100%; }
   #hud-overlay { position: absolute; top: 10px; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 8px; pointer-events: none; z-index: 8; }
-
-    .lcd-box { background: linear-gradient(180deg, #8fa384 0%, #728568 100%); border: 3px solid #3e2723; border-radius: 10px; padding: 4px 14px; color: #182114; font-family: monospace; font-size: 25px; font-weight: 900; box-shadow: 0 4px 10px rgba(0,0,0,0.45), inset 0 2px 4px rgba(0,0,0,0.2); }
+  .lcd-box { background: linear-gradient(180deg, #8fa384 0%, #728568 100%); border: 3px solid #3e2723; border-radius: 10px; padding: 4px 14px; color: #182114; font-family: monospace; font-size: 25px; font-weight: 900; box-shadow: 0 4px 10px rgba(0,0,0,0.45), inset 0 2px 4px rgba(0,0,0,0.2); }
   .maneki-badge { background: rgba(20, 15, 28, 0.78); border: 2px solid #6d4c41; border-radius: 10px; padding: 5px 9px; font-size: 12px; font-weight: bold; color: #9e9e9e; transition: all 0.2s; }
   .maneki-badge.active { background: rgba(255, 193, 7, 0.25); border-color: #ffd54f; color: #ffd54f; box-shadow: 0 0 14px rgba(255, 213, 79, 0.5); }
   .shield-badge { background: rgba(0, 229, 255, 0.2); border: 2px solid #00e5ff; border-radius: 10px; padding: 5px 8px; font-size: 12px; font-weight: bold; color: #00e5ff; box-shadow: 0 0 12px rgba(0, 229, 255, 0.4); }
@@ -67,7 +66,7 @@
   .ctrl-label { font-size: 11px; font-weight: 700; opacity: 0.85; letter-spacing: 0.4px; text-transform: uppercase; }
   .ctrl-btn.active, .ctrl-btn:active { background: linear-gradient(180deg, #ff8a65 0%, #f4511e 100%); border-color: #ffccbc; color: #fff; transform: translateY(4px); box-shadow: 0 1px 0 #120b1a; }
   .ctrl-btn.active .ctrl-arrow, .ctrl-btn:active .ctrl-arrow { color: #fff; }
-  .overlay { position: absolute; inset: 0; background: radial-gradient(circle at 50% 35%, rgba(44, 28, 62, 0.72), rgba(16, 11, 23, 0.94)); backdrop-filter: blur(2px); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px 20px; text-align: center; z-index: 20; }
+  .overlay { position: absolute; inset: 0; background: radial-gradient(circle at 50% 35%, rgba(44, 28, 62, 0.78), rgba(16, 11, 23, 0.94)); backdrop-filter: blur(2px); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px 20px; text-align: center; z-index: 20; }
   .hidden { display: none !important; }
   h1 { font-size: 25px; margin-bottom: 4px; color: #ffca28; text-shadow: 0 2px 10px rgba(255, 183, 77, 0.4); }
   .chef-rank { font-size: 13px; color: #80deea; font-weight: bold; margin-bottom: 6px; }
@@ -83,7 +82,7 @@
   .score-summary { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: 16px; padding: 12px 20px; margin-bottom: 12px; width: 100%; max-width: 280px; }
   .score-big { font-size: 34px; font-weight: 900; color: #ffd54f; line-height: 1.1; margin: 4px 0; }
   .best-badge { font-size: 13px; color: #a5d6a7; font-weight: bold; margin-top: 4px; }
-  #podium-box { width: 130px; height: 130px; margin-bottom: 4px; border-radius: 18px; background: radial-gradient(circle, rgba(255,213,79,0.22) 0%, rgba(20,15,28,0.65) 75%); border: 1px solid rgba(255,255,255,0.14); overflow: hidden; flex-shrink: 0; }
+  #podium-box { width: 135px; height: 135px; margin-bottom: 4px; border-radius: 18px; background: radial-gradient(circle, rgba(255,213,79,0.22) 0%, rgba(20,15,28,0.65) 75%); border: 1px solid rgba(255,255,255,0.14); overflow: hidden; flex-shrink: 0; }
   #podium-perk { font-size: 12px; color: #ffd54f; font-weight: bold; margin-bottom: 6px; min-height: 16px; }
   #skins-list { width: 100%; max-width: 350px; max-height: 36vh; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 4px; }
   .skin-card { background: #2b2038; border: 2px solid #47365c; border-radius: 13px; padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; text-align: left; cursor: pointer; }
@@ -96,78 +95,68 @@
   .skin-action.locked { background: #3f3152; color: #9e9e9e; }
   .skin-action.ad { background: linear-gradient(135deg, #1e88e5, #00acc1); }
   .skin-action.stars { background: linear-gradient(135deg, #8e24aa, #d81b60); }
-</style>
-</head>
-<body>
-<div id="header">
-  <div class="stat-box">🍣 <span id="score">0</span> &nbsp;|&nbsp; 🏆 <span id="best">0</span></div>
-  <div class="stat-box" id="lives">❤️ <span>3</span></div>
-  <div class="header-actions">
-    <button class="icon-btn" id="lang-btn" onclick="toggleLang()">🇷🇺 RU</button>
-    <button class="icon-btn" id="sound-btn" onclick="toggleSound()">🔊</button>
-    <button id="shop-btn" onclick="openShop()">🛍 Скины</button>
-  </div>
-</div>
-
-<div id="game-area">
-  <div id="three-container"></div>
-  <div id="hud-overlay">
-    <div class="maneki-badge" id="maneki-badge">🐱 0.5x</div>
-    <div class="lcd-box" id="lcd-score">0000</div>
-    <div class="shield-badge hidden" id="shield-badge">🛡️</div>
-  </div>
-  <div id="combo-pill" class="hidden">🔥 COMBO x3</div>
-  <div id="floating-layer"></div>
-
-  <div id="start-screen" class="overlay">
-    <div style="height: 140px;"></div>
-    <h1 id="title-start">Кот-Сушист 3D</h1>
-    <div class="chef-rank" id="chef-rank-label">👨‍🍳 Стажёр</div>
-    <div class="record-pill" id="start-record-badge">🏆 Рекорд: 0</div>
-    <button class="btn" id="btn-play" onclick="startGame()">▶ Играть</button>
-    <button class="btn btn-ad" id="btn-choose-cat" onclick="openShop()">🛍 3D Скины и герои</button>
-    <button class="btn" style="background: linear-gradient(135deg, #8e24aa, #5e35b1);" id="btn-invite" onclick="inviteFriend()">👥 Пригласить друга (+1 ❤️)</button>
-    <button class="btn btn-close" style="font-size: 13.5px; padding: 9px;" id="btn-how-to-play" onclick="toggleRulesModal(true)">❓ Правила игры</button>
-  </div>
-
-  <div id="rules-modal" class="overlay hidden">
-    <h1 id="title-rules">📖 Правила игры</h1>
-    <div class="rules-card">
-      <p id="desc-start">Лови роллы в ритме «Ну, погоди!»<br>Нажимай на стороны экрана или кнопки внизу.<br><br>✨ <b>Манеки-Нэко</b> в окне — штраф в 2 раза меньше<br>🔥 <b>10 подряд</b> = «Золотой час» (<b>x2 очков</b>!)<br>🟢 <b>Острый Васаби</b> — уворачивайся, не лови!</p>
-    </div>
-    <button class="btn" id="btn-close-rules" onclick="toggleRulesModal(false)">Понятно!</button>
-  </div>
-
-  <div id="gameover-screen" class="overlay hidden">
-    <h1 id="title-gameover">💥 Смена окончена!</h1>
-    <div class="score-summary">
-      <div id="final-score-label" style="font-size:13px; color:#d1c4e9;">Ваш улов за смену</div>
-      <div class="score-big" id="final-score">0 🍣</div>
-      <div class="best-badge" id="final-best">🏆 Лучший рекорд: 0</div>
-    </div>
-    <button id="revive-btn" class="btn btn-ad" onclick="watchAdForLife()">🎬 +1 жизнь за рекламу</button>
-    <button class="btn btn-share" id="btn-share-score" onclick="shareScore()">📢 Поделиться рекордом</button>
-    <button class="btn" id="btn-restart" onclick="startGame()">🔄 Играть снова</button>
-    <button class="btn btn-close" id="btn-to-menu" onclick="goToMainMenu()">🏠 В главное меню</button>
-  </div>
-
-  <div id="shop-screen" class="overlay hidden">
-    <h1 id="title-shop">🛍 3D Скины Героев</h1>
-    <div id="podium-box"></div>
-    <div id="podium-perk"></div>
-    <p id="shop-stats">Рекорд: 0 | Реклам: 0</p>
-    <div id="skins-list"></div>
-    <button class="btn btn-close" id="btn-close-shop" onclick="closeShop()">Закрыть</button>
-  </div>
-</div>
-
-<div id="controls" class="controls-hidden">
-  <button class="ctrl-btn" id="btn-0" onpointerdown="setPos(0)"><span class="ctrl-arrow">↖</span><span class="ctrl-label" id="lbl-0">Верх-Лево</span></button>
-  <button class="ctrl-btn" id="btn-1" onpointerdown="setPos(1)"><span class="ctrl-arrow">↗</span><span class="ctrl-label" id="lbl-1">Верх-Право</span></button>
-  <button class="ctrl-btn" id="btn-2" onpointerdown="setPos(2)"><span class="ctrl-arrow">↙</span><span class="ctrl-label" id="lbl-2">Низ-Лево</span></button>
-  <button class="ctrl-btn" id="btn-3" onpointerdown="setPos(3)"><span class="ctrl-arrow">↘</span><span class="ctrl-label" id="lbl-3">Низ-Право</span></button>
-</div>
-<script>
+  document.body.insertAdjacentHTML('afterbegin', [
+    '\x3cdiv id="header">',
+      '\x3cdiv class="stat-box">🍣 \x3cspan id="score">0\x3c/span> \x26nbsp;|\x26nbsp; 🏆 \x3cspan id="best">0\x3c/span>\x3c/div>',
+      '\x3cdiv class="stat-box" id="lives">❤️ \x3cspan>3\x3c/span>\x3c/div>',
+      '\x3cdiv class="header-actions">',
+        '\x3cbutton class="icon-btn" id="lang-btn" onclick="toggleLang()">🇷🇺 RU\x3c/button>',
+        '\x3cbutton class="icon-btn" id="sound-btn" onclick="toggleSound()">🔊\x3c/button>',
+        '\x3cbutton id="shop-btn" onclick="openShop()">🛍 Скины\x3c/button>',
+      '\x3c/div>',
+    '\x3c/div>',
+    '\x3cdiv id="game-area">',
+      '\x3cdiv id="three-container">\x3c/div>',
+      '\x3cdiv id="hud-overlay">',
+        '\x3cdiv class="maneki-badge" id="maneki-badge">🐱 0.5x\x3c/div>',
+        '\x3cdiv class="lcd-box" id="lcd-score">0000\x3c/div>',
+        '\x3cdiv class="shield-badge hidden" id="shield-badge">🛡️\x3c/div>',
+      '\x3c/div>',
+      '\x3cdiv id="combo-pill" class="hidden">🔥 COMBO x3\x3c/div>',
+      '\x3cdiv id="floating-layer">\x3c/div>',
+      '\x3cdiv id="start-screen" class="overlay">',
+        '\x3cdiv style="height: 140px;">\x3c/div>',
+        '\x3ch1 id="title-start">Кот-Сушист 3D\x3c/h1>',
+        '\x3cdiv class="chef-rank" id="chef-rank-label">🥢 Стажёр\x3c/div>',
+        '\x3cdiv class="record-pill" id="start-record-badge">🏆 Рекорд: 0\x3c/div>',
+        '\x3cbutton class="btn" id="btn-play" onclick="startGame()">▶ Играть\x3c/button>',
+        '\x3cbutton class="btn btn-ad" id="btn-choose-cat" onclick="openShop()">🛍 3D Скины и герои\x3c/button>',
+        '\x3cbutton class="btn" style="background: linear-gradient(135deg, #8e24aa, #5e35b1);" id="btn-invite" onclick="inviteFriend()">👥 Пригласить друга (+1 ❤️)\x3c/button>',
+        '\x3cbutton class="btn btn-close" style="font-size: 13.5px; padding: 9px;" id="btn-how-to-play" onclick="toggleRulesModal(true)">❓ Правила игры\x3c/button>',
+      '\x3c/div>',
+      '\x3cdiv id="rules-modal" class="overlay hidden">',
+        '\x3ch1 id="title-rules">📖 Правила игры\x3c/h1>',
+        '\x3cdiv class="rules-card">\x3cp id="desc-start">Лови роллы в ритме «Ну, погоди!»\x3cbr>Нажимай на стороны экрана или кнопки внизу.\x3cbr>\x3cbr>✨ \x3cb>Манеки-Нэко\x3c/b> в окне — штраф в 2 раза меньше\x3cbr>🔥 \x3cb>10 подряд\x3c/b> = «Золотой час» (\x3cb>x2 очков\x3c/b>!)\x3cbr>🟢 \x3cb>Острый Васаби\x3c/b> — уворачивайся, не лови!\x3c/p>\x3c/div>',
+        '\x3cbutton class="btn" id="btn-close-rules" onclick="toggleRulesModal(false)">Понятно!\x3c/button>',
+      '\x3c/div>',
+      '\x3cdiv id="gameover-screen" class="overlay hidden">',
+        '\x3ch1 id="title-gameover">💥 Смена окончена!\x3c/h1>',
+        '\x3cdiv class="score-summary">',
+          '\x3cdiv id="final-score-label" style="font-size:13px; color:#d1c4e9;">Ваш улов за смену\x3c/div>',
+          '\x3cdiv class="score-big" id="final-score">0 🍣\x3c/div>',
+          '\x3cdiv class="best-badge" id="final-best">🏆 Лучший рекорд: 0\x3c/div>',
+        '\x3c/div>',
+        '\x3cbutton id="revive-btn" class="btn btn-ad" onclick="watchAdForLife()">🎬 +1 жизнь за рекламу\x3c/button>',
+        '\x3cbutton class="btn btn-share" id="btn-share-score" onclick="shareScore()">📢 Поделиться рекордом\x3c/button>',
+        '\x3cbutton class="btn" id="btn-restart" onclick="startGame()">🔄 Играть снова\x3c/button>',
+        '\x3cbutton class="btn btn-close" id="btn-to-menu" onclick="goToMainMenu()">🏠 В главное меню\x3c/button>',
+      '\x3c/div>',
+      '\x3cdiv id="shop-screen" class="overlay hidden">',
+        '\x3ch1 id="title-shop">🛍 3D Скины Героев\x3c/h1>',
+        '\x3cdiv id="podium-box">\x3c/div>',
+        '\x3cdiv id="podium-perk">\x3c/div>',
+        '\x3cp id="shop-stats">Рекорд: 0 | Реклам: 0\x3c/p>',
+        '\x3cdiv id="skins-list">\x3c/div>',
+        '\x3cbutton class="btn btn-close" id="btn-close-shop" onclick="closeShop()">Закрыть\x3c/button>',
+      '\x3c/div>',
+    '\x3c/div>',
+    '\x3cdiv id="controls" class="controls-hidden">',
+      '\x3cbutton class="ctrl-btn" id="btn-0" onpointerdown="setPos(0)">\x3cspan class="ctrl-arrow">↖\x3c/span>\x3cspan class="ctrl-label" id="lbl-0">Верх-Лево\x3c/span>\x3c/button>',
+      '\x3cbutton class="ctrl-btn" id="btn-1" onpointerdown="setPos(1)">\x3cspan class="ctrl-arrow">↗\x3c/span>\x3cspan class="ctrl-label" id="lbl-1">Верх-Право\x3c/span>\x3c/button>',
+      '\x3cbutton class="ctrl-btn" id="btn-2" onpointerdown="setPos(2)">\x3cspan class="ctrl-arrow">↙\x3c/span>\x3cspan class="ctrl-label" id="lbl-2">Низ-Лево\x3c/span>\x3c/button>',
+      '\x3cbutton class="ctrl-btn" id="btn-3" onpointerdown="setPos(3)">\x3cspan class="ctrl-arrow">↘\x3c/span>\x3cspan class="ctrl-label" id="lbl-3">Низ-Право\x3c/span>\x3c/button>',
+    '\x3c/div>'
+  ].join(''));
   let tg = null;
 
   function initTelegramApp() {
@@ -229,7 +218,6 @@
       langLabel: '🇷🇺 RU',
       shopBtn: '🛍 Скины',
       startTitle: 'Кот-Сушист 3D',
-      startDesc: 'Лови роллы в ритме «Ну, погоди!»<br>Нажимай на стороны экрана или кнопки внизу.<br><br>✨ <b>Манеки-Нэко</b> в окне — штраф в 2 раза меньше<br>👑 <b>Корона</b> даёт +5 очков<br>🔥 <b>10 подряд</b> = +2 бонусных очка',
       playBtn: '▶ Играть',
       chooseCatBtn: '🛍 3D Скины и герои',
       inviteBtn: '👥 Пригласить друга (+1 ❤️)',
@@ -258,7 +246,6 @@
       langLabel: '🇬🇧 EN',
       shopBtn: '🛍 Skins',
       startTitle: 'Sushi Cat 3D',
-      startDesc: 'Catch rolls in classic retro rhythm!<br>Tap left/right side of screen or bottom buttons.<br><br>✨ <b>Maneki-Neko</b> in window halves miss penalty<br>👑 <b>Crown</b> gives +5 pts<br>🔥 <b>10 streak</b> = +2 bonus pts',
       playBtn: '▶ Play',
       chooseCatBtn: '🛍 3D Skins & Heroes',
       inviteBtn: '👥 Invite Friend (+1 ❤️)',
@@ -414,366 +401,330 @@
     },
     {
       id: 'dog', type: 'stars', price: 100, isDog: true,
-      fur: 0xd9822b, furDark: 0x8d4910, belly: 0xfff8e7,
-      outfit: 0x2e7d32, apron: 0xffca28, hat: 'dog',
-      trayColor: 0x8d6e63, trayBorder: 0x3e2723,
-      name: { ru: 'Пёс-Грильмастер', en: 'Grill Master Dog' },
-      desc: { ru: '❤️ Старт с 4 жизнями + мясное меню (100 Stars)', en: '❤️ Start with 4 lives + meat menu (100 Stars)' },
-      perk: { ru: '❤️ Суперсила: 4 жизни на старте + мясные блюда', en: '❤️ Perk: 4 starting lives + meat dishes' }
+      fur: 0xd7a86e, furDark: 0xa6733c, belly: 0xfff8e7,
+      outfit: 0x1565c0, apron: 0xffd54f, hat: 'dog',
+      trayColor: 0x8d6e63, trayBorder: 0xffd54f,
+      name: { ru: 'Пёс-Сушист', en: 'Sushi Shiba' },
+      desc: { ru: '🐕 Старт с 4 ❤️ и +1 очко к роллам! (100 Stars)', en: '🐕 Start with 4 ❤️ & +1 pt per roll! (100 Stars)' },
+      perk: { ru: '🐕 Суперсила: 4 жизни и +1 очко к каждому роллу', en: '🐕 Perk: 4 lives & +1 pt per roll' }
     }
   ];
 
-  const tgLang = tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.language_code;
-  const defaultLang = (tgLang && tgLang.startsWith('ru')) ? 'ru' : (tgLang ? 'en' : 'ru');
-
-  let saveData = JSON.parse(localStorage.getItem('sushiCatSave')) || {
-    best: 0, adsWatched: 0, unlocked: ['chef'], equipped: 'chef', lang: defaultLang
-  };
-  if (!saveData.lang) saveData.lang = defaultLang;
+  const defaultSave = { best: 0, adsWatched: 0, unlocked: ['chef'], equipped: 'chef', lang: 'ru', inviteBonus: false };
+  let saveData = { ...defaultSave };
+  try {
+    const raw = localStorage.getItem('sushi_cat_3d_save_v2');
+    if (raw) {
+      saveData = { ...defaultSave, ...JSON.parse(raw) };
+      if (!Array.isArray(saveData.unlocked) || saveData.unlocked.length === 0) saveData.unlocked = ['chef'];
+    }
+  } catch (e) {}
 
   function saveProgress() {
-    localStorage.setItem('sushiCatSave', JSON.stringify(saveData));
+    try { localStorage.setItem('sushi_cat_3d_save_v2', JSON.stringify(saveData)); } catch (e) {}
   }
 
   function t() {
     return I18N[saveData.lang] || I18N.ru;
   }
 
-  function build3DCharacter(skin) {
-    const group = new THREE.Group();
-    const isGold = skin.id === 'lucky';
-    const isCyber = skin.id === 'cyber';
-
-    const matFur = new THREE.MeshStandardMaterial({
-      color: skin.fur, roughness: isGold ? 0.25 : 0.65, metalness: isGold ? 0.6 : 0.05
-    });
-    const matFurDark = new THREE.MeshStandardMaterial({
-      color: skin.furDark, roughness: 0.7
-    });
-    const matBelly = new THREE.MeshStandardMaterial({ color: skin.belly, roughness: 0.7 });
-    const matOutfit = new THREE.MeshStandardMaterial({ color: skin.outfit, roughness: 0.6 });
-    const matApron = new THREE.MeshStandardMaterial({
-      color: skin.apron, roughness: 0.5, emissive: isCyber ? 0x004d66 : 0x000000
-    });
-
-    // Туловище
-    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.5, 0.85, 20), matOutfit);
-    body.position.y = 0.55;
-    body.castShadow = true;
-    group.add(body);
-
-    // Фартук
-    const apron = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.62, 0.14), matApron);
-    apron.position.set(0, 0.52, 0.41);
-    group.add(apron);
-
-    // Лапки-ножки
-    const footGeo = new THREE.SphereGeometry(0.18, 14, 10);
-    footGeo.scale(1, 0.65, 1.35);
-    const leftFoot = new THREE.Mesh(footGeo, matFurDark);
-    leftFoot.position.set(-0.24, 0.12, 0.12);
-    const rightFoot = new THREE.Mesh(footGeo, matFurDark);
-    rightFoot.position.set(0.24, 0.12, 0.12);
-    group.add(leftFoot, rightFoot);
-
-    // Хвост
-    const tailGroup = new THREE.Group();
-    tailGroup.position.set(0, 0.35, -0.42);
-    const tail = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.75, 12), matFurDark);
-    tail.position.set(0, 0.3, -0.15);
-    tail.rotation.x = -0.5;
-    tailGroup.add(tail);
-    group.add(tailGroup);
-    group.userData.tail = tailGroup;
-
-    // Голова
-    const headGroup = new THREE.Group();
-    headGroup.position.set(0, 1.32, 0.04);
-    const headGeo = new THREE.SphereGeometry(0.55, 24, 18);
-    headGeo.scale(1.12, 0.94, 0.96);
-    const head = new THREE.Mesh(headGeo, matFur);
-    head.castShadow = true;
-    headGroup.add(head);
-
-    // Мордочка
-    const muzzle = new THREE.Mesh(new THREE.SphereGeometry(0.22, 16, 12), matBelly);
-    muzzle.scale.set(1.2, 0.8, 0.8);
-    muzzle.position.set(0, -0.1, 0.46);
-    headGroup.add(muzzle);
-
-    // Носик
-    const nose = new THREE.Mesh(
-      new THREE.SphereGeometry(0.065, 12, 10),
-      new THREE.MeshStandardMaterial({ color: 0xff5252, roughness: 0.3 })
-    );
-    nose.position.set(0, -0.04, 0.61);
-    headGroup.add(nose);
-    // Глаза или визор Кибер-Кота
-    if (isCyber) {
-      const visor = new THREE.Mesh(
-        new THREE.BoxGeometry(0.76, 0.18, 0.22),
-        new THREE.MeshStandardMaterial({ color: 0x00e5ff, emissive: 0x00b8d4, roughness: 0.2 })
-      );
-      visor.position.set(0, 0.08, 0.45);
-      headGroup.add(visor);
-    } else {
-      const eyeMat = new THREE.MeshStandardMaterial({ color: 0x181220, roughness: 0.2 });
-      const pupilMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-      [-0.2, 0.2].forEach(ex => {
-        const eye = new THREE.Mesh(new THREE.SphereGeometry(0.08, 12, 10), eyeMat);
-        eye.position.set(ex, 0.08, 0.48);
-        const glint = new THREE.Mesh(new THREE.SphereGeometry(0.028, 8, 8), pupilMat);
-        glint.position.set(ex - 0.025, 0.11, 0.54);
-        headGroup.add(eye, glint);
-      });
-    }
-
-    // Уши (кошачьи треугольные или висячие уши Пса)
-    if (skin.isDog) {
-      [-0.56, 0.56].forEach((ux, idx) => {
-        const ear = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.46, 0.24), matFurDark);
-        ear.position.set(ux, -0.02, 0.04);
-        ear.rotation.z = idx === 0 ? 0.22 : -0.22;
-        headGroup.add(ear);
-      });
-    } else {
-      const earGeo = new THREE.ConeGeometry(0.2, 0.42, 4);
-      const innerMat = new THREE.MeshStandardMaterial({ color: isCyber ? 0x00e5ff : 0xffab91 });
-      [-0.36, 0.36].forEach((ux, idx) => {
-        const ear = new THREE.Mesh(earGeo, matFur);
-        ear.position.set(ux, 0.46, 0);
-        ear.rotation.z = idx === 0 ? 0.28 : -0.28;
-        const inner = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.26, 4), innerMat);
-        inner.position.set(ux, 0.44, 0.05);
-        inner.rotation.z = ear.rotation.z;
-        headGroup.add(ear, inner);
-      });
-    }
-
-    // Головные уборы для скинов
-    if (skin.hat === 'chef') {
-      const whiteMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5 });
-      const baseHat = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.3, 0.24, 16), whiteMat);
-      baseHat.position.set(0, 0.56, 0);
-      const puff = new THREE.Mesh(new THREE.SphereGeometry(0.4, 18, 14), whiteMat);
-      puff.scale.set(1.1, 0.72, 1.1);
-      puff.position.set(0, 0.76, 0);
-      headGroup.add(baseHat, puff);
-    } else if (skin.hat === 'ninja') {
-      const band = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.57, 0.57, 0.14, 24),
-        new THREE.MeshStandardMaterial({ color: 0xe53935 })
-      );
-      band.position.set(0, 0.22, 0);
-      const plate = new THREE.Mesh(
-        new THREE.BoxGeometry(0.36, 0.11, 0.08),
-        new THREE.MeshStandardMaterial({ color: 0xb0bec5, metalness: 0.7, roughness: 0.3 })
-      );
-      plate.position.set(0, 0.22, 0.55);
-      headGroup.add(band, plate);
-    } else if (skin.hat === 'samurai') {
-      const helm = new THREE.Mesh(
-        new THREE.SphereGeometry(0.56, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.55),
-        new THREE.MeshStandardMaterial({ color: 0xb71c1c, roughness: 0.35 })
-      );
-      helm.position.set(0, 0.14, 0);
-      const crest = new THREE.Mesh(
-        new THREE.TorusGeometry(0.24, 0.04, 8, 20, Math.PI),
-        new THREE.MeshStandardMaterial({ color: 0xffd54f, metalness: 0.8, roughness: 0.2 })
-      );
-      crest.rotation.z = Math.PI;
-      crest.position.set(0, 0.58, 0.45);
-      headGroup.add(helm, crest);
-    } else if (skin.hat === 'lucky') {
-      const coin = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.14, 0.14, 0.05, 16),
-        new THREE.MeshStandardMaterial({ color: 0xff9800, metalness: 0.8, roughness: 0.2 })
-      );
-      coin.rotation.x = Math.PI * 0.5;
-      coin.scale.set(0.8, 1, 1.3);
-      coin.position.set(0, 0.28, 0.52);
-      headGroup.add(coin);
-    }
-
-    group.add(headGroup);
-    group.userData.head = headGroup;
-
-    // Руки и 3D-поднос (вынесен вправо по локальной оси X)
-    const trayGroup = new THREE.Group();
-    trayGroup.position.set(0.85, 0.62, 0.22);
-
-    const armGeo = new THREE.CylinderGeometry(0.09, 0.1, 0.65, 12);
-    armGeo.rotateZ(Math.PI * 0.5);
-    const armL = new THREE.Mesh(armGeo, matFur);
-    armL.position.set(-0.32, 0.02, -0.18);
-    const armR = new THREE.Mesh(armGeo, matFur);
-    armR.position.set(-0.32, 0.02, 0.18);
-    trayGroup.add(armL, armR);
-
-    const trayBoard = new THREE.Mesh(
-      new THREE.BoxGeometry(0.95, 0.11, 0.68),
-      new THREE.MeshStandardMaterial({ color: skin.trayColor, roughness: 0.45 })
-    );
-    trayBoard.castShadow = true;
-    trayBoard.receiveShadow = true;
-    const trayTrim = new THREE.Mesh(
-      new THREE.BoxGeometry(0.99, 0.06, 0.72),
-      new THREE.MeshStandardMaterial({ color: skin.trayBorder, roughness: 0.6 })
-    );
-    trayTrim.position.y = -0.04;
-    trayGroup.add(trayBoard, trayTrim);
-
-    group.add(trayGroup);
-    group.userData.tray = trayGroup;
-
-    return group;
-  }
-
-  function build3DFood(type) {
-    const group = new THREE.Group();
-    if (type === 'wasabi') {
-      const ball = new THREE.Mesh(
-        new THREE.DodecahedronGeometry(0.24, 1),
-        new THREE.MeshStandardMaterial({ color: 0x76ff03, emissive: 0x33691e, roughness: 0.35 })
-      );
-      const aura = new THREE.Mesh(
-        new THREE.SphereGeometry(0.3, 12, 12),
-        new THREE.MeshBasicMaterial({ color: 0x76ff03, transparent: true, opacity: 0.25 })
-      );
-      group.add(ball, aura);
-      return group;
-    }
-    const isDogSkin = saveData.equipped === 'dog';
-
-    if (isDogSkin) {
-      if (type === 'maki') {
-        const boneMat = new THREE.MeshStandardMaterial({ color: 0xfff8e1, roughness: 0.4 });
-        const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.42, 12), boneMat);
-        shaft.rotation.z = Math.PI * 0.5;
-        group.add(shaft);
-        [-0.21, 0.21].forEach(bx => {
-          [-0.07, 0.07].forEach(bz => {
-            const knob = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 10), boneMat);
-            knob.position.set(bx, 0, bz);
-            group.add(knob);
-          });
-        });
-      } else if (type === 'nigiri') {
-        const meat = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.26, 0.26, 0.14, 18),
-          new THREE.MeshStandardMaterial({ color: 0xc62828, roughness: 0.5 })
-        );
-        meat.scale.set(1.25, 1, 0.85);
-        const fat = new THREE.Mesh(
-          new THREE.SphereGeometry(0.07, 10, 10),
-          new THREE.MeshStandardMaterial({ color: 0xfff8e1 })
-        );
-        fat.position.set(-0.08, 0.06, 0);
-        group.add(meat, fat);
-      } else if (type === 'tempura') {
-        const bunMat = new THREE.MeshStandardMaterial({ color: 0xffb74d, roughness: 0.6 });
-        const patty = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.25, 0.25, 0.1, 18),
-          new THREE.MeshStandardMaterial({ color: 0x4e342e, roughness: 0.8 })
-        );
-        const topBun = new THREE.Mesh(new THREE.SphereGeometry(0.25, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.5), bunMat);
-        topBun.position.y = 0.05;
-        const botBun = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.22, 0.08, 18), bunMat);
-        botBun.position.y = -0.08;
-        group.add(patty, topBun, botBun);
-      } else {
-        const cup = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.22, 0.14, 0.26, 18),
-          new THREE.MeshStandardMaterial({ color: 0xffd54f, metalness: 0.85, roughness: 0.15 })
-        );
-        cup.position.y = 0.08;
-        const base = new THREE.Mesh(
-          new THREE.CylinderGeometry(0.16, 0.18, 0.08, 18),
-          new THREE.MeshStandardMaterial({ color: 0xe65100, metalness: 0.7, roughness: 0.25 })
-        );
-        base.position.y = -0.14;
-        group.add(cup, base);
-      }
-      return group;
-    }
-
-    if (type === 'maki') {
-      const nori = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.26, 0.26, 0.22, 20),
-        new THREE.MeshStandardMaterial({ color: 0x1b262c, roughness: 0.7 })
-      );
-      const rice = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.22, 0.22, 0.23, 20),
-        new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5 })
-      );
-      const salmon = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.09, 0.09, 0.24, 14),
-        new THREE.MeshStandardMaterial({ color: 0xff7043, roughness: 0.3 })
-      );
-      salmon.position.set(-0.04, 0, -0.03);
-      const avo = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.07, 0.07, 0.24, 14),
-        new THREE.MeshStandardMaterial({ color: 0x66bb6a, roughness: 0.4 })
-      );
-      avo.position.set(0.06, 0, 0.05);
-      group.add(nori, rice, salmon, avo);
-    } else if (type === 'nigiri') {
-      const rice = new THREE.Mesh(
-        new THREE.BoxGeometry(0.42, 0.16, 0.24),
-        new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6 })
-      );
-      rice.position.y = -0.04;
-      const fish = new THREE.Mesh(
-        new THREE.BoxGeometry(0.48, 0.1, 0.26),
-        new THREE.MeshStandardMaterial({ color: 0xff6e40, roughness: 0.25 })
-      );
-      fish.position.y = 0.08;
-      const band = new THREE.Mesh(
-        new THREE.BoxGeometry(0.1, 0.24, 0.28),
-        new THREE.MeshStandardMaterial({ color: 0x1b262c, roughness: 0.7 })
-      );
-      group.add(rice, fish, band);
-    } else if (type === 'tempura') {
-      const body = new THREE.Mesh(
-        new THREE.TorusGeometry(0.18, 0.09, 12, 18, Math.PI * 1.25),
-        new THREE.MeshStandardMaterial({ color: 0xffa726, roughness: 0.75 })
-      );
-      const tail = new THREE.Mesh(
-        new THREE.ConeGeometry(0.11, 0.2, 6),
-        new THREE.MeshStandardMaterial({ color: 0xff5252, roughness: 0.3 })
-      );
-      tail.position.set(0.22, -0.04, 0);
-      tail.rotation.z = -0.8;
-      group.add(body, tail);
-    } else {
-      const crown = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.28, 0.22, 0.22, 8),
-        new THREE.MeshStandardMaterial({ color: 0xffd54f, metalness: 0.85, roughness: 0.15 })
-      );
-      const gem = new THREE.Mesh(
-        new THREE.SphereGeometry(0.07, 10, 10),
-        new THREE.MeshStandardMaterial({ color: 0xe53935, emissive: 0x7f0000 })
-      );
-      gem.position.set(0, 0, 0.25);
-      group.add(crown, gem);
-    }
-
-    return group;
-  }
-
-  let scene, camera, renderer;
-  let playerMesh = null;
-  let lanternGroup = null;
-  let bambooMeshes = [];
-  let podiumScene, podiumCamera, podiumRenderer, podiumMesh = null;
+  let scene = null, camera = null, renderer = null;
+  let playerMesh = null, bambooMeshes = [], lanternGroup = null, manekiWindowGroup = null, manekiArm = null;
+  let podiumScene = null, podiumCamera = null, podiumRenderer = null, podiumMesh = null;
 
   const LANE_COORDS = [
-    { startX: -3.2, startY: 2.35, endX: -1.15, endY: 1.05 }, // 0: Верх-Лево
-    { startX:  3.2, startY: 2.35, endX:  1.15, endY: 1.05 }, // 1: Верх-Право
-    { startX: -3.2, startY: 1.05, endX: -1.15, endY: -0.25 }, // 2: Низ-Лево
-    { startX:  3.2, startY: 1.05, endX:  1.15, endY: -0.25 }  // 3: Низ-Право
+    { startX: -2.65, startY: 2.15, endX: -1.15, endY: 1.05, catX: -0.78, catY: 0.42 },
+    { startX:  2.65, startY: 2.15, endX:  1.15, endY: 1.05, catX:  0.78, catY: 0.42 },
+    { startX: -2.65, startY: 0.55, endX: -1.15, endY: -0.42, catX: -0.78, catY: -0.58 },
+    { startX:  2.65, startY: 0.55, endX:  1.15, endY: -0.42, catX:  0.78, catY: -0.58 }
   ];
+  function build3DCharacter(skin) {
+    const root = new THREE.Group();
+    const furMat = new THREE.MeshStandardMaterial({ color: skin.fur, roughness: 0.55 });
+    const furDarkMat = new THREE.MeshStandardMaterial({ color: skin.furDark, roughness: 0.6 });
+    const bellyMat = new THREE.MeshStandardMaterial({ color: skin.belly, roughness: 0.65 });
+    const outfitMat = new THREE.MeshStandardMaterial({ color: skin.outfit, roughness: 0.5 });
+    const apronMat = new THREE.MeshStandardMaterial({ color: skin.apron, roughness: 0.45 });
+    const blackMat = new THREE.MeshStandardMaterial({ color: 0x141418, roughness: 0.25 });
+    const whiteMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.2 });
+    const pinkMat = new THREE.MeshStandardMaterial({ color: 0xff8a80, roughness: 0.4 });
 
+    // Ножки
+    [-0.18, 0.18].forEach(lx => {
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.12, 0.34, 14), furMat);
+      leg.position.set(lx, -0.72, 0.02);
+      leg.castShadow = true;
+      const foot = new THREE.Mesh(new THREE.SphereGeometry(0.14, 14, 10), bellyMat);
+      foot.scale.set(0.95, 0.6, 1.35);
+      foot.position.set(lx, -0.87, 0.08);
+      root.add(leg, foot);
+    });
+
+    // Тело в кимоно
+    const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.44, 0.88, 20), outfitMat);
+    torso.position.y = -0.18;
+    torso.castShadow = true;
+    root.add(torso);
+
+    // Воротник кимоно (V-вырез)
+    const collarL = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.42, 0.08), apronMat);
+    collarL.position.set(-0.08, 0.12, 0.33);
+    collarL.rotation.z = -0.35;
+    const collarR = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.42, 0.08), apronMat);
+    collarR.position.set(0.08, 0.12, 0.33);
+    collarR.rotation.z = 0.35;
+    root.add(collarL, collarR);
+
+    // Фартук и пояс-оби
+    const apron = new THREE.Mesh(new THREE.CylinderGeometry(0.335, 0.45, 0.56, 20, 1, false, -0.85, 1.7), apronMat);
+    apron.position.y = -0.28;
+    const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.365, 0.375, 0.13, 20), furDarkMat);
+    belt.position.y = -0.02;
+    root.add(apron, belt);
+
+    // Хвостик сбоку (виден спереди)
+    const tail = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 0.62, 12), furDarkMat);
+    tail.position.set(-0.42, -0.32, -0.18);
+    tail.rotation.z = 0.55;
+    tail.rotation.x = -0.25;
+    const tailTip = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 10), bellyMat);
+    tailTip.position.set(-0.58, -0.05, -0.25);
+    root.add(tail, tailTip);
+
+    // Голова и объёмные щёчки
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.46, 24, 20), furMat);
+    head.scale.set(1.08, 0.94, 0.98);
+    head.position.y = 0.66;
+    head.castShadow = true;
+    root.add(head);
+
+    const cheekL = new THREE.Mesh(new THREE.SphereGeometry(0.21, 16, 14), furMat);
+    cheekL.position.set(-0.27, 0.55, 0.24);
+    const cheekR = cheekL.clone();
+    cheekR.position.x = 0.27;
+    root.add(cheekL, cheekR);
+
+    // Мордочка
+    const muzzle = new THREE.Mesh(new THREE.SphereGeometry(0.21, 18, 14), bellyMat);
+    muzzle.scale.set(1.22, 0.84, 0.85);
+    muzzle.position.set(0, 0.55, 0.39);
+    root.add(muzzle);
+
+    // Носик
+    const nose = new THREE.Mesh(new THREE.SphereGeometry(0.06, 12, 10), skin.isDog ? blackMat : pinkMat);
+    nose.scale.set(1.25, 0.85, 0.9);
+    nose.position.set(0, 0.61, 0.55);
+    root.add(nose);
+
+    // Глаза с бликами
+    [-0.17, 0.17].forEach(ex => {
+      const eye = new THREE.Mesh(new THREE.SphereGeometry(0.068, 14, 12), blackMat);
+      eye.scale.set(0.95, 1.2, 0.75);
+      eye.position.set(ex, 0.71, 0.42);
+      const shine = new THREE.Mesh(new THREE.SphereGeometry(0.024, 10, 10), whiteMat);
+      shine.position.set(ex + 0.02, 0.735, 0.465);
+      root.add(eye, shine);
+    });
+
+    // Усики
+    [-1, 1].forEach(side => {
+      [-0.03, 0.03].forEach((wy, idx) => {
+        const whisker = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.24, 6), blackMat);
+        whisker.position.set(side * 0.34, 0.56 + wy, 0.42);
+        whisker.rotation.z = Math.PI * 0.5 + side * (idx === 0 ? 0.12 : -0.12);
+        root.add(whisker);
+      });
+    });
+
+    // Уши
+    if (skin.isDog) {
+      [-0.38, 0.38].forEach((ux, idx) => {
+        const ear = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.38, 0.18), furDarkMat);
+        ear.position.set(ux, 0.76, 0.06);
+        ear.rotation.z = idx === 0 ? 0.38 : -0.38;
+        root.add(ear);
+      });
+    } else {
+      [-0.29, 0.29].forEach((ux, idx) => {
+        const ear = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.32, 14), furMat);
+        ear.position.set(ux, 1.07, 0.02);
+        ear.rotation.z = idx === 0 ? 0.24 : -0.24;
+        const innerEar = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.21, 12), pinkMat);
+        innerEar.position.set(ux, 1.05, 0.065);
+        innerEar.rotation.z = idx === 0 ? 0.24 : -0.24;
+        root.add(ear, innerEar);
+      });
+    }
+
+    // Головные уборы по скинам
+    if (skin.hat === 'chef' || skin.hat === 'dog') {
+      const band = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.33, 0.12, 18), whiteMat);
+      band.position.set(0, 1.08, 0.02);
+      const puff = new THREE.Mesh(new THREE.SphereGeometry(0.36, 18, 14), whiteMat);
+      puff.scale.set(1.08, 0.72, 1.08);
+      puff.position.set(0, 1.24, 0.02);
+      root.add(band, puff);
+    } else if (skin.hat === 'ninja') {
+      const hood = new THREE.Mesh(new THREE.SphereGeometry(0.475, 20, 16, 0, Math.PI * 2, 0, Math.PI * 0.56), outfitMat);
+      hood.position.set(0, 0.67, 0);
+      const plate = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.1, 0.05), new THREE.MeshStandardMaterial({ color: 0xb0bec5, metalness: 0.7, roughness: 0.2 }));
+      plate.position.set(0, 0.88, 0.45);
+      root.add(hood, plate);
+    } else if (skin.hat === 'samurai') {
+      const helm = new THREE.Mesh(new THREE.SphereGeometry(0.49, 20, 14, 0, Math.PI * 2, 0, Math.PI * 0.52), outfitMat);
+      helm.position.set(0, 0.72, 0);
+      const crest = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.035, 8, 16, Math.PI), new THREE.MeshStandardMaterial({ color: 0xffd54f, metalness: 0.8, roughness: 0.2 }));
+      crest.position.set(0, 1.14, 0.22);
+      crest.rotation.z = Math.PI;
+      root.add(helm, crest);
+    } else if (skin.hat === 'lucky') {
+      const coin = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.04, 16), new THREE.MeshStandardMaterial({ color: 0xffd54f, metalness: 0.85, roughness: 0.15 }));
+      coin.rotation.x = Math.PI * 0.5;
+      coin.position.set(0, 1.02, 0.26);
+      const bell = new THREE.Mesh(new THREE.SphereGeometry(0.11, 14, 12), new THREE.MeshStandardMaterial({ color: 0xffca28, metalness: 0.8, roughness: 0.2 }));
+      bell.position.set(0, 0.24, 0.36);
+      root.add(coin, bell);
+    } else if (skin.hat === 'cyber') {
+      const visor = new THREE.Mesh(new THREE.BoxGeometry(0.66, 0.16, 0.24), new THREE.MeshStandardMaterial({ color: 0x00e5ff, emissive: 0x00b8d4, roughness: 0.15 }));
+      visor.position.set(0, 0.71, 0.36);
+      root.add(visor);
+    }
+
+    // Лапки и деревянный поднос спереди
+    const trayGroup = new THREE.Group();
+    trayGroup.position.set(0, -0.02, 0.58);
+    const trayBase = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.07, 0.44), new THREE.MeshStandardMaterial({ color: skin.trayColor, roughness: 0.45 }));
+    trayBase.castShadow = true;
+    const trayRim = new THREE.Mesh(new THREE.BoxGeometry(0.82, 0.09, 0.48), new THREE.MeshStandardMaterial({ color: skin.trayBorder, roughness: 0.55 }));
+    trayRim.position.y = -0.015;
+    trayGroup.add(trayRim, trayBase);
+
+    [-0.34, 0.34].forEach(ax => {
+      const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.095, 0.38, 12), furMat);
+      arm.position.set(ax, 0.06, -0.18);
+      arm.rotation.x = Math.PI * 0.38;
+      const paw = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 10), bellyMat);
+      paw.position.set(ax, 0.03, 0.02);
+      trayGroup.add(arm, paw);
+    });
+
+    root.add(trayGroup);
+    root.userData.tray = trayGroup;
+    return root;
+  }
+  function createFood3D(type) {
+    const group = new THREE.Group();
+    const noriMat = new THREE.MeshStandardMaterial({ color: 0x16291c, roughness: 0.75 });
+    const riceMat = new THREE.MeshStandardMaterial({ color: 0xfafafa, roughness: 0.55 });
+    const salmonMat = new THREE.MeshStandardMaterial({ color: 0xff6e40, roughness: 0.25 });
+    const salmonStripeMat = new THREE.MeshStandardMaterial({ color: 0xffccbc, roughness: 0.3 });
+    const avocadoMat = new THREE.MeshStandardMaterial({ color: 0x7cb342, roughness: 0.35 });
+    const caviarMat = new THREE.MeshStandardMaterial({ color: 0xff3d00, emissive: 0x6e1400, roughness: 0.2 });
+
+    if (type === 'maki') {
+      // Ролл Филадельфия / Калифорния в разрезе с начинкой и икрой
+      const nori = new THREE.Mesh(new THREE.CylinderGeometry(0.29, 0.29, 0.24, 22), noriMat);
+      const rice = new THREE.Mesh(new THREE.CylinderGeometry(0.255, 0.255, 0.25, 20), riceMat);
+      const salmonCore = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.26, 14), salmonMat);
+      salmonCore.position.set(-0.04, 0, 0.02);
+      const avoCore = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.26, 12), avocadoMat);
+      avoCore.position.set(0.08, 0, -0.03);
+      const roeTop = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 10), caviarMat);
+      roeTop.scale.set(1.2, 0.45, 1.2);
+      roeTop.position.set(0, 0.13, 0);
+      nori.castShadow = true;
+      group.add(nori, rice, salmonCore, avoCore, roeTop);
+      group.rotation.x = 0.55;
+    } else if (type === 'nigiri') {
+      // Нигири с лососем, белыми прожилками и полоской нори
+      const rice = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.2, 0.28), riceMat);
+      rice.position.y = -0.04;
+      const fish = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.11, 0.31), salmonMat);
+      fish.position.y = 0.09;
+      const stripe1 = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.115, 0.315), salmonStripeMat);
+      stripe1.position.set(-0.12, 0.09, 0);
+      stripe1.rotation.y = 0.25;
+      const stripe2 = stripe1.clone();
+      stripe2.position.x = 0.1;
+      const band = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.31, 0.33), noriMat);
+      band.position.y = 0.025;
+      rice.castShadow = true;
+      fish.castShadow = true;
+      group.add(rice, fish, stripe1, stripe2, band);
+      group.rotation.set(0.32, 0.35, 0);
+    } else if (type === 'tempura') {
+      // Золотой ролл Темпура с креветкой и соусом унаги
+      const crust = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.31, 0.31, 0.26, 22),
+        new THREE.MeshStandardMaterial({ color: 0xffb300, roughness: 0.4 })
+      );
+      const rice = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.27, 18), riceMat);
+      const shrimp = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.28, 12), salmonMat);
+      const sauce = new THREE.Mesh(
+        new THREE.TorusGeometry(0.16, 0.025, 8, 16),
+        new THREE.MeshStandardMaterial({ color: 0x4e342e, roughness: 0.2 })
+      );
+      sauce.rotation.x = Math.PI * 0.5;
+      sauce.position.y = 0.14;
+      crust.castShadow = true;
+      group.add(crust, rice, shrimp, sauce);
+      group.rotation.x = 0.52;
+    } else if (type === 'crown') {
+      // Золотая корона с рубином и изумрудом
+      const goldMat = new THREE.MeshStandardMaterial({ color: 0xffd54f, emissive: 0x664400, metalness: 0.78, roughness: 0.18 });
+      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.25, 0.18, 16), goldMat);
+      for (let i = 0; i < 5; i++) {
+        const a = (i / 5) * Math.PI * 2;
+        const spike = new THREE.Mesh(new THREE.ConeGeometry(0.085, 0.22, 8), goldMat);
+        spike.position.set(Math.cos(a) * 0.22, 0.18, Math.sin(a) * 0.22);
+        const pearl = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 8), goldMat);
+        pearl.position.set(Math.cos(a) * 0.22, 0.29, Math.sin(a) * 0.22);
+        group.add(spike, pearl);
+      }
+      const ruby = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.075),
+        new THREE.MeshStandardMaterial({ color: 0xff1744, emissive: 0x880011, roughness: 0.15 })
+      );
+      ruby.position.set(0, 0.02, 0.28);
+      base.castShadow = true;
+      group.add(base, ruby);
+    } else if (type === 'wasabi') {
+      // Острый конус Васаби на листочке бамбука с капелькой жара
+      const wasabiMat = new THREE.MeshStandardMaterial({ color: 0x64dd17, emissive: 0x2e7d32, roughness: 0.45 });
+      const leaf = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.04, 16), new THREE.MeshStandardMaterial({ color: 0x1b5e20 }));
+      leaf.position.y = -0.16;
+      const tier1 = new THREE.Mesh(new THREE.SphereGeometry(0.25, 16, 12), wasabiMat);
+      tier1.scale.set(1.15, 0.75, 1.15);
+      tier1.position.y = -0.05;
+      const tier2 = new THREE.Mesh(new THREE.SphereGeometry(0.18, 14, 12), wasabiMat);
+      tier2.position.y = 0.1;
+      const tip = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.22, 12), wasabiMat);
+      tip.position.y = 0.24;
+      tier1.castShadow = true;
+      group.add(leaf, tier1, tier2, tip);
+    }
+    return group;
+  }
+
+  function spawnParticles3D(x, y, z, colorHex, count) {
+    if (!scene) return;
+    const mat = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.4 });
+    const geo = new THREE.DodecahedronGeometry(0.065);
+    for (let i = 0; i < count; i++) {
+      const m = new THREE.Mesh(geo, mat);
+      m.position.set(x, y, z);
+      const angle = Math.random() * Math.PI * 2;
+      const spd = 1.4 + Math.random() * 2.4;
+      particles3D.push({
+        mesh: m,
+        vx: Math.cos(angle) * spd,
+        vy: 1.8 + Math.random() * 2.6,
+        vz: (Math.random() - 0.5) * 2.2,
+        life: 0.52
+      });
+      scene.add(m);
+    }
+  }
   function rebuildPlayerMesh() {
     if (!scene) return;
     if (playerMesh) scene.remove(playerMesh);
@@ -782,7 +733,7 @@
     scene.add(playerMesh);
   }
 
-   let previewSkinId = null;
+  let previewSkinId = null;
 
   function rebuildPodiumMesh(skinIdOverride) {
     if (!podiumScene) return;
@@ -790,7 +741,7 @@
     const targetId = skinIdOverride || previewSkinId || saveData.equipped;
     const skin = SKINS.find(s => s.id === targetId) || SKINS[0];
     podiumMesh = build3DCharacter(skin);
-    podiumMesh.position.set(-0.2, -0.85, 0);
+    podiumMesh.position.set(0, -0.65, 0);
     podiumMesh.scale.set(0.95, 0.95, 0.95);
     podiumScene.add(podiumMesh);
 
@@ -824,12 +775,12 @@
     const h = container.clientHeight || 520;
 
     scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x1a1224);
-    scene.fog = new THREE.FogExp2(0x1a1224, 0.055);
+    scene.background = new THREE.Color(0x1f142b);
+    scene.fog = new THREE.FogExp2(0x1f142b, 0.042);
 
     camera = new THREE.PerspectiveCamera(44, w / h, 0.1, 50);
-    camera.position.set(0, 1.35, 6.8);
-    camera.lookAt(0, 0.65, 0);
+    camera.position.set(0, 1.15, 6.7);
+    camera.lookAt(0, 0.45, 0);
 
     renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(w, h);
@@ -839,43 +790,73 @@
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
 
-    // Освещение японской закусочной
-    const hemiLight = new THREE.HemisphereLight(0xffe0b2, 0x2c1b3d, 0.85);
+    const hemiLight = new THREE.HemisphereLight(0xffe0b2, 0x2c1b3d, 0.95);
     scene.add(hemiLight);
 
-    const dirLight = new THREE.DirectionalLight(0xffecb3, 1.15);
-    dirLight.position.set(2.5, 6.5, 4.5);
+    const dirLight = new THREE.DirectionalLight(0xffecb3, 1.2);
+    dirLight.position.set(2.5, 6.5, 5.0);
     dirLight.castShadow = true;
     dirLight.shadow.mapSize.width = 1024;
     dirLight.shadow.mapSize.height = 1024;
     scene.add(dirLight);
 
-    // Деревянный пол суши-бара
+    // Деревянный пол суши-бара и передняя стойка
     const floor = new THREE.Mesh(
       new THREE.BoxGeometry(12, 0.8, 6),
-      new THREE.MeshStandardMaterial({ color: 0x3e2723, roughness: 0.75 })
+      new THREE.MeshStandardMaterial({ color: 0x4e342e, roughness: 0.7 })
     );
-    floor.position.set(0, -1.75, 0);
+    floor.position.set(0, -1.85, 0);
     floor.receiveShadow = true;
     scene.add(floor);
 
-    // Задняя стена в стиле сёдзи
+    const counter = new THREE.Mesh(
+      new THREE.BoxGeometry(10, 0.55, 0.65),
+      new THREE.MeshStandardMaterial({ color: 0x6d4c41, roughness: 0.55 })
+    );
+    counter.position.set(0, -1.55, 1.35);
+    counter.receiveShadow = true;
+    scene.add(counter);
+
+    // Задняя стена и рамы сёдзи
     const backWall = new THREE.Mesh(
       new THREE.PlaneGeometry(14, 9),
-      new THREE.MeshStandardMaterial({ color: 0x261933, roughness: 0.9 })
+      new THREE.MeshStandardMaterial({ color: 0x2c1c3d, roughness: 0.85 })
     );
     backWall.position.set(0, 1.5, -2.2);
     scene.add(backWall);
 
-    // Деревянные балки на стене
-    const beamMat = new THREE.MeshStandardMaterial({ color: 0x2b1812, roughness: 0.8 });
-    [-2.8, 0, 2.8].forEach(bx => {
-      const vBeam = new THREE.Mesh(new THREE.BoxGeometry(0.18, 8, 0.15), beamMat);
+    const beamMat = new THREE.MeshStandardMaterial({ color: 0x3e2723, roughness: 0.75 });
+    [-2.7, -1.35, 1.35, 2.7].forEach(bx => {
+      const vBeam = new THREE.Mesh(new THREE.BoxGeometry(0.16, 8, 0.14), beamMat);
       vBeam.position.set(bx, 1.5, -2.1);
       scene.add(vBeam);
     });
 
-    // 4 наклонных 3D-бамбуковых желоба
+    // Окно на задней стене с 3D Манэки-Нэко
+    manekiWindowGroup = new THREE.Group();
+    manekiWindowGroup.position.set(0, 2.15, -2.05);
+    const winFrame = new THREE.Mesh(new THREE.BoxGeometry(1.45, 1.35, 0.16), beamMat);
+    const winBg = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.25, 1.15),
+      new THREE.MeshStandardMaterial({ color: 0x37264a, emissive: 0x110a1a, roughness: 0.5 })
+    );
+    winBg.position.z = 0.09;
+    manekiWindowGroup.userData.bg = winBg;
+
+    const miniCat = new THREE.Mesh(
+      new THREE.SphereGeometry(0.24, 14, 12),
+      new THREE.MeshStandardMaterial({ color: 0xffd54f, metalness: 0.4, roughness: 0.3 })
+    );
+    miniCat.position.set(0, -0.18, 0.18);
+    manekiArm = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.055, 0.065, 0.28, 10),
+      new THREE.MeshStandardMaterial({ color: 0xffca28 })
+    );
+    manekiArm.position.set(0.22, -0.02, 0.22);
+    manekiWindowGroup.add(winFrame, winBg, miniCat, manekiArm);
+    scene.add(manekiWindowGroup);
+
+    // 4 наклонных 3D-бамбуковых желоба и боковые стойки
     bambooMeshes = [];
     LANE_COORDS.forEach((lc) => {
       const dx = lc.endX - lc.startX;
@@ -886,18 +867,21 @@
       const bambooMat = new THREE.MeshStandardMaterial({
         color: 0x558b2f, roughness: 0.4, emissive: 0x000000
       });
-      const chute = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, len, 16), bambooMat);
-      chute.position.set((lc.startX + lc.endX) * 0.5, (lc.startY + lc.endY) * 0.5 - 0.16, 0.15);
+      const chute = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, len, 16), bambooMat);
+      chute.position.set((lc.startX + lc.endX) * 0.5, (lc.startY + lc.endY) * 0.5 - 0.18, 0.15);
       chute.rotation.z = angle + Math.PI * 0.5;
       chute.castShadow = true;
       chute.receiveShadow = true;
       scene.add(chute);
       bambooMeshes.push(chute);
 
-      // Коленца бамбука
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.09, 3.8, 10), beamMat);
+      post.position.set(lc.endX * 1.15, lc.endY - 1.95, 0.15);
+      scene.add(post);
+
       for (let k = -0.35; k <= 0.35; k += 0.35) {
         const ring = new THREE.Mesh(
-          new THREE.TorusGeometry(0.145, 0.022, 8, 16),
+          new THREE.TorusGeometry(0.155, 0.024, 8, 16),
           new THREE.MeshStandardMaterial({ color: 0x33691e })
         );
         ring.position.set(chute.position.x + Math.cos(angle) * len * k, chute.position.y + Math.sin(angle) * len * k, 0.15);
@@ -907,7 +891,7 @@
       }
     });
 
-    // Покачивающийся красный японский фонарик
+    // Красный японский фонарик справа
     lanternGroup = new THREE.Group();
     lanternGroup.position.set(2.15, 3.15, -0.8);
     const lanternBody = new THREE.Mesh(
@@ -920,32 +904,33 @@
     capTop.position.y = -0.06;
     const capBot = capTop.clone();
     capBot.position.y = -0.84;
-    const lanternLight = new THREE.PointLight(0xff5252, 0.9, 5);
+    const lanternLight = new THREE.PointLight(0xff5252, 1.0, 6);
     lanternLight.position.y = -0.45;
     lanternGroup.add(lanternBody, capTop, capBot, lanternLight);
     scene.add(lanternGroup);
 
     rebuildPlayerMesh();
 
-    // Инициализация 3D-подиума для магазина скинов
+    // 3D-подиум магазина
     const pBox = document.getElementById('podium-box');
     podiumScene = new THREE.Scene();
     podiumCamera = new THREE.PerspectiveCamera(42, 1, 0.1, 20);
-    podiumCamera.position.set(0, 0.4, 3.4);
-    podiumCamera.lookAt(0, 0.1, 0);
+    podiumCamera.position.set(0, 0.35, 3.4);
+    podiumCamera.lookAt(0, 0.05, 0);
 
     podiumRenderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-    podiumRenderer.setSize(130, 130);
+    podiumRenderer.setSize(135, 135);
     podiumRenderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     pBox.innerHTML = '';
     pBox.appendChild(podiumRenderer.domElement);
 
-    const pLight1 = new THREE.HemisphereLight(0xffffff, 0x311b92, 1.1);
-    const pLight2 = new THREE.DirectionalLight(0xffecb3, 1.2);
+    const pLight1 = new THREE.HemisphereLight(0xffffff, 0x311b92, 1.15);
+    const pLight2 = new THREE.DirectionalLight(0xffecb3, 1.25);
     pLight2.position.set(2, 4, 3);
     podiumScene.add(pLight1, pLight2);
     rebuildPodiumMesh();
-  }  function toggleRulesModal(show) {
+  }
+  function toggleRulesModal(show) {
     document.getElementById('rules-modal').classList.toggle('hidden', !show);
   }
 
@@ -973,8 +958,8 @@
     document.getElementById('title-start').textContent = tr.startTitle;
     document.getElementById('chef-rank-label').textContent = getChefRankText();
     document.getElementById('desc-start').innerHTML = isEn
-      ? 'Catch rolls in classic retro rhythm!<br>Tap left/right side of screen or bottom buttons.<br><br>✨ <b>Maneki-Neko</b> in window halves miss penalty<br>🔥 <b>10 streak</b> = Golden Hour (<b>x2 pts</b>!)<br>🟢 <b>Spicy Wasabi</b> — dodge it, do not catch!'
-      : 'Лови роллы в ритме «Ну, погоди!»<br>Нажимай на стороны экрана или кнопки внизу.<br><br>✨ <b>Манеки-Нэко</b> в окне — штраф в 2 раза меньше<br>🔥 <b>10 подряд</b> = «Золотой час» (<b>x2 очков</b>!)<br>🟢 <b>Острый Васаби</b> — уворачивайся, не лови!';
+      ? 'Catch rolls in classic retro rhythm!\x3cbr>Tap left/right side of screen or bottom buttons.\x3cbr>\x3cbr>✨ \x3cb>Maneki-Neko\x3c/b> in window halves miss penalty\x3cbr>🔥 \x3cb>10 streak\x3c/b> = Golden Hour (\x3cb>x2 pts\x3c/b>!)\x3cbr>🟢 \x3cb>Spicy Wasabi\x3c/b> — dodge it, do not catch!'
+      : 'Лови роллы в ритме «Ну, погоди!»\x3cbr>Нажимай на стороны экрана или кнопки внизу.\x3cbr>\x3cbr>✨ \x3cb>Манеки-Нэко\x3c/b> в окне — штраф в 2 раза меньше\x3cbr>🔥 \x3cb>10 подряд\x3c/b> = «Золотой час» (\x3cb>x2 очков\x3c/b>!)\x3cbr>🟢 \x3cb>Острый Васаби\x3c/b> — уворачивайся, не лови!';
     document.getElementById('btn-play').textContent = tr.playBtn;
     document.getElementById('btn-choose-cat').textContent = tr.chooseCatBtn;
     document.getElementById('btn-invite').textContent = tr.inviteBtn;
@@ -1060,6 +1045,7 @@
         alert(saveData.lang === 'en' ? 'Server connection error.' : 'Ошибка связи с сервером оплаты.');
       });
   }
+
   function openShop() {
     isPlaying = false;
     previewSkinId = saveData.equipped;
@@ -1176,11 +1162,10 @@
       const card = document.createElement('div');
       card.className = 'skin-card' + (isEquipped ? ' active' : '') + (isPreview ? ' previewing' : '');
       card.onclick = () => previewSkinOnPodium(skin.id);
-      card.innerHTML = `<div><div class="skin-name">${skinName}</div><div class="skin-desc">${skinDesc}</div></div><button class="${btnClass}" ${disabled ? 'disabled' : ''} onclick="event.stopPropagation(); handleSkinAction('${skin.id}')">${btnText}</button>`;
+      card.innerHTML = `\x3cdiv>\x3cdiv class="skin-name">${skinName}\x3c/div>\x3cdiv class="skin-desc">${skinDesc}\x3c/div>\x3c/div>\x3cbutton class="${btnClass}" ${disabled ? 'disabled' : ''} onclick="event.stopPropagation(); handleSkinAction('${skin.id}')">${btnText}\x3c/button>`;
       list.appendChild(card);
     });
   }
-
   let score = 0;
   let speedAnchorScore = 0;
   let lives = 3;
@@ -1197,7 +1182,7 @@
   let shakeTime = 0;
   let catchBounce = 0;
 
-    let manekiTimer = 6;
+  let manekiTimer = 6;
   let manekiActive = false;
   let feverTimer = 0;
   let hasWasabiShield = false;
@@ -1270,448 +1255,359 @@
 
   window.addEventListener('keydown', (e) => {
     const key = e.key.toLowerCase();
-    if (key === 'q' || key === '7' || key === 'й') setPos(0);
-    if (key === 'e' || key === '9' || key === 'у') setPos(1);
-    if (key === 'a' || key === '1' || key === 'ф') setPos(2);
-    if (key === 'd' || key === '3' || key === 'в') setPos(3);
+    if (key === 'q' || key === 'w') setPos(0);
+    if (key === 'e' || key === 'p') setPos(1);
+    if (key === 'a' || key === 's') setPos(2);
+    if (key === 'd' || key === 'l') setPos(3);
   });
+
+  function spawnFloatingText(text, worldX, worldY, color) {
+    if (!camera) return;
+    const layer = document.getElementById('floating-layer');
+    const v = new THREE.Vector3(worldX, worldY + 0.35, 0.3);
+    v.project(camera);
+    const sx = (v.x * 0.5 + 0.5) * layer.clientWidth;
+    const sy = (-v.y * 0.5 + 0.5) * layer.clientHeight;
+
+    const el = document.createElement('div');
+    el.className = 'float-txt';
+    el.textContent = text;
+    el.style.left = sx + 'px';
+    el.style.top = sy + 'px';
+    el.style.color = color;
+    layer.appendChild(el);
+    requestAnimationFrame(() => {
+      el.style.transform = 'translate(-50%, -180%) scale(1.18)';
+      el.style.opacity = '0';
+    });
+    setTimeout(() => el.remove(), 680);
+  }
+
+  function clearItems3D() {
+    items.forEach(it => { if (scene && it.mesh) scene.remove(it.mesh); });
+    items = [];
+  }
+
+  function spawnItem() {
+    if (!scene) init3DScene();
+    const availableLanes = [0, 1, 2, 3].filter(l => !items.some(it => it.lane === l && it.step === 0));
+    if (availableLanes.length === 0) return;
+
+    const lane = availableLanes[Math.floor(Math.random() * availableLanes.length)];
+
+    let weights = FOODS.map(f => ({ ...f }));
+    if (saveData.equipped === 'samurai') {
+      weights = weights.map(f => f.type === 'crown' ? { ...f, weight: 14 } : f);
+    }
+    if (score < 12) {
+      weights = weights.map(f => f.type === 'wasabi' ? { ...f, weight: 0 } : f);
+    }
+
+    const totalWeight = weights.reduce((s, f) => s + f.weight, 0);
+    let r = Math.random() * totalWeight;
+    let chosen = weights[0];
+    for (const f of weights) {
+      if (r < f.weight) { chosen = f; break; }
+      r -= f.weight;
+    }
+
+    const mesh = createFood3D(chosen.type);
+    const lc = LANE_COORDS[lane];
+    mesh.position.set(lc.startX, lc.startY, 0.25);
+    scene.add(mesh);
+
+    items.push({
+      lane,
+      step: 0,
+      type: chosen.type,
+      pts: chosen.pts,
+      mesh
+    });
+  }
 
   function updateUI() {
     document.getElementById('score').textContent = score;
+    document.getElementById('lcd-score').textContent = String(Math.min(9999, score)).padStart(4, '0');
+
+    if (score > saveData.best) {
+      saveData.best = score;
+      saveProgress();
+    }
     document.getElementById('best').textContent = saveData.best;
-    document.getElementById('lcd-score').textContent = String(score).padStart(4, '0');
+    document.getElementById('start-record-badge').textContent = t().recordBadge(saveData.best);
+    document.getElementById('chef-rank-label').textContent = getChefRankText();
 
-    const livesEl = document.getElementById('lives');
-    const formattedLives = Number.isInteger(lives) ? lives : lives.toFixed(1);
-    livesEl.innerHTML = `❤️ <span style="color:${lives > 3 ? '#ffd54f' : '#fff'}">${formattedLives}</span>`;
+    const livesEl = document.querySelector('#lives span');
+    const displayLives = Number.isInteger(lives) ? lives : lives.toFixed(1);
+    livesEl.textContent = displayLives;
 
-    const shieldEl = document.getElementById('shield-badge');
-    if (shieldEl) shieldEl.classList.toggle('hidden', !hasWasabiShield);
+    const mBadge = document.getElementById('maneki-badge');
+    mBadge.classList.toggle('active', manekiActive);
+
+    const sBadge = document.getElementById('shield-badge');
+    sBadge.classList.toggle('hidden', !hasWasabiShield);
 
     const comboEl = document.getElementById('combo-pill');
     if (feverTimer > 0) {
-      comboEl.textContent = saveData.lang === 'en' ? `✨ GOLDEN HOUR x2 (${Math.ceil(feverTimer)}s)` : `✨ ЗОЛОТОЙ ЧАС x2 (${Math.ceil(feverTimer)}с)`;
+      comboEl.classList.remove('hidden');
       comboEl.classList.add('fever');
-      comboEl.classList.remove('hidden');
+      comboEl.textContent = saveData.lang === 'en'
+        ? `✨ GOLDEN HOUR x2 (${Math.ceil(feverTimer)}s)`
+        : `✨ ЗОЛОТОЙ ЧАС x2 (${Math.ceil(feverTimer)}с)`;
     } else if (streak >= 3) {
+      comboEl.classList.remove('hidden', 'fever');
       comboEl.textContent = `🔥 COMBO x${streak}`;
-      comboEl.classList.remove('fever');
-      comboEl.classList.remove('hidden');
     } else {
       comboEl.classList.add('hidden');
     }
   }
 
-  function clearItems3D() {
-    if (scene) {
-      items.forEach(it => { if (it.mesh) scene.remove(it.mesh); });
-      particles3D.forEach(p => { if (p.mesh) scene.remove(p.mesh); });
-    }
-    items = [];
-    particles3D = [];
-  }
-
   function startGame() {
     initAudio();
-    if (!scene) init3DScene();
+    init3DScene();
+    onResize3D();
+    clearItems3D();
+
     score = 0;
     speedAnchorScore = 0;
+    lives = (saveData.equipped === 'dog' ? 4 : 3) + (saveData.inviteBonus ? 1 : 0);
     streak = 0;
-    beatStep = 0;
-    feverTimer = 0;
-
-    // Суперспособность Пса-Грильмастера (старт с 4 жизнями) + бонус за друга
-    let baseLives = saveData.equipped === 'dog' ? 4 : 3;
-    if (saveData.inviteBonus) {
-      baseLives += 1;
-      saveData.inviteBonus = false;
-      saveProgress();
-    }
-    lives = baseLives;
-
-    // Суперспособность Кибер-Кота (щит от 1-го Васаби)
-    hasWasabiShield = (saveData.equipped === 'cyber');
-
-    clearItems3D();
-    stepTimer = 0.15;
-    spawnCounter = 2;
+    stepTimer = 0;
+    spawnCounter = 0;
     usedRevive = false;
+    feverTimer = 0;
+    manekiTimer = 6;
     manekiActive = false;
-    manekiTimer = 5;
-    document.getElementById('maneki-badge').classList.remove('active');
-    isPlaying = true;
-    setPos(0);
+    hasWasabiShield = saveData.equipped === 'cyber';
 
     document.getElementById('start-screen').classList.add('hidden');
+    document.getElementById('rules-modal').classList.add('hidden');
     document.getElementById('gameover-screen').classList.add('hidden');
+    document.getElementById('shop-screen').classList.add('hidden');
     document.getElementById('controls').classList.remove('controls-hidden');
-    onResize3D();
-    document.getElementById('revive-btn').classList.remove('hidden');
+
+    setPos(0);
     updateUI();
+    spawnItem();
+    isPlaying = true;
+    lastTime = performance.now();
   }
 
   function watchAdForLife() {
     showRewardedAd(() => {
-      lives = 1;
-      streak = 0;
-      feverTimer = 0;
-      speedAnchorScore = score;
-      stepTimer = 0.45;
-      spawnCounter = 0;
       usedRevive = true;
-      isPlaying = true;
+      lives = 1;
       clearItems3D();
       document.getElementById('gameover-screen').classList.add('hidden');
       document.getElementById('controls').classList.remove('controls-hidden');
       onResize3D();
       updateUI();
+      isPlaying = true;
+      lastTime = performance.now();
     });
-  }
-
-  function pickRandomFood() {
-    const adjusted = FOODS.map(f => {
-      let w = f.weight;
-      // Суперспособность Самурая: короны чаще
-      if (f.type === 'crown' && saveData.equipped === 'samurai') w *= 2;
-      // Васаби не выпадает в самом начале (до 8 очков)
-      if (f.type === 'wasabi' && score < 8) w = 0;
-      return { ...f, weight: w };
-    });
-    const totalWeight = adjusted.reduce((sum, f) => sum + f.weight, 0);
-    let r = Math.random() * totalWeight;
-    for (const f of adjusted) {
-      if (r < f.weight) return f;
-      r -= f.weight;
-    }
-    return adjusted[0];
-  }
-
-  function spawnItem() {
-    if (!scene) return;
-    const busyLanes = items.filter(it => it.step === 0).map(it => it.lane);
-    const freeLanes = [0, 1, 2, 3].filter(l => !busyLanes.includes(l));
-    if (freeLanes.length === 0) return;
-
-    const lane = freeLanes[Math.floor(Math.random() * freeLanes.length)];
-    const food = pickRandomFood();
-    const lc = LANE_COORDS[lane];
-    const mesh = build3DFood(food.type);
-    mesh.position.set(lc.startX, lc.startY, 0.25);
-    mesh.castShadow = true;
-    scene.add(mesh);
-
-    items.push({
-      lane: lane,
-      step: 0,
-      progress: 0,
-      type: food.type,
-      pts: food.pts,
-      mesh: mesh,
-      rotSpeed: (lane % 2 === 0 ? -3.2 : 3.2)
-    });
-  }
-
-  function spawnBurst3D(x, y, z, colorHex, count) {
-    if (!scene) return;
-    const geo = new THREE.SphereGeometry(0.06, 6, 6);
-    const mat = new THREE.MeshBasicMaterial({ color: colorHex });
-    for (let i = 0; i < count; i++) {
-      const m = new THREE.Mesh(geo, mat);
-      m.position.set(x, y, z);
-      scene.add(m);
-      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
-      const spd = 1.4 + Math.random() * 2.2;
-      particles3D.push({
-        mesh: m,
-        vx: Math.cos(angle) * spd,
-        vy: Math.sin(angle) * spd + 1.6,
-        vz: (Math.random() - 0.5) * 1.5,
-        life: 0.55
-      });
-    }
-  }
-
-  function addFloatingText3D(worldX, worldY, text, color) {
-    if (!camera) return;
-    const layer = document.getElementById('floating-layer');
-    const vec = new THREE.Vector3(worldX, worldY, 0.3);
-    vec.project(camera);
-
-    const sx = (vec.x * 0.5 + 0.5) * layer.clientWidth;
-    const sy = (-vec.y * 0.5 + 0.5) * layer.clientHeight;
-
-    const el = document.createElement('div');
-    el.className = 'float-txt';
-    el.textContent = text;
-    el.style.color = color;
-    el.style.left = `${sx}px`;
-    el.style.top = `${sy}px`;
-    layer.appendChild(el);
-
-    requestAnimationFrame(() => {
-      el.style.transform = 'translate(-50%, -135%) scale(1.15)';
-      el.style.opacity = '0';
-    });
-    setTimeout(() => { if (el.parentNode) el.parentNode.removeChild(el); }, 680);
   }
 
   function triggerGameOver() {
     isPlaying = false;
     playSound('gameover');
     if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
-
-    if (score > saveData.best) {
-      saveData.best = score;
-      saveProgress();
-    }
-    updateUI();
-
-    document.getElementById('final-score').textContent = t().finalScore(score);
-    document.getElementById('final-best').textContent = t().finalBest(saveData.best);
-    if (usedRevive) {
-      document.getElementById('revive-btn').classList.add('hidden');
-    }
-    document.getElementById('gameover-screen').classList.remove('hidden');
+    const tr = t();
     document.getElementById('controls').classList.add('controls-hidden');
+    document.getElementById('final-score').textContent = tr.finalScore(score);
+    document.getElementById('final-best').textContent = tr.finalBest(saveData.best);
+    document.getElementById('revive-btn').classList.toggle('hidden', usedRevive);
+    document.getElementById('gameover-screen').classList.remove('hidden');
+    updateUI();
   }
 
-    function updateGameLogic(dt) {
-    if (shakeTime > 0) shakeTime -= dt;
-    if (catchBounce > 0) catchBounce = Math.max(0, catchBounce - dt * 1.8);
+  function tickStep() {
+    playSound('tick');
 
-    // Таймер режима «Золотой час» (Fever Mode x2)
-    if (feverTimer > 0) {
-      feverTimer = Math.max(0, feverTimer - dt);
-      updateUI();
-      if (scene && scene.background) {
-        scene.background.setHex(0x2e2112);
-        if (scene.fog) scene.fog.color.setHex(0x2e2112);
-      }
-    } else if (scene && scene.background) {
-      scene.background.setHex(0x1a1224);
-      if (scene.fog) scene.fog.color.setHex(0x1a1224);
-    }
+    for (let i = items.length - 1; i >= 0; i--) {
+      const it = items[i];
+      it.step += 1;
+      const lc = LANE_COORDS[it.lane];
 
-    manekiTimer -= dt;
-    if (manekiTimer <= 0) {
-      manekiActive = !manekiActive;
-      manekiTimer = manekiActive ? 5.5 : 8.0;
-      document.getElementById('maneki-badge').classList.toggle('active', manekiActive);
-    }
-
-    const effectiveSpeedScore = Math.max(0, score - speedAnchorScore);
-    const stepInterval = Math.max(0.24, 0.56 - effectiveSpeedScore * 0.004);
-    const spawnEveryTicks = effectiveSpeedScore < 15 ? 3 : (effectiveSpeedScore < 40 ? 2 : 1);
-
-    stepTimer -= dt;
-    if (stepTimer <= 0) {
-      stepTimer = stepInterval;
-      let anyMoved = false;
-
-      for (let i = items.length - 1; i >= 0; i--) {
-        const it = items[i];
-        it.step += 1;
-        anyMoved = true;
-
-        if (it.step >= STEPS_COUNT) {
-          const lc = LANE_COORDS[it.lane];
-
-          if (catPos === it.lane) {
-            // Если поймали Острый Васаби
-            if (it.type === 'wasabi') {
-              if (hasWasabiShield) {
-                hasWasabiShield = false;
-                playSound('bonus');
-                spawnBurst3D(lc.endX, lc.endY + 0.1, 0.25, 0x00e5ff, 14);
-                addFloatingText3D(lc.endX, lc.endY + 0.35, '🛡️ BLOCKED!', '#00e5ff');
-              } else {
-                streak = 0;
-                feverTimer = 0;
-                lives = Math.max(0, lives - 0.5);
-                shakeTime = 0.28;
-                playSound('miss');
-                if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
-                spawnBurst3D(lc.endX, lc.endY + 0.1, 0.25, 0x76ff03, 14);
-                addFloatingText3D(lc.endX, lc.endY + 0.35, '🥵 -0.5', '#76ff03');
-                if (lives <= 0) {
-                  if (it.mesh && scene) scene.remove(it.mesh);
-                  items.splice(i, 1);
-                  updateUI();
-                  triggerGameOver();
-                  return;
-                }
-              }
+      if (it.step >= STEPS_COUNT) {
+        if (catPos === it.lane) {
+          if (it.type === 'wasabi') {
+            if (hasWasabiShield) {
+              hasWasabiShield = false;
+              playSound('bonus');
+              spawnFloatingText('🛡️ BLOCKED!', lc.endX, lc.endY, '#00e5ff');
+              spawnParticles3D(lc.endX, lc.endY, 0.25, 0x00e5ff, 12);
             } else {
-              // Поймали вкусный ролл
-              streak += 1;
-              let gained = it.pts;
-
-              // Суперсила Кота-Ниндзя: +1 бонусное очко каждые 5 роллов
-              if (saveData.equipped === 'ninja' && streak % 5 === 0) gained += 1;
-
-              // Удвоение очков в режиме «Золотой час»
-              if (feverTimer > 0) gained *= 2;
-
-              let label = feverTimer > 0 ? `✨ +${gained}` : `+${gained}`;
-              let textColor = (feverTimer > 0 || it.pts >= 5) ? '#ffd54f' : '#81c784';
-
-              // Запуск режима «Золотой час» каждые 10 роллов подряд
-              if (streak > 0 && streak % 10 === 0) {
-                gained += 2;
-                feverTimer = saveData.equipped === 'lucky' ? 8.0 : 5.0;
-                label = `🔥 FEVER +${gained}`;
-                textColor = '#ffca28';
-                playSound('bonus');
-              } else {
-                playSound(it.pts >= 5 ? 'bonus' : 'catch');
-              }
-
-              score += gained;
-              catchBounce = 0.24;
-              spawnBurst3D(lc.endX, lc.endY + 0.1, 0.25, (feverTimer > 0 || it.pts >= 5) ? 0xffd54f : 0xa5d6a7, it.pts >= 5 ? 14 : 8);
-
-              if (score > saveData.best) {
-                saveData.best = score;
-                saveProgress();
-              }
-              if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
-              addFloatingText3D(lc.endX, lc.endY + 0.35, label, textColor);
-            }
-          } else {
-            // Пропустили предмет: Васаби пропускать и нужно (без штрафа!), а за ролл — штраф
-            if (it.type !== 'wasabi') {
+              lives = Math.max(0, +(lives - 1).toFixed(1));
               streak = 0;
               feverTimer = 0;
-              const penalty = manekiActive ? 0.5 : 1.0;
-              lives = Math.max(0, lives - penalty);
-              shakeTime = 0.22;
+              shakeTime = 0.3;
               playSound('miss');
-              if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('warning');
-              spawnBurst3D(lc.endX, -1.25, 0.25, 0xffffff, 9);
-              addFloatingText3D(lc.endX, lc.endY - 0.1, manekiActive ? '-0.5' : '💥', '#ff5252');
-
-              if (lives <= 0) {
-                if (it.mesh && scene) scene.remove(it.mesh);
-                items.splice(i, 1);
-                updateUI();
-                triggerGameOver();
-                return;
-              }
+              if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
+              spawnFloatingText('🌶️ -1 ❤️', lc.endX, lc.endY, '#76ff03');
+              spawnParticles3D(lc.endX, lc.endY, 0.25, 0x76ff03, 12);
             }
+          } else {
+            streak += 1;
+            catchBounce = 0.25;
+            let gained = it.pts;
+            if (saveData.equipped === 'dog') gained += 1;
+            if (saveData.equipped === 'ninja' && streak % 5 === 0) gained += 1;
+            if (feverTimer > 0) gained *= 2;
+
+            if (streak % 10 === 0) {
+              feverTimer = saveData.equipped === 'lucky' ? 8 : 5;
+              playSound('bonus');
+              spawnFloatingText('✨ x2 FEVER!', lc.endX, lc.endY + 0.35, '#ffd54f');
+            } else if (it.type === 'crown') {
+              playSound('bonus');
+            } else {
+              playSound('catch');
+            }
+
+            if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('medium');
+            score += gained;
+            spawnFloatingText('+' + gained, lc.endX, lc.endY, feverTimer > 0 ? '#ffd54f' : '#69f0ae');
+            spawnParticles3D(lc.endX, lc.endY, 0.25, it.type === 'crown' ? 0xffd54f : 0xff7043, 8);
           }
-          if (it.mesh && scene) scene.remove(it.mesh);
-          items.splice(i, 1);
-          updateUI();
+        } else {
+          if (it.type !== 'wasabi') {
+            const penalty = manekiActive ? 0.5 : 1;
+            lives = Math.max(0, +(lives - penalty).toFixed(1));
+            streak = 0;
+            feverTimer = 0;
+            shakeTime = 0.25;
+            playSound('miss');
+            if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('warning');
+            spawnFloatingText('-' + penalty, lc.endX, lc.endY - 0.3, '#ff5252');
+            spawnParticles3D(lc.endX, lc.endY - 0.4, 0.25, 0xffffff, 8);
+          }
         }
-      }
 
-      if (anyMoved) playSound('tick');
+        if (scene && it.mesh) scene.remove(it.mesh);
+        items.splice(i, 1);
 
-      spawnCounter += 1;
-      if (spawnCounter >= spawnEveryTicks) {
-        spawnItem();
-        spawnCounter = 0;
+        if (lives <= 0) {
+          updateUI();
+          triggerGameOver();
+          return;
+        }
       }
     }
 
-    const stepProgressSpeed = 1 / stepInterval;
-    items.forEach(it => {
-      const targetProg = Math.min(1, it.step / (STEPS_COUNT - 1));
-      it.progress += (targetProg - it.progress) * Math.min(1, dt * stepProgressSpeed * 4.5);
-      const lc = LANE_COORDS[it.lane];
-      if (it.mesh) {
-        it.mesh.position.x = lc.startX + (lc.endX - lc.startX) * it.progress;
-        it.mesh.position.y = lc.startY + (lc.endY - lc.startY) * it.progress;
-        it.mesh.rotation.z += it.rotSpeed * dt;
-        it.mesh.rotation.x += 1.5 * dt;
-      }
-    });
+    spawnCounter += 1;
+    const spawnRate = score > 45 ? 1 : 2;
+    if (spawnCounter >= spawnRate) {
+      spawnCounter = 0;
+      spawnItem();
+    }
+
+    updateUI();
   }
 
-
-  function animate3D(now) {
-    requestAnimationFrame(animate3D);
-    const dt = Math.min((now - lastTime) / 1000, 0.1);
+  function loop(now) {
+    const dt = Math.min(0.05, (now - lastTime) / 1000 || 0.016);
     lastTime = now;
     animTime += dt;
 
     if (isPlaying) {
-      updateGameLogic(dt);
+      const effectiveScore = Math.max(0, score - speedAnchorScore);
+      const stepInterval = Math.max(0.24, 0.58 - effectiveScore * 0.0022);
+      stepTimer += dt;
+      if (stepTimer >= stepInterval) {
+        stepTimer -= stepInterval;
+        tickStep();
+      }
+
+      manekiTimer -= dt;
+      if (manekiTimer <= 0) {
+        manekiActive = !manekiActive;
+        manekiTimer = manekiActive ? 5.5 : 8.5;
+        updateUI();
+      }
+
+      if (feverTimer > 0) {
+        feverTimer = Math.max(0, feverTimer - dt);
+        if (feverTimer === 0) updateUI();
+      }
     }
 
-    // Обновление 3D-частиц
+    if (manekiWindowGroup && manekiWindowGroup.userData.bg) {
+      manekiWindowGroup.userData.bg.material.emissive.setHex(manekiActive ? 0x664400 : 0x110a1a);
+    }
+    if (manekiArm) {
+      manekiArm.rotation.z = manekiActive ? Math.sin(animTime * 9) * 0.55 - 0.3 : -0.2;
+    }
+
+    if (lanternGroup) {
+      lanternGroup.rotation.z = Math.sin(animTime * 2.1) * 0.08;
+    }
+
+    if (playerMesh) {
+      const target = LANE_COORDS[catPos];
+      const bounceOffset = catchBounce > 0 ? Math.sin((catchBounce / 0.25) * Math.PI) * 0.16 : 0;
+      if (catchBounce > 0) catchBounce = Math.max(0, catchBounce - dt);
+
+      playerMesh.position.x += (target.catX - playerMesh.position.x) * Math.min(1, dt * 18);
+      playerMesh.position.y += ((target.catY + bounceOffset) - playerMesh.position.y) * Math.min(1, dt * 18);
+
+      playerMesh.rotation.y = 0;
+      const targetTiltZ = (target.catX < 0 ? 0.08 : -0.08);
+      playerMesh.rotation.z += (targetTiltZ - playerMesh.rotation.z) * Math.min(1, dt * 14);
+    }
+
+    items.forEach(it => {
+      if (!it.mesh) return;
+      const lc = LANE_COORDS[it.lane];
+      const frac = Math.min(1, (it.step + (isPlaying ? stepTimer / Math.max(0.24, 0.58 - Math.max(0, score - speedAnchorScore) * 0.0022) : 0)) / STEPS_COUNT);
+      it.mesh.position.x = lc.startX + (lc.endX - lc.startX) * frac;
+      it.mesh.position.y = lc.startY + (lc.endY - lc.startY) * frac;
+      it.mesh.rotation.y += dt * 3.2;
+    });
+
     for (let i = particles3D.length - 1; i >= 0; i--) {
       const p = particles3D[i];
-      p.mesh.position.x += p.vx * dt;
-      p.mesh.position.y += p.vy * dt;
-      p.mesh.position.z += p.vz * dt;
-      p.vy -= 5.5 * dt;
       p.life -= dt;
-      p.mesh.scale.setScalar(Math.max(0.01, p.life / 0.55));
       if (p.life <= 0) {
-        scene.remove(p.mesh);
+        if (scene) scene.remove(p.mesh);
         particles3D.splice(i, 1);
+      } else {
+        p.vy -= 9.8 * dt;
+        p.mesh.position.x += p.vx * dt;
+        p.mesh.position.y += p.vy * dt;
+        p.mesh.position.z += p.vz * dt;
+        p.mesh.scale.setScalar(Math.max(0.01, p.life / 0.52));
       }
     }
 
-    // Плавное движение и поворот 3D-кота в зависимости от позиции
-    if (playerMesh && scene && camera && renderer) {
-      const isLeft = catPos === 0 || catPos === 2;
-      const isTop = catPos === 0 || catPos === 1;
-
-      const targetX = isPlaying ? (isLeft ? -0.32 : 0.32) : 0;
-      const targetY = isPlaying ? (isTop ? 0.32 : -0.95) - catchBounce : 0.72;
-      const targetRotY = isPlaying ? (isLeft ? Math.PI : 0) : Math.sin(animTime * 1.6) * 0.45 - Math.PI * 0.5;
-
-      playerMesh.position.x += (targetX - playerMesh.position.x) * Math.min(1, dt * 16);
-      playerMesh.position.y += (targetY - playerMesh.position.y) * Math.min(1, dt * 16);
-
-      // Плавный разворот влево/вправо
-      let diff = targetRotY - playerMesh.rotation.y;
-      while (diff < -Math.PI) diff += Math.PI * 2;
-      while (diff > Math.PI) diff -= Math.PI * 2;
-      playerMesh.rotation.y += diff * Math.min(1, dt * 18);
-
-      // Живой хвостик и покачивание головы
-      if (playerMesh.userData.tail) {
-        playerMesh.userData.tail.rotation.z = Math.sin(animTime * 6) * 0.35;
-      }
-      if (playerMesh.userData.head) {
-        playerMesh.userData.head.rotation.z = Math.sin(animTime * 3) * 0.06;
-      }
-
-      // Покачивание фонарика
-      if (lanternGroup) {
-        lanternGroup.rotation.z = Math.sin(animTime * 2.2) * 0.08;
-      }
-
-      // Лёгкая тряска камеры при падении ролла
+    if (camera) {
       if (shakeTime > 0) {
-        camera.position.x = (Math.random() - 0.5) * 0.16;
-        camera.position.y = 1.35 + (Math.random() - 0.5) * 0.16;
+        shakeTime = Math.max(0, shakeTime - dt);
+        camera.position.x = (Math.random() - 0.5) * 0.18;
+        camera.position.y = 1.15 + (Math.random() - 0.5) * 0.18;
       } else {
-        camera.position.x += (0 - camera.position.x) * Math.min(1, dt * 15);
-        camera.position.y += (1.35 - camera.position.y) * Math.min(1, dt * 15);
+        camera.position.x += (0 - camera.position.x) * 0.2;
+        camera.position.y += (1.15 - camera.position.y) * 0.2;
       }
+    }
 
+    if (renderer && scene && camera) {
       renderer.render(scene, camera);
     }
 
-    // Вращение героя на 360° на 3D-подиуме в магазине скинов
-    if (podiumMesh && podiumScene && podiumCamera && podiumRenderer && !document.getElementById('shop-screen').classList.contains('hidden')) {
-      podiumMesh.rotation.y += dt * 1.4;
-      if (podiumMesh.userData.tail) {
-        podiumMesh.userData.tail.rotation.z = Math.sin(animTime * 6) * 0.35;
+    if (podiumMesh && !document.getElementById('shop-screen').classList.contains('hidden')) {
+      podiumMesh.rotation.y = Math.sin(animTime * 1.6) * 0.42;
+      if (podiumRenderer && podiumScene && podiumCamera) {
+        podiumRenderer.render(podiumScene, podiumCamera);
       }
-      podiumRenderer.render(podiumScene, podiumCamera);
     }
+
+    requestAnimationFrame(loop);
   }
 
   applyLanguage();
   updateUI();
-  if (window.THREE) init3DScene();
-  lastTime = performance.now();
-  requestAnimationFrame(animate3D);
+  setTimeout(() => { init3DScene(); }, 80);
+  requestAnimationFrame(loop);
 </script>
 </body>
 </html>
