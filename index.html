@@ -59,13 +59,6 @@
   @keyframes pulseFever { from { transform: translateX(-50%) scale(1); } to { transform: translateX(-50%) scale(1.08); } }
   #floating-layer { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 9; }
   .float-txt { position: absolute; font-weight: 900; font-size: 21px; text-shadow: 0 2px 5px rgba(0,0,0,0.85); transform: translate(-50%, -50%); transition: transform 0.65s ease-out, opacity 0.65s ease-out; white-space: nowrap; }
-  #controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 10px 14px calc(20px + env(safe-area-inset-bottom, 12px)); background: linear-gradient(180deg, #1f1529 0%, #140d1c 100%); border-top: 2px solid #4a3363; height: 146px; max-width: 500px; width: 100%; margin: 0 auto; flex-shrink: 0; }
-  #controls.controls-hidden { display: none !important; }
-  .ctrl-btn { background: linear-gradient(180deg, #433059 0%, #2a1d38 100%); border: 2px solid #6f5191; border-radius: 18px; color: #f3e5f5; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; touch-action: manipulation; cursor: pointer; box-shadow: 0 5px 0 #120b1a, inset 0 1px 0 rgba(255,255,255,0.2); transition: transform 0.05s, background 0.1s; }
-  .ctrl-arrow { font-size: 24px; line-height: 1; font-weight: 900; color: #ffd54f; }
-  .ctrl-label { font-size: 11px; font-weight: 700; opacity: 0.85; letter-spacing: 0.4px; text-transform: uppercase; }
-  .ctrl-btn.active, .ctrl-btn:active { background: linear-gradient(180deg, #ff8a65 0%, #f4511e 100%); border-color: #ffccbc; color: #fff; transform: translateY(4px); box-shadow: 0 1px 0 #120b1a; }
-  .ctrl-btn.active .ctrl-arrow, .ctrl-btn:active .ctrl-arrow { color: #fff; }
   .overlay { position: absolute; inset: 0; background: radial-gradient(circle at 50% 35%, rgba(44, 28, 62, 0.78), rgba(16, 11, 23, 0.94)); backdrop-filter: blur(2px); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px 20px; text-align: center; z-index: 20; }
   .hidden { display: none !important; }
   h1 { font-size: 25px; margin-bottom: 4px; color: #ffca28; text-shadow: 0 2px 10px rgba(255, 183, 77, 0.4); }
@@ -154,12 +147,6 @@
         '\x3cbutton class="btn btn-close" id="btn-close-shop" onclick="closeShop()">Закрыть\x3c/button>',
       '\x3c/div>',
     '\x3c/div>',
-    '\x3cdiv id="controls" class="controls-hidden">',
-      '\x3cbutton class="ctrl-btn" id="btn-0" onpointerdown="setPos(0)">\x3cspan class="ctrl-arrow">↖\x3c/span>\x3cspan class="ctrl-label" id="lbl-0">Верх-Лево\x3c/span>\x3c/button>',
-      '\x3cbutton class="ctrl-btn" id="btn-1" onpointerdown="setPos(1)">\x3cspan class="ctrl-arrow">↗\x3c/span>\x3cspan class="ctrl-label" id="lbl-1">Верх-Право\x3c/span>\x3c/button>',
-      '\x3cbutton class="ctrl-btn" id="btn-2" onpointerdown="setPos(2)">\x3cspan class="ctrl-arrow">↙\x3c/span>\x3cspan class="ctrl-label" id="lbl-2">Низ-Лево\x3c/span>\x3c/button>',
-      '\x3cbutton class="ctrl-btn" id="btn-3" onpointerdown="setPos(3)">\x3cspan class="ctrl-arrow">↘\x3c/span>\x3cspan class="ctrl-label" id="lbl-3">Низ-Право\x3c/span>\x3c/button>',
-    '\x3c/div>'
   ].join(''));
   let tg = null;
 
@@ -240,7 +227,6 @@
       shopTitle: '🛍 3D Скины Героев',
       shopStats: (best, ads) => `Рекорд: ${best} | Реклам: ${ads}`,
       closeBtn: 'Закрыть',
-      controls: ['Верх-Лево', 'Верх-Право', 'Низ-Лево', 'Низ-Право'],
       equipped: 'Выбран',
       select: 'Выбрать',
       starsTgOnlyAlert: (price) => `Оплата ${price} Telegram Stars доступна только внутри клиента Telegram.`
@@ -268,7 +254,6 @@
       shopTitle: '🛍 3D Hero Skins',
       shopStats: (best, ads) => `Best: ${best} | Ads: ${ads}`,
       closeBtn: 'Close',
-      controls: ['Top-Left', 'Top-Right', 'Bottom-Left', 'Bottom-Right'],
       equipped: 'Equipped',
       select: 'Select',
       starsTgOnlyAlert: (price) => `Payment of ${price} Telegram Stars is only available inside Telegram.`
@@ -437,10 +422,10 @@
   let podiumScene = null, podiumCamera = null, podiumRenderer = null, podiumMesh = null;
 
   const LANE_COORDS = [
-    { startX: -2.65, startY: 2.15, endX: -1.15, endY: 1.05, catX: -0.78, catY: 0.42 },
-    { startX:  2.65, startY: 2.15, endX:  1.15, endY: 1.05, catX:  0.78, catY: 0.42 },
-    { startX: -2.65, startY: 0.55, endX: -1.15, endY: -0.42, catX: -0.78, catY: -0.58 },
-    { startX:  2.65, startY: 0.55, endX:  1.15, endY: -0.42, catX:  0.78, catY: -0.58 }
+    { startX: -2.65, startY: 2.15, endX: -1.15, endY: 1.05, catX: -0.78, catY: 0.12 },
+    { startX:  2.65, startY: 2.15, endX:  1.15, endY: 1.05, catX:  0.78, catY: 0.12 },
+    { startX: -2.65, startY: 0.55, endX: -1.15, endY: -0.42, catX: -0.78, catY: -0.88 },
+    { startX:  2.65, startY: 0.55, endX:  1.15, endY: -0.42, catX:  0.78, catY: -0.88 }
   ];
   function build3DCharacter(skin) {
     // Premium stylized character built from smooth, layered meshes.
@@ -725,6 +710,7 @@
     if (playerMesh) scene.remove(playerMesh);
     const skin = SKINS.find(s => s.id === saveData.equipped) || SKINS[0];
     playerMesh = build3DCharacter(skin);
+    playerMesh.scale.setScalar(0.62);
     scene.add(playerMesh);
   }
 
@@ -773,25 +759,25 @@
     scene.background = new THREE.Color(0x1f142b);
     scene.fog = new THREE.FogExp2(0x1f142b, 0.042);
 
-    camera = new THREE.PerspectiveCamera(44, w / h, 0.1, 50);
-    camera.position.set(0, 1.15, 6.7);
-    camera.lookAt(0, 0.45, 0);
+    camera = new THREE.PerspectiveCamera(48, w / h, 0.1, 60);
+    camera.position.set(0, 1.05, 7.35);
+    camera.lookAt(0, 0.35, -0.15);
 
     renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
     renderer.setSize(w, h);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
     renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
+    renderer.toneMappingExposure = 0.98;
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
 
-    const hemiLight = new THREE.HemisphereLight(0xffe8d2, 0x302044, 1.15);
+    const hemiLight = new THREE.HemisphereLight(0xffe5c7, 0x21172c, 0.88);
     scene.add(hemiLight);
 
-    const dirLight = new THREE.DirectionalLight(0xffedcf, 1.55);
+    const dirLight = new THREE.DirectionalLight(0xffd9a1, 1.18);
     dirLight.position.set(-3.5, 6.5, 5.5);
     dirLight.castShadow = true;
     dirLight.shadow.mapSize.set(1024, 1024);
@@ -802,18 +788,18 @@
     dirLight.shadow.bias = -0.00035;
     scene.add(dirLight);
 
-    const fillLight = new THREE.DirectionalLight(0x9b8cff, 0.48);
+    const fillLight = new THREE.DirectionalLight(0x9b8cff, 0.30);
     fillLight.position.set(4, 2.5, 3);
     scene.add(fillLight);
 
-    const warmRimLight = new THREE.PointLight(0xffa65c, 0.7, 9);
+    const warmRimLight = new THREE.PointLight(0xffa65c, 0.48, 9);
     warmRimLight.position.set(-2.8, 2.8, -0.7);
     scene.add(warmRimLight);
 
     // Деревянный пол суши-бара и передняя стойка
     const floor = new THREE.Mesh(
       new THREE.BoxGeometry(12, 0.8, 6),
-      new THREE.MeshStandardMaterial({ color: 0x4e342e, roughness: 0.7 })
+      new THREE.MeshStandardMaterial({ color: 0x9a6840, roughness: 0.82 })
     );
     floor.position.set(0, -1.85, 0);
     floor.receiveShadow = true;
@@ -842,31 +828,92 @@
       scene.add(vBeam);
     });
 
-    // Окно на задней стене с 3D Манэки-Нэко
+    // Clean back wall: layered Japanese timber panels, no confusing gold medallion.
     manekiWindowGroup = new THREE.Group();
-    manekiWindowGroup.position.set(0, 2.15, -2.05);
-    const winFrame = new THREE.Mesh(new THREE.BoxGeometry(1.45, 1.35, 0.16), beamMat);
-    const winBg = new THREE.Mesh(
-      new THREE.PlaneGeometry(1.25, 1.15),
-      new THREE.MeshStandardMaterial({ color: 0x37264a, emissive: 0x110a1a, roughness: 0.5 })
+    manekiWindowGroup.position.set(0, 1.75, -2.02);
+    const panelWood = new THREE.MeshStandardMaterial({ color: 0x513328, roughness: 0.72 });
+    const panelInset = new THREE.MeshStandardMaterial({ color: 0x382337, roughness: 0.88 });
+    const panelGold = new THREE.MeshStandardMaterial({ color: 0xb98a45, metalness: 0.42, roughness: 0.38 });
+    const centerPanel = new THREE.Mesh(new THREE.BoxGeometry(2.05, 2.45, 0.10), panelWood);
+    centerPanel.position.z = -0.02;
+    const insetPanel = new THREE.Mesh(new THREE.PlaneGeometry(1.82, 2.20), panelInset);
+    insetPanel.position.z = 0.045;
+    const topRail = new THREE.Mesh(new THREE.BoxGeometry(2.18, 0.075, 0.13), panelGold);
+    topRail.position.y = 1.18;
+    const bottomRail = topRail.clone();
+    bottomRail.position.y = -1.18;
+    manekiWindowGroup.add(centerPanel, insetPanel, topRail, bottomRail);
+    // Keep the lucky-cat perk animation subtle and off-centre, so it reads as a small shop mascot.
+    const luckyMascot = new THREE.Group();
+    luckyMascot.position.set(0.78, -0.63, 0.12);
+    const mascotBody = new THREE.Mesh(
+      new THREE.SphereGeometry(0.13, 18, 14),
+      new THREE.MeshStandardMaterial({ color: 0xffc64a, roughness: 0.38, metalness: 0.12 })
     );
-    winBg.position.z = 0.09;
-    manekiWindowGroup.userData.bg = winBg;
-
-    const miniCat = new THREE.Mesh(
-      new THREE.SphereGeometry(0.24, 14, 12),
-      new THREE.MeshStandardMaterial({ color: 0xffd54f, metalness: 0.4, roughness: 0.3 })
+    mascotBody.scale.set(0.82, 1.05, 0.55);
+    const mascotHead = new THREE.Mesh(
+      new THREE.SphereGeometry(0.105, 18, 14),
+      new THREE.MeshStandardMaterial({ color: 0xffd36a, roughness: 0.42 })
     );
-    miniCat.position.set(0, -0.18, 0.18);
+    mascotHead.position.y = 0.16;
     manekiArm = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.055, 0.065, 0.28, 10),
+      new THREE.CylinderGeometry(0.025, 0.03, 0.16, 10),
       new THREE.MeshStandardMaterial({ color: 0xffca28 })
     );
-    manekiArm.position.set(0.22, -0.02, 0.22);
-    manekiWindowGroup.add(winFrame, winBg, miniCat, manekiArm);
+    manekiArm.position.set(0.105, 0.22, 0.02);
+    luckyMascot.add(mascotBody, mascotHead, manekiArm);
+    manekiWindowGroup.add(luckyMascot);
+    manekiWindowGroup.userData.bg = insetPanel;
     scene.add(manekiWindowGroup);
 
-    // 4 наклонных 3D-бамбуковых желоба и боковые стойки
+    // Tall bamboo grove framing the four catcher lanes.
+    const bambooMain = new THREE.MeshStandardMaterial({ color: 0x397d35, roughness: 0.38 });
+    const bambooLight = new THREE.MeshStandardMaterial({ color: 0x75a943, roughness: 0.42 });
+    const bambooJoint = new THREE.MeshStandardMaterial({ color: 0x244f2a, roughness: 0.55 });
+    const bambooLeaf = new THREE.MeshStandardMaterial({ color: 0x5d963e, roughness: 0.62, side: THREE.DoubleSide });
+    function addBambooStalk(x, z, height, radius, lean = 0) {
+      const stalk = new THREE.Group();
+      stalk.position.set(x, -1.35, z);
+      stalk.rotation.z = lean;
+      const segmentH = height / 3;
+      for (let i = 0; i < 3; i++) {
+        const segment = new THREE.Mesh(
+          new THREE.CylinderGeometry(radius * 0.91, radius, segmentH + 0.025, 14),
+          bambooMain
+        );
+        segment.position.y = segmentH * (i + 0.5);
+        segment.castShadow = true;
+        segment.receiveShadow = true;
+        stalk.add(segment);
+        const node = new THREE.Mesh(
+          new THREE.TorusGeometry(radius * 1.02, radius * 0.11, 6, 16),
+          bambooJoint
+        );
+        node.rotation.x = Math.PI / 2;
+        node.position.y = segmentH * (i + 1);
+        stalk.add(node);
+        const highlight = new THREE.Mesh(
+          new THREE.CylinderGeometry(radius * 0.10, radius * 0.10, segmentH * 0.72, 7),
+          bambooLight
+        );
+        highlight.position.set(radius * 0.45, segmentH * (i + 0.5), radius * 0.72);
+        stalk.add(highlight);
+      }
+      for (let j = 0; j < 3; j++) {
+        const leaf = new THREE.Mesh(new THREE.PlaneGeometry(0.42, 0.13), bambooLeaf);
+        leaf.position.set((j % 2 ? 1 : -1) * radius * 1.4, height * (0.53 + j * 0.12), 0.02);
+        leaf.rotation.set(0.25, 0, (j % 2 ? -1 : 1) * 0.62);
+        stalk.add(leaf);
+      }
+      scene.add(stalk);
+    }
+    [-1, 1].forEach(side => {
+      addBambooStalk(side * 2.88, -0.10, 4.65, 0.105, side * -0.035);
+      addBambooStalk(side * 2.55, -0.42, 3.95, 0.085, side * 0.055);
+      addBambooStalk(side * 2.23, -0.78, 3.15, 0.072, side * -0.045);
+    });
+
+    // Four diagonal bamboo catcher rails remain aligned with the actual falling-sushi lanes.
     bambooMeshes = [];
     LANE_COORDS.forEach((lc) => {
       const dx = lc.endX - lc.startX;
@@ -877,7 +924,7 @@
       const bambooMat = new THREE.MeshStandardMaterial({
         color: 0x558b2f, roughness: 0.4, emissive: 0x000000
       });
-      const chute = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, len, 16), bambooMat);
+      const chute = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.19, len, 18), bambooMat);
       chute.position.set((lc.startX + lc.endX) * 0.5, (lc.startY + lc.endY) * 0.5 - 0.18, 0.15);
       chute.rotation.z = angle + Math.PI * 0.5;
       chute.castShadow = true;
@@ -891,7 +938,7 @@
 
       for (let k = -0.35; k <= 0.35; k += 0.35) {
         const ring = new THREE.Mesh(
-          new THREE.TorusGeometry(0.155, 0.024, 8, 16),
+          new THREE.TorusGeometry(0.195, 0.026, 8, 18),
           new THREE.MeshStandardMaterial({ color: 0x33691e })
         );
         ring.position.set(chute.position.x + Math.cos(angle) * len * k, chute.position.y + Math.sin(angle) * len * k, 0.15);
@@ -918,6 +965,10 @@
     lanternLight.position.y = -0.45;
     lanternGroup.add(lanternBody, capTop, capBot, lanternLight);
     scene.add(lanternGroup);
+    const leftLantern = lanternGroup.clone(true);
+    leftLantern.position.x = -2.15;
+    leftLantern.scale.setScalar(0.92);
+    scene.add(leftLantern);
 
     rebuildPlayerMesh();
 
@@ -955,7 +1006,6 @@
     feverTimer = 0;
     clearItems3D();
     document.getElementById('gameover-screen').classList.add('hidden');
-    document.getElementById('controls').classList.add('controls-hidden');
     document.getElementById('start-screen').classList.remove('hidden');
     updateUI();
     applyLanguage();
@@ -991,10 +1041,6 @@
     document.getElementById('title-shop').textContent = tr.shopTitle;
     document.getElementById('shop-stats').textContent = tr.shopStats(saveData.best, saveData.adsWatched);
     document.getElementById('btn-close-shop').textContent = tr.closeBtn;
-
-    for (let i = 0; i < 4; i++) {
-      document.getElementById(`lbl-${i}`).textContent = tr.controls[i];
-    }
 
     if (!document.getElementById('shop-screen').classList.contains('hidden')) {
       renderShop();
@@ -1062,7 +1108,6 @@
   function openShop() {
     isPlaying = false;
     previewSkinId = saveData.equipped;
-    document.getElementById('controls').classList.add('controls-hidden');
     document.getElementById('shop-stats').textContent = t().shopStats(saveData.best, saveData.adsWatched);
     rebuildPodiumMesh();
     renderShop();
@@ -1073,12 +1118,10 @@
     previewSkinId = null;
     document.getElementById('shop-screen').classList.add('hidden');
     if (lives > 0 && score > 0) {
-      document.getElementById('controls').classList.remove('controls-hidden');
       onResize3D();
       isPlaying = true;
       lastTime = performance.now();
     } else {
-      document.getElementById('controls').classList.add('controls-hidden');
       document.getElementById('start-screen').classList.remove('hidden');
     }
   }
@@ -1221,33 +1264,36 @@
   }
   window.addEventListener('resize', onResize3D);
 
-  let touchStartY = 0;
-  let touchStartX = 0;
+  let activePointerId = null;
   const gameArea = document.getElementById('game-area');
+
+  function selectTouchLane(clientX, clientY) {
+    const rect = gameArea.getBoundingClientRect();
+    const localX = Math.max(0, Math.min(rect.width - 1, clientX - rect.left));
+    const localY = Math.max(0, Math.min(rect.height - 1, clientY - rect.top));
+    const isRight = localX >= rect.width * 0.5;
+    const isBottom = localY >= rect.height * 0.5;
+    setPos((isBottom ? 2 : 0) + (isRight ? 1 : 0));
+  }
 
   gameArea.addEventListener('pointerdown', (e) => {
     if (!isPlaying) return;
-    touchStartX = e.clientX;
-    touchStartY = e.clientY;
-    const rect = gameArea.getBoundingClientRect();
-    const isRight = (e.clientX - rect.left) > rect.width * 0.5;
-    const isBottom = (e.clientY - rect.top) > rect.height * 0.5;
-    setPos((isBottom ? 2 : 0) + (isRight ? 1 : 0));
+    activePointerId = e.pointerId;
+    if (gameArea.setPointerCapture) gameArea.setPointerCapture(e.pointerId);
+    selectTouchLane(e.clientX, e.clientY);
   });
 
   gameArea.addEventListener('pointermove', (e) => {
-    if (!isPlaying || !touchStartY) return;
-    const dy = e.clientY - touchStartY;
-    if (Math.abs(dy) > 26) {
-      const rect = gameArea.getBoundingClientRect();
-      const isRight = (touchStartX - rect.left) > rect.width * 0.5;
-      const isBottom = dy > 0;
-      setPos((isBottom ? 2 : 0) + (isRight ? 1 : 0));
-      touchStartY = e.clientY;
-    }
+    if (!isPlaying || activePointerId !== e.pointerId) return;
+    if (e.buttons === 0 && e.pointerType === 'mouse') return;
+    selectTouchLane(e.clientX, e.clientY);
   });
 
-  gameArea.addEventListener('pointerup', () => { touchStartY = 0; });
+  function endGamePointer(e) {
+    if (activePointerId === e.pointerId) activePointerId = null;
+  }
+  gameArea.addEventListener('pointerup', endGamePointer);
+  gameArea.addEventListener('pointercancel', endGamePointer);
 
   function setPos(p) {
     if (catPos !== p) {
@@ -1255,9 +1301,6 @@
       playSound('move');
       if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
     }
-    document.querySelectorAll('.ctrl-btn').forEach((btn, idx) => {
-      btn.classList.toggle('active', idx === p);
-    });
     bambooMeshes.forEach((b, idx) => {
       if (b && b.material) {
         b.material.color.setHex(idx === p ? 0xaed581 : 0x558b2f);
@@ -1397,7 +1440,6 @@
     document.getElementById('rules-modal').classList.add('hidden');
     document.getElementById('gameover-screen').classList.add('hidden');
     document.getElementById('shop-screen').classList.add('hidden');
-    document.getElementById('controls').classList.remove('controls-hidden');
 
     setPos(0);
     updateUI();
@@ -1412,7 +1454,6 @@
       lives = 1;
       clearItems3D();
       document.getElementById('gameover-screen').classList.add('hidden');
-      document.getElementById('controls').classList.remove('controls-hidden');
       onResize3D();
       updateUI();
       isPlaying = true;
@@ -1425,7 +1466,6 @@
     playSound('gameover');
     if (tg && tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
     const tr = t();
-    document.getElementById('controls').classList.add('controls-hidden');
     document.getElementById('final-score').textContent = tr.finalScore(score);
     document.getElementById('final-best').textContent = tr.finalBest(saveData.best);
     document.getElementById('revive-btn').classList.toggle('hidden', usedRevive);
@@ -1548,7 +1588,7 @@
       manekiWindowGroup.userData.bg.material.emissive.setHex(manekiActive ? 0x664400 : 0x110a1a);
     }
     if (manekiArm) {
-      manekiArm.rotation.z = manekiActive ? Math.sin(animTime * 9) * 0.55 - 0.3 : -0.2;
+      manekiArm.rotation.z = manekiActive ? Math.sin(animTime * 9) * 0.42 - 0.2 : -0.12;
     }
 
     if (lanternGroup) {
